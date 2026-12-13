@@ -100,7 +100,7 @@ function approve() {
   setTimeout(() => {
     const b = $('#banner'); b.classList.remove('draft'); b.classList.add('ok');
     $('#banner-t').textContent = 'Approved for quoting';
-    $('#banner-s').textContent = 'Jenna Lindqvist, OTR/L · 21 Nov, 09:14 · Sent to 3 matched contractors';
+    $('#banner-s').textContent = 'Checked by the assessor · 21 Nov, 09:14 · Sent to 3 network contractors';
     const a = $('#approve'); a.classList.add('done'); a.textContent = 'Approved';
     houseOT?.setMode('after');
   }, rows.length * 160 + 200);
@@ -119,7 +119,7 @@ document.addEventListener('click', (e) => {
 });
 $('#turn-in').addEventListener('change', (e) => e.target.closest('tr').classList.replace('flag', 'edited'));
 
-// The OT console's 3D view mounts when it scrolls into view (or at once in the film)
+// The review console's 3D view mounts when it scrolls into view (or at once in the film)
 const mountOT = () => { if (!houseOT) houseOT = mountHouse($('#house-ot'), { labels: true, focusZoom: 1.8, visible: () => !FILM || document.body.classList.contains('show-console') }); };
 if (FILM) mountOT(); else new IntersectionObserver((en, ob) => { if (en.some((x) => x.isIntersecting)) { mountOT(); ob.disconnect(); } }, { rootMargin: '200px' }).observe($('#house-ot'));
 

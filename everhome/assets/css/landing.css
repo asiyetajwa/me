@@ -240,3 +240,5 @@ body { font-size: 19px; }
 .fam { display: flex; }
 .fam .avatar { width: 68px; height: 68px; margin-right: -14px; border: 3px solid #3a2f66; }
 .pill .who.avatar { background: radial-gradient(120% 120% at 30% 15%, hsl(var(--h) 70% 92%), hsl(var(--h) 45% 74%) 70%, hsl(var(--h) 40% 64%)); }
+
+.vend-in .vend-partners { font-size: 17px; color: rgba(255,255,255,0.72); margin-top: -12px; }

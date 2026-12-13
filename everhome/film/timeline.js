@@ -61,7 +61,7 @@ function scenes() {
       [3.2, `EH.focusHazard('tub')`], [5.4, `EH.focusHazard('stairs')`], [7.0, `EH.focusHazard('night')`], [8.8, `EH.focusHazard(null)`],
     ] },
     { id: 's10', page: 'app', cues: [
-      [0, `EH.go('quotes', { play: true }); EH.word('Quotes', 'Three vetted local contractors. You hire them directly.')`],
+      [0, `EH.go('quotes', { play: true }); EH.word('Quotes', 'Our network of vetted local contractors.')`],
       ...glide(2.6, '.q.best'),
       ...tap(8.8, '#choose', `void 0`),
     ] },
