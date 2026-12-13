@@ -19,7 +19,7 @@ let wi = 0;
 const rot = $('#rot');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
   rot.classList.add('out');
-  setTimeout(() => { wi = (wi + 1) % who.length; rot.textContent = who[wi]; rot.classList.remove('out'); }, 380);
+  setTimeout(() => { wi = (wi + 1) % who.length; rot.textContent = `${who[wi]}.`; rot.classList.remove('out'); }, 380);
 }, 2400);
 
 // 3D section

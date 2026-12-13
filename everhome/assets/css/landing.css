@@ -242,3 +242,6 @@ body { font-size: 19px; }
 .pill .who.avatar { background: radial-gradient(120% 120% at 30% 15%, hsl(var(--h) 70% 92%), hsl(var(--h) 45% 74%) 70%, hsl(var(--h) 40% 64%)); }
 
 .vend-in .vend-partners { font-size: 17px; color: rgba(255,255,255,0.72); margin-top: -12px; }
+/* The rotating word sits on its own line so the headline never reflows */
+.hero h1 { text-wrap: wrap; }
+.rot { display: block; }

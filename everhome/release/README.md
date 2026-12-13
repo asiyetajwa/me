@@ -4,7 +4,7 @@ For MZA (Miza). Upload to Brian's YouTube account **foundermode.press@gmail.com*
 
 ## Files
 
-- Video: [`../film/everhome-film.mp4`](../film/everhome-film.mp4) (2:23, 1920x1080, 30 fps, 25.5 MB)
+- Video: [`../film/everhome-film.mp4`](../film/everhome-film.mp4) (2:29, 1920x1080, 30 fps, 25.4 MB)
 - Thumbnail: [`Everhome-Thumbnail.jpg`](Everhome-Thumbnail.jpg) (1920x1080, 238 KB)
 
 Direct downloads:
@@ -24,7 +24,7 @@ Direct downloads:
 ```
 Find the fall risks before they find Mom.
 
-Everhome is home safety for Minnesota seniors. Talk to Ever in English, Somali or Spanish, and Ever books the visit as you speak. An assessor scans the home in about a minute a room, a licensed occupational therapist checks every measurement, and the family sees the home today and after the fixes. Then Everhome matches three vetted local contractors, and the family hires them directly.
+Everhome is home safety for Minnesota seniors. Talk to Ever in English, Somali or Spanish, and Ever books the visit as you speak. An assessor scans the home in about a minute a room and checks every measurement, and the family sees the home today and after the fixes. Everhome works directly with a network of vetted local contractors and stays with the family until the job is done.
 
 This film is a product demo. The families, homes and contractors in it are fictional. Everhome is home safety consulting, not medical advice or therapy.
 
