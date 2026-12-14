@@ -1,0 +1,1 @@
+The Everhome doorway mark. `everhome-mark-ink.svg` is drawn in `ink` for light grounds; `everhome-mark-white.svg` in `white` for `ink` and `night`. Set the wordmark beside it in `display` at weight 600.

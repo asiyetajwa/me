@@ -1,0 +1,128 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T06:51:01Z"
+ },
+ "title": "Everhome",
+ "namespace": "Everhome",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logo",
+  "Avatars"
+ ],
+ "assetGroups": {
+  "Logo": {
+   "name": "Logo",
+   "tile": "m",
+   "order": [
+    "everhome-mark-ink.svg",
+    "everhome-mark-white.svg"
+   ],
+   "files": {
+    "everhome-mark-ink.svg": {
+     "name": "everhome-mark-ink.svg",
+     "blob": "d8d52d24748770aae67eabff751495bb",
+     "size": 347,
+     "type": "image/svg+xml"
+    },
+    "everhome-mark-white.svg": {
+     "name": "everhome-mark-white.svg",
+     "blob": "92a8992b55b40c0ea7252e6b39a5bf5d",
+     "size": 347,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Avatars": {
+   "name": "Avatars",
+   "tile": "s",
+   "order": [
+    "avatar-01-round.svg",
+    "avatar-02-hourglass.svg",
+    "avatar-03-block.svg",
+    "avatar-04-keyhole.svg",
+    "avatar-05-pill.svg",
+    "avatar-06-mushroom.svg",
+    "avatar-07-tilt.svg",
+    "avatar-08-cone.svg",
+    "avatar-09-stack.svg",
+    "avatar-10-tall.svg"
+   ],
+   "files": {
+    "avatar-01-round.svg": {
+     "name": "avatar-01-round.svg",
+     "blob": "0960e39729146963cd7f072f493a64b6",
+     "size": 479,
+     "type": "image/svg+xml"
+    },
+    "avatar-02-hourglass.svg": {
+     "name": "avatar-02-hourglass.svg",
+     "blob": "86c1da5729caea45925dca0a7461cb00",
+     "size": 443,
+     "type": "image/svg+xml"
+    },
+    "avatar-03-block.svg": {
+     "name": "avatar-03-block.svg",
+     "blob": "8aa3cf6341c173390dce471fb9f7e944",
+     "size": 505,
+     "type": "image/svg+xml"
+    },
+    "avatar-04-keyhole.svg": {
+     "name": "avatar-04-keyhole.svg",
+     "blob": "135f63d9b35e14f720050b1331d88c26",
+     "size": 476,
+     "type": "image/svg+xml"
+    },
+    "avatar-05-pill.svg": {
+     "name": "avatar-05-pill.svg",
+     "blob": "493a0cda18fb022a9da51354fe8e70f2",
+     "size": 446,
+     "type": "image/svg+xml"
+    },
+    "avatar-06-mushroom.svg": {
+     "name": "avatar-06-mushroom.svg",
+     "blob": "f01dab2872aa9012c3f64eabecdcb805",
+     "size": 513,
+     "type": "image/svg+xml"
+    },
+    "avatar-07-tilt.svg": {
+     "name": "avatar-07-tilt.svg",
+     "blob": "4e868765f3e9d4a5483c1edf1e27e8fa",
+     "size": 590,
+     "type": "image/svg+xml"
+    },
+    "avatar-08-cone.svg": {
+     "name": "avatar-08-cone.svg",
+     "blob": "628a0ee4189ed5cbd5888ac13a776e4d",
+     "size": 497,
+     "type": "image/svg+xml"
+    },
+    "avatar-09-stack.svg": {
+     "name": "avatar-09-stack.svg",
+     "blob": "adc39f0f706ed1c06d7ba13736da55a4",
+     "size": 586,
+     "type": "image/svg+xml"
+    },
+    "avatar-10-tall.svg": {
+     "name": "avatar-10-tall.svg",
+     "blob": "c2ba44da7082d2915c6e925789f01c16",
+     "size": 514,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-12-14T06:51:01Z",
+  "via": "Claude Code",
+  "note": "First brand kit: palette, type, buttons, Eva tag, avatars, app style, floor plans"
+ }
+}
