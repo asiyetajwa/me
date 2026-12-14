@@ -152,7 +152,7 @@ section { padding: 120px 0; }
 .fixlist { background: var(--white); border-radius: 28px; padding: 24px 26px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .fixlist ul { list-style: none; margin: 8px 0 0; padding: 0; }
 .fixlist li { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 13px 0; border-top: 1px solid var(--line); font-size: 17px; }
-.fixlist li span { color: var(--ink-3); font-size: 15px; white-space: nowrap; }
+.fixlist li span { color: var(--ink-3); font-size: 15px; text-align: right; flex: none; max-width: 45%; }
 .fixlist .tot { margin-top: auto; padding-top: 18px; font-size: 16px; color: var(--ink-2); }
 .clash { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
 .clash .card { background: var(--white); border-radius: 28px; padding: 24px; display: grid; gap: 14px; min-width: 0; }
@@ -211,14 +211,27 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
 .legal { font-size: 15px; color: var(--ink-3); max-width: 60em; margin: 0; }
 .flags.sm .flag { width: 30px; }
 
+
+/* Language switch */
+.nav-r { display: flex; align-items: center; gap: 14px; }
+.lsw { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+.lsw button { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px; border: 0; border-radius: 999px; background: transparent; font: 700 13px var(--text); letter-spacing: .04em; color: var(--ink-2); cursor: pointer; }
+.lsw button .flag { width: 20px; box-shadow: 0 0 0 1px var(--line); border-radius: 3px; }
+.lsw button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.lsw.big button { height: 40px; padding: 0 16px; font: 600 15px var(--text); letter-spacing: 0; gap: 10px; }
+.lsw.big button .flag { width: 26px; }
+@media (max-width: 640px) { .nav-r .lsw button span { display: none; } .nav-r .lsw button { padding: 0 9px; } .nav-r { gap: 8px; } }
+@media (max-width: 640px) { .nav-r > .btn { display: none; } }
+html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw, 92px); }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 
 <header id="top-bar">
   <div class="in nav">
     <a class="brand" href="#top"><img src="img/everhome-mark-ink.svg" alt="">Everhome</a>
-    <nav class="links" aria-label="Main"><a href="#how">How It Works</a><a href="#story">A Real Example</a><a href="#pricing">Pricing</a><a href="#pros">For Contractors</a></nav>
-    <a class="btn btn-p" href="#pricing">Book a Visit</a>
+    <nav class="links" aria-label="Main"><a href="#how"><span data-t="t0">How It Works</span></a><a href="#story"><span data-t="t1">A Real Example</span></a><a href="#pricing"><span data-t="t2">Pricing</span></a><a href="#pros"><span data-t="t3">For Contractors</span></a></nav>
+    <div class="nav-r"><div class="lsw" role="group" aria-label="Language"><button data-l="en" aria-pressed="true"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg><span>EN</span></button><button data-l="es" aria-pressed="false" lang="es"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg><span>ES</span></button><button data-l="so" aria-pressed="false" lang="so"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg><span>SO</span></button></div><a class="btn btn-p" href="#pricing"><span data-t="t4">Book a Visit</span></a></div>
   </div>
 </header>
 
@@ -227,39 +240,35 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
   <div class="hero">
     <div class="in hero-grid">
       <div>
-        <p class="label">Home safety for Minnesota families</p>
-        <h1 class="h-xl" style="margin-top:22px">Find the fall risks before they find <span class="rot" id="rot" aria-live="polite">Mom.</span></h1>
-        <p class="lead">Everhome looks at a home the way the person living there uses it, plans the fixes, and has our own vetted contractors do the work. One coordinator manages it until it is done.</p>
-        <div class="actions"><a class="btn btn-p" href="#pricing">Book a Visit</a><a class="tl" href="#how">See How It Works</a></div>
+        <p class="label"><span data-t="t5">Home safety for Minnesota families</span></p>
+        <h1 class="h-xl" style="margin-top:22px"><span data-t="t6">Find the fall risks before they find </span><span class="rot" id="rot" aria-live="polite">Mom.</span></h1>
+        <p class="lead"><span data-t="t7">Everhome looks at a home the way the person living there uses it, plans the fixes, and has our own vetted contractors do the work. One coordinator manages it until it is done.</span></p>
+        <div class="actions"><a class="btn btn-p" href="#pricing"><span data-t="t4">Book a Visit</span></a><a class="tl" href="#how"><span data-t="t8">See How It Works</span></a></div>
       </div>
       <div class="hero-art">
         <div class="render">
           <img src="img/home-today.jpg" alt="A model of Khadra's home from the scan, with five places marked where a fall is likely">
           <i class="mk" style="left:33%;top:39%"></i><i class="mk" style="left:10%;top:52%"></i><i class="mk" style="left:64%;top:56%"></i><i class="mk" style="left:47%;top:29%"></i><i class="mk" style="left:50.5%;top:60%"></i>
         </div>
-        <div class="cap"><p>Khadra's home after a one-hour visit: five places where a fall is likely, each with a fix and a price.</p><div class="count">5<small>to fix</small></div></div>
+        <div class="cap"><p><span data-t="t9">Khadra's home after a one-hour visit: five places where a fall is likely, each with a fix and a price.</span></p><div class="count">5<small><span data-t="t10">to fix</span></small></div></div>
       </div>
     </div>
   </div>
 
   <div class="langs">
     <div class="in">
-      <ul class="flags" aria-label="Languages we speak">
-        <li><svg class="flag" viewBox="0 0 38 20" role="img" aria-label="United States flag"><rect width="38" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="38" height="1.54"/><rect y="3.08" width="38" height="1.54"/><rect y="6.15" width="38" height="1.54"/><rect y="9.23" width="38" height="1.54"/><rect y="12.31" width="38" height="1.54"/><rect y="15.38" width="38" height="1.54"/><rect y="18.46" width="38" height="1.54"/></g><rect width="15.2" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.5" cy="2" r=".55"/><circle cx="5.5" cy="2" r=".55"/><circle cx="8.5" cy="2" r=".55"/><circle cx="11.5" cy="2" r=".55"/><circle cx="4" cy="4.2" r=".55"/><circle cx="7" cy="4.2" r=".55"/><circle cx="10" cy="4.2" r=".55"/><circle cx="13" cy="4.2" r=".55"/><circle cx="2.5" cy="6.4" r=".55"/><circle cx="5.5" cy="6.4" r=".55"/><circle cx="8.5" cy="6.4" r=".55"/><circle cx="11.5" cy="6.4" r=".55"/><circle cx="4" cy="8.6" r=".55"/><circle cx="7" cy="8.6" r=".55"/><circle cx="10" cy="8.6" r=".55"/><circle cx="13" cy="8.6" r=".55"/></g></svg>English</li>
-        <li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Somali flag"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg><span lang="so">Soomaali</span></li>
-        <li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Spanish flag"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg><span lang="es">Español</span></li>
-      </ul>
-      <p class="muted" style="margin:0;font-size:16px">Call or text us in your language: <b style="color:var(--ink)">651-555-0142</b></p>
+      <div class="lsw big" role="group" aria-label="Language"><button data-l="en" aria-pressed="true"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg><span>English</span></button><button data-l="es" aria-pressed="false" lang="es"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg><span>Español</span></button><button data-l="so" aria-pressed="false" lang="so"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg><span>Soomaali</span></button></div>
+      <p class="muted" style="margin:0;font-size:16px"><span data-t="t11">Call or text us in your language: </span><b style="color:var(--ink)">651-555-0142</b></p>
     </div>
   </div>
 
   <!-- Statement -->
   <section class="statement">
     <div class="in">
-      <p class="label">Where every visit starts</p>
+      <p class="label"><span data-t="t12">Where every visit starts</span></p>
       <div>
-        <p class="big">"What have you stopped doing at home that you'd like to do again?"</p>
-        <p class="small">We ask the person who lives there first. The answer decides the job, so the money goes to the fix that matters, not the one that looked obvious from three states away.</p>
+        <p class="big"><span data-t="t13">"What have you stopped doing at home that you'd like to do again?"</span></p>
+        <p class="small"><span data-t="t14">We ask the person who lives there first. The answer decides the job, so the money goes to the fix that matters, not the one that looked obvious from three states away.</span></p>
       </div>
     </div>
   </section>
@@ -267,22 +276,22 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
   <!-- Story -->
   <section id="story">
     <div class="in">
-      <div class="sec-head"><p class="num">A real example, with fictional names</p><h2 class="h-l">The wrong door.</h2></div>
+      <div class="sec-head"><p class="num"><span data-t="t15">A real example, with fictional names</span></p><h2 class="h-l"><span data-t="t16">The wrong door.</span></h2></div>
       <div class="story">
         <article class="beat">
-          <p class="step">01 The request</p>
-          <div class="who"><img src="avatars/avatar-amina.svg" alt=""><div><b>Amina</b><span>Daughter, in Seattle</span></div></div>
-          <p class="bubble fam">Mom needs a rail at the front door. Can someone come and look?</p>
-          <div class="eva-row"><span class="eva-ic on" aria-label="Eva, speaking"><i></i><i></i><i></i></span><p class="bubble eva">Of course. Before I book anything, may I call your mother and ask what is hardest for her?</p></div>
+          <p class="step"><span data-t="t17">01 The request</span></p>
+          <div class="who"><img src="avatars/avatar-amina.svg" alt=""><div><b>Amina</b><span><span data-t="t18">Daughter, in Seattle</span></span></div></div>
+          <p class="bubble fam"><span data-t="t19">Mom needs a rail at the front door. Can someone come and look?</span></p>
+          <div class="eva-row"><span class="eva-ic on" aria-label="Eva, speaking"><i></i><i></i><i></i></span><p class="bubble eva"><span data-t="t20">Of course. Before I book anything, may I call your mother and ask what is hardest for her?</span></p></div>
         </article>
         <article class="beat">
-          <p class="step">02 Asking Khadra</p>
-          <div class="who"><img src="avatars/avatar-khadra.svg" alt=""><div><b>Khadra, 81</b><span>Apple Valley · speaks Somali</span></div></div>
-          <p class="quote">"I don't use the front door. I come in through the garage with my groceries."</p>
-          <p class="muted" style="margin:0;font-size:16px">Asked in Somali, by phone. She agreed to share only the appointment time with Amina.</p>
+          <p class="step"><span data-t="t21">02 Asking Khadra</span></p>
+          <div class="who"><img src="avatars/avatar-khadra.svg" alt=""><div><b>Khadra, 81</b><span><span data-t="t22">Apple Valley · speaks Somali</span></span></div></div>
+          <p class="quote"><span data-t="t23">"I don't use the front door. I come in through the garage with my groceries."</span></p>
+          <p class="muted" style="margin:0;font-size:16px"><span data-t="t24">Asked in Somali, by phone. She agreed to share only the appointment time with Amina.</span></p>
         </article>
         <article class="beat">
-          <p class="step">03 The right job</p>
+          <p class="step"><span data-t="t25">03 The right job</span></p>
           <svg class="plan" viewBox="0 0 400 250" role="img" aria-label="Floor plan: the front-door rail is crossed out, and a route runs from the garage to the kitchen">
             <path class="w" d="M120 20 H390 V230 H120 Z"/><path class="w" d="M20 70 H120 V230 H20 Z"/>
             <path class="rm" d="M250 20 V120 M120 120 H200 M240 120 H390"/>
@@ -292,10 +301,10 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
             <line class="x" x1="292" y1="214" x2="362" y2="246"/><line class="x" x1="362" y1="214" x2="292" y2="246"/>
             <path class="rt" d="M60 200 L60 160 L135 160 L175 190"/>
             <g transform="translate(182 174)"><path class="bag" d="M-10 0 h20 l-2 18 h-16z M-5 0 v-4 a5 5 0 0 1 10 0 v4"/></g>
-            <text class="lb" x="70" y="58" text-anchor="middle">Garage</text><text class="lb" x="180" y="108" text-anchor="middle">Kitchen</text><text class="lb" x="320" y="70" text-anchor="middle">Living room</text>
+            <text class="lb" x="70" y="58" text-anchor="middle"><tspan data-t="t26">Garage</tspan></text><text class="lb" x="180" y="108" text-anchor="middle"><tspan data-t="t27">Kitchen</tspan></text><text class="lb" x="320" y="70" text-anchor="middle"><tspan data-t="t28">Living room</tspan></text>
           </svg>
-          <p class="strike">Rail at the front door</p>
-          <p class="h-s">Garage entry: a rail, a safe step, and a shelf to set the groceries down.</p>
+          <p class="strike"><span data-t="t29">Rail at the front door</span></p>
+          <p class="h-s"><span data-t="t30">Garage entry: a rail, a safe step, and a shelf to set the groceries down.</span></p>
         </article>
       </div>
     </div>
@@ -304,18 +313,18 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
   <!-- How it works -->
   <section id="how" style="padding-top:0">
     <div class="in">
-      <div class="sec-head"><p class="num">How it works</p><h2 class="h-l">Four steps, one person in charge.</h2></div>
+      <div class="sec-head"><p class="num"><span data-t="t31">How it works</span></p><h2 class="h-l"><span data-t="t32">Four steps, one person in charge.</span></h2></div>
       <ol class="steps">
-        <li><span class="n">01</span><div><h3 class="h-m">Listen</h3><p>Call, text or use the app, in English, Somali or Spanish. We ask the person who lives there what is hard, and what they want to share with family.</p></div>
-          <div class="vis"><div class="eva-row"><span class="eva-ic" aria-label="Eva, at rest"><i></i><i></i><i></i></span><p class="bubble eva" style="font-size:17px">I'll let Amina know the appointment time, and nothing else.</p></div></div></li>
-        <li><span class="n">02</span><div><h3 class="h-m">Measure</h3><p>An assessor scans each room in about a minute, then checks every measurement a fix depends on with a tape. Nothing is quoted on a guess.</p></div>
+        <li><span class="n">01</span><div><h3 class="h-m"><span data-t="t33">Listen</span></h3><p><span data-t="t34">Call, text or use the app, in English, Somali or Spanish. We ask the person who lives there what is hard, and what they want to share with family.</span></p></div>
+          <div class="vis"><div class="eva-row"><span class="eva-ic" aria-label="Eva, at rest"><i></i><i></i><i></i></span><p class="bubble eva" style="font-size:17px"><span data-t="t35">I'll let Amina know the appointment time, and nothing else.</span></p></div></div></li>
+        <li><span class="n">02</span><div><h3 class="h-m"><span data-t="t36">Measure</span></h3><p><span data-t="t37">An assessor scans each room in about a minute, then checks every measurement a fix depends on with a tape. Nothing is quoted on a guess.</span></p></div>
           <div class="vis"><div class="scan"><img src="img/bathroom.jpg" alt="The bathroom during the scan">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="wire" points="3,13.5 18,24.5 18,69.5 3,88"/><polyline class="wire" points="100,50.5 60.5,51 90,70.5 100,70.5"/></svg>
-            <span class="chip warn" style="left:4%;top:38%">Door 29.5 in</span><span class="chip risk" style="left:52%;top:58%">Tub rim 17 in</span></div></div></li>
-        <li><span class="n">03</span><div><h3 class="h-m">Plan</h3><p>You see the home today and after the fixes, with a price for each one. The plan stays a draft until the assessor signs off.</p></div>
-          <div class="vis"><div class="actions" style="gap:10px"><span class="tag t-risk"><i></i>5 to fix</span><span class="tag t-draft">Draft until checked</span><span class="tag t-ok"><i></i>Checked</span></div></div></li>
-        <li><span class="n">04</span><div><h3 class="h-m">Fix and follow up</h3><p>Contractors from our network quote the same job, line by line. Your coordinator manages the work and calls back until the person living there says it is better.</p></div>
-          <div class="vis"><div class="case"><table><tr><th>Open item</th><th>Who</th><th>Next</th></tr><tr><td>Garage rail and step</td><td>Riverbend</td><td>Tue 2 Dec</td></tr><tr><td>Grab bars</td><td>Riverbend</td><td>Wed 3 Dec</td></tr><tr><td>Call Khadra</td><td>Jo</td><td>Fri 5 Dec</td></tr></table></div></div></li>
+            <span class="chip warn" style="left:4%;top:38%"><span data-t="t38">Door 29.5 in</span></span><span class="chip risk" style="left:52%;top:58%"><span data-t="t39">Tub rim 17 in</span></span></div></div></li>
+        <li><span class="n">03</span><div><h3 class="h-m"><span data-t="t40">Plan</span></h3><p><span data-t="t41">You see the home today and after the fixes, with a price for each one. The plan stays a draft until the assessor signs off.</span></p></div>
+          <div class="vis"><div class="actions" style="gap:10px"><span class="tag t-risk"><i></i><span data-t="t42">5 to fix</span></span><span class="tag t-draft"><span data-t="t43">Draft until checked</span></span><span class="tag t-ok"><i></i><span data-t="t44">Checked</span></span></div></div></li>
+        <li><span class="n">04</span><div><h3 class="h-m"><span data-t="t45">Fix and follow up</span></h3><p><span data-t="t46">Contractors from our network quote the same job, line by line. Your coordinator manages the work and calls back until the person living there says it is better.</span></p></div>
+          <div class="vis"><div class="case"><table><tr><th><span data-t="t47">Open item</span></th><th><span data-t="t48">Who</span></th><th><span data-t="t49">Next</span></th></tr><tr><td><span data-t="t50">Garage rail and step</span></td><td>Riverbend</td><td><span data-t="t53">Tue 2 Dec</span></td></tr><tr><td><span data-t="t51">Grab bars</span></td><td>Riverbend</td><td><span data-t="t54">Wed 3 Dec</span></td></tr><tr><td><span data-t="t52">Call Khadra</span></td><td>Jo</td><td><span data-t="t55">Fri 5 Dec</span></td></tr></table></div></div></li>
       </ol>
     </div>
   </section>
@@ -323,38 +332,38 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
   <!-- Before and after -->
   <section id="see" style="background:var(--mist)">
     <div class="in">
-      <div class="sec-head"><p class="num">See it before it's built</p><h2 class="h-l">The same home, after the work.</h2></div>
+      <div class="sec-head"><p class="num"><span data-t="t59">See it before it's built</span></p><h2 class="h-l"><span data-t="t60">The same home, after the work.</span></h2></div>
       <div class="ba">
         <div class="ba-stage" id="ba">
-          <div class="seg" role="tablist" aria-label="Show the home"><button role="tab" aria-selected="true" data-v="today">Today</button><button role="tab" aria-selected="false" data-v="after">After the Fixes</button></div>
+          <div class="seg" role="tablist" aria-label="Show the home"><button role="tab" aria-selected="true" data-v="today"><span data-t="t61">Today</span></button><button role="tab" aria-selected="false" data-v="after"><span data-t="t62">After the Fixes</span></button></div>
           <div class="ba-img"><img class="today" src="img/home-today.jpg" alt="Khadra's home today: a tub, a single stair rail, a thick rug"><img class="after" src="img/home-after.jpg" alt="The same home after the fixes: a walk-in shower, rails on both sides of the stairs, a flat rug"></div>
         </div>
         <div class="fixlist">
-          <p class="label">Khadra's plan</p>
+          <p class="label"><span data-t="t63">Khadra's plan</span></p>
           <ul>
-            <li>Garage rail, step and shelf<span>$1,150 to $1,600</span></li>
-            <li>Walk-in shower and grab bars<span>$5,800 to $7,500</span></li>
-            <li>Second rail on the stairs<span>$350 to $650</span></li>
-            <li>Path lights to the bathroom<span>$80 to $200</span></li>
-            <li>A flat, low-pile rug<span>$80 to $150</span></li>
+            <li><span data-t="t64">Garage rail, step and shelf</span><span data-t="p0">$1,150 to $1,600</span></li>
+            <li><span data-t="t65">Walk-in shower and grab bars</span><span data-t="p1">$5,800 to $7,500</span></li>
+            <li><span data-t="t66">Second rail on the stairs</span><span data-t="p2">$350 to $650</span></li>
+            <li><span data-t="t67">Path lights to the bathroom</span><span data-t="p3">$80 to $200</span></li>
+            <li><span data-t="t68">A flat, low-pile rug</span><span data-t="p4">$80 to $150</span></li>
           </ul>
-          <p class="tot">Example prices. Every quote comes from our network, line by line.</p>
+          <p class="tot"><span data-t="t69">Example prices. Every quote comes from our network, line by line.</span></p>
         </div>
       </div>
       <div class="clash">
         <div class="card">
-          <p class="label">Tested before anyone buys</p>
+          <p class="label"><span data-t="t70">Tested before anyone buys</span></p>
           <svg class="plan" viewBox="0 0 360 170" role="img" aria-label="The garage door swings into the planned shelf; on the other side of the door it clears">
             <path class="w" d="M90 10 V60 M90 120 V160 M90 160 H350"/>
             <path class="sw" d="M90 60 L140 60 A50 60 0 0 1 90 120 Z"/><path class="d" d="M90 60 L140 60 A50 60 0 0 1 90 120"/>
             <rect x="96" y="70" width="36" height="20" rx="3" fill="var(--flame)"/>
             <rect x="96" y="128" width="36" height="20" rx="3" fill="var(--lime)" stroke="var(--ok-ink)" stroke-width="1.5"/>
-            <text class="lb" x="150" y="86">The door hits the shelf</text><text class="lb" x="150" y="144">Other side: clears by 4 in</text>
+            <text class="lb" x="150" y="86"><tspan data-t="t71">The door hits the shelf</tspan></text><text class="lb" x="150" y="144"><tspan data-t="t72">Other side: clears by 4 in</tspan></text>
           </svg>
         </div>
         <div class="card">
-          <p class="label">Room checked for her cane</p>
-          <p class="h-s">Every plan is drawn for the person, not for an average. The path from bed to bathroom is measured and lit for how Khadra walks at night.</p>
+          <p class="label"><span data-t="t73">Room checked for her cane</span></p>
+          <p class="h-s"><span data-t="t74">Every plan is drawn for the person, not for an average. The path from bed to bathroom is measured and lit for how Khadra walks at night.</span></p>
         </div>
       </div>
     </div>
@@ -363,19 +372,19 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
   <!-- Follow-through -->
   <section>
     <div class="in">
-      <div class="sec-head"><p class="num">After the work</p><h2 class="h-l">Done has two answers.</h2></div>
+      <div class="sec-head"><p class="num"><span data-t="t75">After the work</span></p><h2 class="h-l"><span data-t="t76">Done has two answers.</span></h2></div>
       <div class="follow">
         <div class="coord">
-          <div class="who"><img src="avatars/avatar-jo.svg" alt=""><div><b>Jo</b><span>Your Everhome coordinator</span></div></div>
-          <p>One person owns the job from the first call to the last check. Every open item has a name, a next step and a date.</p>
-          <div><div class="line"><span>Assessor visit</span><span>Tue 25 Nov</span></div><div class="line"><span>Work starts</span><span>Tue 2 Dec</span></div><div class="line"><span>Re-check visit</span><span>Fri 12 Dec</span></div></div>
+          <div class="who"><img src="avatars/avatar-jo.svg" alt=""><div><b>Jo</b><span><span data-t="t77">Your Everhome coordinator</span></span></div></div>
+          <p><span data-t="t78">One person owns the job from the first call to the last check. Every open item has a name, a next step and a date.</span></p>
+          <div><div class="line"><span><span data-t="t79">Assessor visit</span></span><span><span data-t="t56">Tue 25 Nov</span></span></div><div class="line"><span><span data-t="t80">Work starts</span></span><span><span data-t="t53">Tue 2 Dec</span></span></div><div class="line"><span><span data-t="t81">Re-check visit</span></span><span><span data-t="t57">Fri 12 Dec</span></span></div></div>
         </div>
         <div class="answers">
-          <p class="label">The job is closed only when both say yes</p>
-          <div class="ans"><img src="avatars/avatar-luis.svg" alt=""><div><b>Riverbend Access Co.</b><span>"Rail, step and shelf installed."</span></div><span class="tag t-ok"><i></i>Installed</span></div>
-          <div class="ans"><img src="avatars/avatar-khadra.svg" alt=""><div><b>Khadra</b><span>"The shelf is on the wrong side of the door."</span></div><span class="tag t-risk"><i></i>Not yet</span></div>
-          <div class="ans"><img src="avatars/avatar-jo.svg" alt=""><div><b>Jo</b><span>Calls back the same day. Riverbend moves the shelf on Thursday.</span></div><span class="tag t-sand">Thu 4 Dec</span></div>
-          <div class="ans"><img src="avatars/avatar-khadra.svg" alt=""><div><b>Khadra</b><span>"I carry my groceries in by myself again."</span></div><span class="tag t-ok"><i></i>Closed</span></div>
+          <p class="label"><span data-t="t82">The job is closed only when both say yes</span></p>
+          <div class="ans"><img src="avatars/avatar-luis.svg" alt=""><div><b>Riverbend Access Co.</b><span><span data-t="t83">"Rail, step and shelf installed."</span></span></div><span class="tag t-ok"><i></i><span data-t="t84">Installed</span></span></div>
+          <div class="ans"><img src="avatars/avatar-khadra.svg" alt=""><div><b>Khadra</b><span><span data-t="t85">"The shelf is on the wrong side of the door."</span></span></div><span class="tag t-risk"><i></i><span data-t="t86">Not yet</span></span></div>
+          <div class="ans"><img src="avatars/avatar-jo.svg" alt=""><div><b>Jo</b><span><span data-t="t87">Calls back the same day. Riverbend moves the shelf on Thursday.</span></span></div><span class="tag t-sand"><span data-t="t58">Thu 4 Dec</span></span></div>
+          <div class="ans"><img src="avatars/avatar-khadra.svg" alt=""><div><b>Khadra</b><span><span data-t="t88">"I carry my groceries in by myself again."</span></span></div><span class="tag t-ok"><i></i><span data-t="t89">Closed</span></span></div>
         </div>
       </div>
     </div>
@@ -384,27 +393,27 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
   <!-- Pricing -->
   <section id="pricing" style="background:var(--mist)">
     <div class="in">
-      <div class="sec-head"><p class="num">Pricing</p><h2 class="h-l">One-time prices. No subscriptions.</h2></div>
+      <div class="sec-head"><p class="num"><span data-t="t2">Pricing</span></p><h2 class="h-l"><span data-t="t90">One-time prices. No subscriptions.</span></h2></div>
       <div class="prices">
-        <article class="pc"><h3>Virtual 3D</h3><p class="amt">$199<small>one-time</small></p><p>You scan with your phone, guided step by step. Switch to an assessor visit any time and pay the difference.</p></article>
-        <article class="pc"><h3>In-Person Visit</h3><p class="amt">$299<small>one-time</small></p><p>An assessor walks the home room by room and leaves a written plan.</p><span class="tag t-sand">$250 for our first 5 families</span></article>
-        <article class="pc hl"><h3>Standard 3D</h3><p class="amt">$349<small>one-time</small></p><p>Visit and scan, the home today and after, measurements checked by your assessor, and quotes from our network.</p><span class="tag t-ok">Most families choose this</span></article>
-        <article class="pc"><h3>Home Plan</h3><p class="amt">$599<small>one-time</small></p><p>A 90-minute visit covering every room, and a plan for the next five years as needs change.</p></article>
+        <article class="pc"><h3><span data-t="t91">Virtual 3D</span></h3><p class="amt">$199<small><span data-t="t92">one-time</span></small></p><p><span data-t="t93">You scan with your phone, guided step by step. Switch to an assessor visit any time and pay the difference.</span></p></article>
+        <article class="pc"><h3><span data-t="t94">In-Person Visit</span></h3><p class="amt">$299<small><span data-t="t92">one-time</span></small></p><p><span data-t="t95">An assessor walks the home room by room and leaves a written plan.</span></p><span class="tag t-sand"><span data-t="t96">$250 for our first 5 families</span></span></article>
+        <article class="pc hl"><h3><span data-t="t97">Standard 3D</span></h3><p class="amt">$349<small><span data-t="t92">one-time</span></small></p><p><span data-t="t98">Visit and scan, the home today and after, measurements checked by your assessor, and quotes from our network.</span></p><span class="tag t-ok"><span data-t="t99">Most families choose this</span></span></article>
+        <article class="pc"><h3><span data-t="t100">Home Plan</span></h3><p class="amt">$599<small><span data-t="t92">one-time</span></small></p><p><span data-t="t101">A 90-minute visit covering every room, and a plan for the next five years as needs change.</span></p></article>
       </div>
-      <ul class="extras"><li><b>+$99</b> one-time for a second person in the same home</li><li><b>$75</b> one-time re-check after the work</li><li>Contractors in our network never add a fee to your quote</li></ul>
-      <div class="actions" style="margin-top:40px"><a class="btn btn-p" href="#top">Book a Visit</a><span class="muted" style="font-size:16px">Full refund until 48 hours before the visit.</span></div>
+      <ul class="extras"><li><b>+$99</b><span data-t="t102"> one-time for a second person in the same home</span></li><li><b>$75</b><span data-t="t103"> one-time re-check after the work</span></li><li><span data-t="t104">Contractors in our network never add a fee to your quote</span></li></ul>
+      <div class="actions" style="margin-top:40px"><a class="btn btn-p" href="#top"><span data-t="t4">Book a Visit</span></a><span class="muted" style="font-size:16px"><span data-t="t105">Full refund until 48 hours before the visit.</span></span></div>
     </div>
   </section>
 
   <!-- Promises -->
   <section>
     <div class="in">
-      <div class="sec-head"><p class="num">What we promise</p><h2 class="h-l">Plain rules, kept.</h2></div>
+      <div class="sec-head"><p class="num"><span data-t="t106">What we promise</span></p><h2 class="h-l"><span data-t="t107">Plain rules, kept.</span></h2></div>
       <div class="promises">
-        <div><b>Every contractor is checked</b><p>License, liability insurance, workers' comp and lead-safe work for older homes. A lapsed document blocks them automatically.</p></div>
-        <div><b>The person living there decides</b><p>Photos and health details are separate choices, shared only with who they choose, and deleted when they ask.</p></div>
-        <div><b>No surprise fees</b><p>The price you approve is the price you pay. Contractors pay our network fee, never you.</p></div>
-        <div><b>Safety, not medicine</b><p>We find hazards and plan fixes. We don't diagnose or give medical advice.</p></div>
+        <div><b><span data-t="t108">Every contractor is checked</span></b><p><span data-t="t109">License, liability insurance, workers' comp and lead-safe work for older homes. A lapsed document blocks them automatically.</span></p></div>
+        <div><b><span data-t="t110">The person living there decides</span></b><p><span data-t="t111">Photos and health details are separate choices, shared only with who they choose, and deleted when they ask.</span></p></div>
+        <div><b><span data-t="t112">No surprise fees</span></b><p><span data-t="t113">The price you approve is the price you pay. Contractors pay our network fee, never you.</span></p></div>
+        <div><b><span data-t="t114">Safety, not medicine</span></b><p><span data-t="t115">We find hazards and plan fixes. We don't diagnose or give medical advice.</span></p></div>
       </div>
     </div>
   </section>
@@ -413,17 +422,17 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
   <section id="pros" style="padding-top:0">
     <div class="in pros">
       <div class="big">
-        <p class="label" style="color:#a9a6b2">For contractors</p>
-        <h2 class="h-l">Join the Everhome network.</h2>
-        <p>We work directly with a small network of licensed, insured contractors. Every job arrives measured and checked, with a plan and a cut list. You pay 10 to 12% only on work you win.</p>
-        <div class="actions"><a class="btn btn-p" href="#pros">Apply to Join</a><a class="tl" href="#pros">Read the Standards</a></div>
+        <p class="label" style="color:#a9a6b2"><span data-t="t116">For contractors</span></p>
+        <h2 class="h-l"><span data-t="t117">Join the Everhome network.</span></h2>
+        <p><span data-t="t118">We work directly with a small network of licensed, insured contractors. Every job arrives measured and checked, with a plan and a cut list. You pay 10 to 12% only on work you win.</span></p>
+        <div class="actions"><a class="btn btn-p" href="#pros"><span data-t="t119">Apply to Join</span></a><a class="tl" href="#pros"><span data-t="t120">Read the Standards</span></a></div>
       </div>
       <div class="side">
-        <p class="label">For partners</p>
-        <h3 class="h-m">Use our network for your clients.</h3>
-        <p>Home care agencies and senior living teams can list their clients' jobs with us and get the same checked contractors.</p>
-        <ul><li>One coordinator per home</li><li>Same standards, same follow-up</li><li>Monthly partner listing</li></ul>
-        <div class="actions" style="margin-top:auto"><a class="btn btn-s" href="#pros">Talk to Us</a></div>
+        <p class="label"><span data-t="t121">For partners</span></p>
+        <h3 class="h-m"><span data-t="t122">Use our network for your clients.</span></h3>
+        <p><span data-t="t123">Home care agencies and senior living teams can list their clients' jobs with us and get the same checked contractors.</span></p>
+        <ul><li><span data-t="t124">One coordinator per home</span></li><li><span data-t="t125">Same standards, same follow-up</span></li><li><span data-t="t126">Monthly partner listing</span></li></ul>
+        <div class="actions" style="margin-top:auto"><a class="btn btn-s" href="#pros"><span data-t="t127">Talk to Us</span></a></div>
       </div>
     </div>
   </section>
@@ -432,20 +441,33 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
 <footer>
   <div class="in">
     <div class="foot-top">
-      <div style="display:grid;gap:14px"><a class="brand" href="#top"><img src="img/everhome-mark-ink.svg" alt="">Everhome</a><p class="muted" style="margin:0;font-size:16px">For families across Minnesota.</p>
+      <div style="display:grid;gap:14px"><a class="brand" href="#top"><img src="img/everhome-mark-ink.svg" alt="">Everhome</a><p class="muted" style="margin:0;font-size:16px"><span data-t="t128">For families across Minnesota.</span></p>
         <ul class="flags sm" aria-label="Languages"><li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="United States flag"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg></li><li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Somali flag"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg></li><li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Spanish flag"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg></li></ul></div>
-      <nav aria-label="Footer"><a href="#how">How It Works</a><a href="#story">A Real Example</a><a href="#pricing">Pricing</a><a href="#pros">For Contractors</a></nav>
+      <nav aria-label="Footer"><a href="#how"><span data-t="t0">How It Works</span></a><a href="#story"><span data-t="t1">A Real Example</span></a><a href="#pricing"><span data-t="t2">Pricing</span></a><a href="#pros"><span data-t="t3">For Contractors</span></a></nav>
     </div>
-    <p class="signoff">More years at home.</p>
-    <p class="legal">Everhome is home safety consulting, not medical or therapy services. Work is carried out by independent, licensed contractors in the Everhome network. A mockup: people, homes, prices and contractors shown are examples.</p>
+    <p class="signoff"><span data-t="t129">More years at home.</span></p>
+    <p class="legal"><span data-t="t130">Everhome is home safety consulting, not medical or therapy services. Work is carried out by independent, licensed contractors in the Everhome network. A mockup: people, homes, prices and contractors shown are examples.</span></p>
   </div>
 </footer>
 
+<script src="i18n.js"></script>
 <script>
 (() => {
-  const words = ['Mom.', 'Dad.', 'Grandma.', 'Grandpa.', 'Aunt.', 'Uncle.'];
   const rot = document.getElementById('rot');
   let i = 0;
+  const I = window.EH_I18N || { es: {}, so: {}, rot: {} };
+  let words = I.rot.en || ['Mom.', 'Dad.', 'Grandma.', 'Grandpa.', 'Aunt.', 'Uncle.'];
+  const els = [...document.querySelectorAll('[data-t]')];
+  els.forEach((el) => { el.dataset.en = el.innerHTML; });
+  function setLang(l) {
+    if (!['en', 'es', 'so'].includes(l)) l = 'en';
+    els.forEach((el) => { el.innerHTML = l === 'en' ? el.dataset.en : (I[l][el.dataset.t] ?? el.dataset.en); });
+    document.documentElement.lang = l;
+    words = I.rot[l] || words; i = 0; rot.textContent = words[0];
+    document.querySelectorAll('.lsw button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+    try { localStorage.setItem('everhome-lang', l); } catch (e) { /* no storage: fine */ }
+  }
+  document.querySelectorAll('.lsw button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.l)));
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
     rot.classList.add('out');
     setTimeout(() => { i = (i + 1) % words.length; rot.textContent = words[i]; rot.classList.remove('out'); }, 360);
@@ -455,6 +477,10 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
     ba.classList.toggle('after', b.dataset.v === 'after');
     ba.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
   }));
+  let saved = null; try { saved = localStorage.getItem('everhome-lang'); } catch (e) { /* none */ }
+  const fromHash = location.hash.replace('#', '');
+  setLang(['es', 'so', 'en'].includes(fromHash) ? fromHash : (saved || 'en'));
+  addEventListener('hashchange', () => { const h = location.hash.replace('#', ''); if (['es', 'so', 'en'].includes(h)) setLang(h); });
   const bar = document.getElementById('top-bar');
   addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
 })();
