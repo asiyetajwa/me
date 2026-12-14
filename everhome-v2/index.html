@@ -1,0 +1,461 @@
+<title>Everhome Landing Mockup</title>
+<meta name="description" content="Everhome: home safety for Minnesota families. We find what makes a home hard to live in, plan the fixes, and our own vetted contractors do the work.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<style>
+/* Layout: an editorial page in the Everhome brand kit. Paper ground, flat lavender fields, big grotesk type, slender controls. One deliberate light look. */
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF; }
+:root {
+  color-scheme: light;
+  --ink: #141317; --ink-2: #45434e; --ink-3: #66636f;
+  --paper: #f6f5f1; --white: #ffffff; --mist: #ececef; --line: #dcdad3;
+  --lavender: #b8aeea; --lavender-soft: #e4dff7; --lime: #d5f36b; --flame: #ec5b2c; --risk-ink: #b23a14; --ok-ink: #3d5a0b;
+  --sand: #e7dcc6; --night: #343c5e;
+  --display: "Schibsted Grotesk", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --text: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --accent: "Newsreader", Georgia, serif;
+  --gut: max(16px, env(safe-area-inset-left, 0px));
+  --gut-r: max(16px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 19px/1.5 var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--night); outline-offset: 3px; border-radius: 8px; }
+.in { max-width: 1320px; margin: 0 auto; padding-left: calc(var(--gut) + 24px); padding-right: calc(var(--gut-r) + 24px); }
+@media (max-width: 640px) { .in { padding-left: var(--gut); padding-right: var(--gut-r); } }
+.label { font: 700 13px/1.2 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
+.h-xl { font: 600 clamp(52px, 7.4vw, 112px)/.92 var(--display); letter-spacing: -.04em; margin: 0; text-wrap: balance; }
+.h-l { font: 600 clamp(38px, 5.2vw, 72px)/.98 var(--display); letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.h-m { font: 600 clamp(28px, 3vw, 40px)/1.06 var(--display); letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+.h-s { font: 600 24px/1.15 var(--display); letter-spacing: -.015em; margin: 0; }
+.lead { font-size: 21px; line-height: 1.55; color: var(--ink-2); max-width: 36em; margin: 0; }
+.quote { font: italic 400 clamp(30px, 3.4vw, 46px)/1.1 var(--accent); margin: 0; letter-spacing: -.01em; }
+.muted { color: var(--ink-3); }
+
+/* Slender buttons from the kit: 40px, 1px lines, one row */
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; font: 600 15px var(--text); letter-spacing: .01em; text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; }
+.btn-p { background: var(--ink); color: var(--white); }
+.btn-s { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn-n { background: var(--night); color: var(--white); }
+.tl { font: 600 15px var(--text); color: var(--ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; text-decoration-color: var(--ink-3); }
+.actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+/* Nav */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--paper); border-bottom: 1px solid transparent; transition: border-color .3s; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+header.scrolled { border-bottom-color: var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 22px var(--display); letter-spacing: -.02em; }
+.brand img { height: 26px; width: auto; }
+.links { display: flex; gap: 30px; } .links a { text-decoration: none; font: 600 15px var(--text); color: var(--ink-2); } .links a:hover { color: var(--ink); }
+@media (max-width: 900px) { .links { display: none; } }
+
+/* Hero */
+.hero { padding: 48px 0 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.hero h1 .rot { display: block; color: var(--night); transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1); }
+.hero h1 .rot.out { opacity: 0; transform: translateY(.18em); }
+.hero .lead { margin: 30px 0 30px; }
+.hero-art { position: relative; background: var(--lavender); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.hero-art .render { position: relative; border-radius: 18px; overflow: hidden; }
+.hero-art .render img { width: 100%; }
+.mk { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--flame); box-shadow: 0 0 0 3px var(--white); }
+.hero-art .cap { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+.hero-art .cap p { margin: 0; font: 600 17px/1.35 var(--text); max-width: 20em; }
+.count { font: 600 64px/.9 var(--display); letter-spacing: -.04em; }
+.count small { display: block; font: 700 13px var(--text); letter-spacing: .12em; text-transform: uppercase; margin-top: 6px; }
+@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } .hero-art { aspect-ratio: auto; gap: 24px; } }
+
+/* Languages strip */
+.langs { margin-top: 56px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.langs .in { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; }
+.flags { display: flex; gap: 26px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.flags li { display: flex; align-items: center; gap: 10px; font: 600 16px var(--text); }
+.flag { width: 36px; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
+
+section { padding: 120px 0; }
+@media (max-width: 640px) { section { padding: 72px 0; } }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px; margin-bottom: 56px; align-items: start; }
+.sec-head .num { font: 600 15px var(--text); color: var(--ink-3); }
+@media (max-width: 900px) { .sec-head { grid-template-columns: 1fr; gap: 14px; } }
+
+/* Statement */
+.statement { background: var(--lavender); }
+.statement .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 32px; }
+.statement .label { color: var(--ink-2); }
+.statement p.big { font: 600 clamp(34px, 4.6vw, 64px)/1.02 var(--display); letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.statement p.small { margin: 28px 0 0; font-size: 19px; color: var(--ink-2); max-width: 34em; }
+@media (max-width: 900px) { .statement .in { grid-template-columns: 1fr; } }
+
+/* Story */
+.story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.beat { background: var(--white); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.beat .step { font: 600 15px var(--text); color: var(--ink-3); }
+.beat .h-s { max-width: 14em; }
+.who { display: flex; align-items: center; gap: 12px; } .who img { width: 56px; height: 56px; } .who b { display: block; font-size: 17px; } .who span { font-size: 15px; color: var(--ink-3); }
+.bubble { margin: 0; padding: 14px 18px; border-radius: 20px; font-size: 18px; line-height: 1.4; }
+.bubble.fam { background: var(--paper); border-bottom-right-radius: 6px; }
+.bubble.eva { background: var(--lavender-soft); border-bottom-left-radius: 6px; }
+.eva-row { display: flex; gap: 10px; align-items: flex-end; }
+.eva-ic { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--lavender); display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+.eva-ic i { width: 4px; height: 4px; border-radius: 50%; background: var(--ink); }
+.eva-ic.on i { border-radius: 2px; animation: talk 1s ease-in-out infinite; } .eva-ic.on i:nth-child(2) { animation-delay: -.35s; } .eva-ic.on i:nth-child(3) { animation-delay: -.7s; }
+@keyframes talk { 0%, 100% { height: 6px; } 50% { height: 16px; } }
+.beat .quote { font-size: clamp(26px, 2.4vw, 32px); }
+.plan { width: 100%; background: var(--paper); border-radius: 18px; padding: 10px; }
+.plan .w { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.plan .rm { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.plan .d { fill: none; stroke: var(--night); stroke-width: 2; }
+.plan .sw { fill: var(--lavender-soft); }
+.plan .lb { font: 700 15px var(--text); fill: var(--ink-2); }
+.plan .x { stroke: var(--risk-ink); stroke-width: 3; }
+.plan .rt { fill: none; stroke: var(--ok-ink); stroke-width: 3.5; stroke-dasharray: 9 8; stroke-linecap: round; }
+.plan .bag { fill: none; stroke: var(--ok-ink); stroke-width: 2.5; }
+.tag { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; font: 700 14px var(--text); width: fit-content; }
+.tag i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.t-risk { background: var(--flame); } .t-ok { background: var(--lime); } .t-sand { background: var(--sand); } .t-draft { box-shadow: inset 0 0 0 1px var(--ink-3); color: var(--ink-2); }
+.strike { text-decoration: line-through; color: var(--ink-3); margin: 0; font-size: 17px; }
+@media (max-width: 1000px) { .story { grid-template-columns: 1fr; } }
+
+/* How it works */
+.steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.steps li { display: grid; grid-template-columns: 90px minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; padding: 34px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.steps .n { font: 600 44px/1 var(--display); letter-spacing: -.03em; }
+.steps p { margin: 10px 0 0; color: var(--ink-2); max-width: 32em; }
+.steps .vis { min-width: 0; }
+.scan { position: relative; border-radius: 18px; overflow: hidden; height: 260px; }
+.scan img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; filter: brightness(.9); }
+.scan svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scan .wire { fill: none; stroke: #8fd3ff; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.chip { position: absolute; padding: 6px 12px; border-radius: 12px; background: rgba(20, 19, 23, .86); color: var(--white); font: 700 14px var(--text); border: 1px solid #8fd3ff; white-space: nowrap; }
+.chip.warn { border-color: #ffb067; } .chip.risk { border-color: #ff8a70; }
+.case { background: var(--white); border-radius: 18px; padding: 18px 20px; }
+.case table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.case th { text-align: left; font: 700 12px var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-bottom: 6px; }
+.case td { padding: 9px 0; border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .steps li { grid-template-columns: 56px minmax(0, 1fr); } .steps .vis { grid-column: 1 / -1; } .steps .n { font-size: 32px; } }
+
+/* Before and after */
+.ba { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.ba-stage { position: relative; background: var(--white); border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.ba-img { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 1672 / 941; background: var(--mist); }
+.ba-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .7s ease; }
+.ba-img img.after { opacity: 0; }
+.ba-stage.after .ba-img img.after { opacity: 1; } .ba-stage.after .ba-img img.today { opacity: 0; }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--mist); width: fit-content; }
+.seg button { height: 34px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; font: 600 15px var(--text); color: var(--ink-2); cursor: pointer; }
+.seg button[aria-selected="true"] { background: var(--night); color: var(--white); }
+.fixlist { background: var(--white); border-radius: 28px; padding: 24px 26px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fixlist ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.fixlist li { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 13px 0; border-top: 1px solid var(--line); font-size: 17px; }
+.fixlist li span { color: var(--ink-3); font-size: 15px; white-space: nowrap; }
+.fixlist .tot { margin-top: auto; padding-top: 18px; font-size: 16px; color: var(--ink-2); }
+.clash { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.clash .card { background: var(--white); border-radius: 28px; padding: 24px; display: grid; gap: 14px; min-width: 0; }
+@media (max-width: 960px) { .ba, .clash { grid-template-columns: 1fr; } }
+
+/* Follow-through */
+.follow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; }
+.coord { background: var(--night); color: var(--white); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 22px; }
+.coord .who b { font-size: 20px; } .coord .who span { color: #c9cde0; }
+.coord p { margin: 0; color: #dfe2ee; font-size: 18px; }
+.coord .line { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .18); font-size: 17px; }
+.answers { background: var(--white); border-radius: 28px; padding: 32px; display: grid; gap: 18px; }
+.ans { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.ans img { width: 56px; height: 56px; }
+.ans b { display: block; font-size: 17px; } .ans span { font-size: 16px; color: var(--ink-2); }
+@media (max-width: 960px) { .follow { grid-template-columns: 1fr; } .ans { grid-template-columns: 48px minmax(0, 1fr); } .ans .tag { grid-column: 2; } .ans img { width: 48px; height: 48px; } }
+
+/* Pricing */
+.prices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pc { background: var(--white); border-radius: 24px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pc.hl { background: var(--ink); color: var(--white); } .pc.hl p { color: #cfcdd6; } .pc.hl .amt small { color: #b5b2bd; }
+.pc h3 { margin: 0; font: 600 21px var(--display); letter-spacing: -.01em; }
+.pc .amt { font: 600 48px/1 var(--display); letter-spacing: -.035em; margin: 6px 0 4px; }
+.pc .amt small { font: 400 15px var(--text); letter-spacing: 0; color: var(--ink-3); margin-left: 4px; }
+.pc p { margin: 0; color: var(--ink-2); font-size: 17px; }
+.pc .tag { margin-top: auto; }
+.extras { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 17px; color: var(--ink-2); }
+.extras b { color: var(--ink); }
+@media (max-width: 1080px) { .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .prices { grid-template-columns: 1fr; } }
+
+/* Promises */
+.promises { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; border-top: 1px solid var(--ink); padding-top: 30px; }
+.promises b { font: 600 21px/1.2 var(--display); letter-spacing: -.01em; display: block; }
+.promises p { margin: 10px 0 0; color: var(--ink-2); font-size: 17px; }
+@media (max-width: 960px) { .promises { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .promises { grid-template-columns: 1fr; } }
+
+/* Contractors */
+.pros { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; }
+.pros .big { background: var(--ink); color: var(--white); border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 22px; }
+.pros .big p { margin: 0; color: #d6d4dc; font-size: 19px; max-width: 32em; }
+.pros .big .btn-p { background: var(--white); color: var(--ink); }
+.pros .big .tl { color: var(--white); text-decoration-color: #8f8c98; }
+.pros .side { background: var(--sand); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.pros .side p { margin: 0; font-size: 18px; color: var(--ink-2); }
+.pros ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 17px; }
+.pros ul li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); margin-right: 10px; vertical-align: 2px; }
+@media (max-width: 960px) { .pros { grid-template-columns: 1fr; } }
+
+/* Footer */
+footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
+.foot-top { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.foot-top nav { display: flex; gap: 28px; flex-wrap: wrap; } .foot-top nav a { text-decoration: none; font: 600 15px var(--text); color: var(--ink-2); }
+.signoff { font: 600 clamp(56px, 11vw, 168px)/.9 var(--display); letter-spacing: -.045em; margin: 72px 0 28px; }
+.legal { font-size: 15px; color: var(--ink-3); max-width: 60em; margin: 0; }
+.flags.sm .flag { width: 30px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+
+<header id="top-bar">
+  <div class="in nav">
+    <a class="brand" href="#top"><img src="img/everhome-mark-ink.svg" alt="">Everhome</a>
+    <nav class="links" aria-label="Main"><a href="#how">How It Works</a><a href="#story">A Real Example</a><a href="#pricing">Pricing</a><a href="#pros">For Contractors</a></nav>
+    <a class="btn btn-p" href="#pricing">Book a Visit</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="in hero-grid">
+      <div>
+        <p class="label">Home safety for Minnesota families</p>
+        <h1 class="h-xl" style="margin-top:22px">Find the fall risks before they find <span class="rot" id="rot" aria-live="polite">Mom.</span></h1>
+        <p class="lead">Everhome looks at a home the way the person living there uses it, plans the fixes, and has our own vetted contractors do the work. One coordinator manages it until it is done.</p>
+        <div class="actions"><a class="btn btn-p" href="#pricing">Book a Visit</a><a class="tl" href="#how">See How It Works</a></div>
+      </div>
+      <div class="hero-art">
+        <div class="render">
+          <img src="img/home-today.jpg" alt="A model of Khadra's home from the scan, with five places marked where a fall is likely">
+          <i class="mk" style="left:33%;top:39%"></i><i class="mk" style="left:10%;top:52%"></i><i class="mk" style="left:64%;top:56%"></i><i class="mk" style="left:47%;top:29%"></i><i class="mk" style="left:50.5%;top:60%"></i>
+        </div>
+        <div class="cap"><p>Khadra's home after a one-hour visit: five places where a fall is likely, each with a fix and a price.</p><div class="count">5<small>to fix</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="langs">
+    <div class="in">
+      <ul class="flags" aria-label="Languages we speak">
+        <li><svg class="flag" viewBox="0 0 38 20" role="img" aria-label="United States flag"><rect width="38" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="38" height="1.54"/><rect y="3.08" width="38" height="1.54"/><rect y="6.15" width="38" height="1.54"/><rect y="9.23" width="38" height="1.54"/><rect y="12.31" width="38" height="1.54"/><rect y="15.38" width="38" height="1.54"/><rect y="18.46" width="38" height="1.54"/></g><rect width="15.2" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.5" cy="2" r=".55"/><circle cx="5.5" cy="2" r=".55"/><circle cx="8.5" cy="2" r=".55"/><circle cx="11.5" cy="2" r=".55"/><circle cx="4" cy="4.2" r=".55"/><circle cx="7" cy="4.2" r=".55"/><circle cx="10" cy="4.2" r=".55"/><circle cx="13" cy="4.2" r=".55"/><circle cx="2.5" cy="6.4" r=".55"/><circle cx="5.5" cy="6.4" r=".55"/><circle cx="8.5" cy="6.4" r=".55"/><circle cx="11.5" cy="6.4" r=".55"/><circle cx="4" cy="8.6" r=".55"/><circle cx="7" cy="8.6" r=".55"/><circle cx="10" cy="8.6" r=".55"/><circle cx="13" cy="8.6" r=".55"/></g></svg>English</li>
+        <li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Somali flag"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg><span lang="so">Soomaali</span></li>
+        <li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Spanish flag"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg><span lang="es">Español</span></li>
+      </ul>
+      <p class="muted" style="margin:0;font-size:16px">Call or text us in your language: <b style="color:var(--ink)">651-555-0142</b></p>
+    </div>
+  </div>
+
+  <!-- Statement -->
+  <section class="statement">
+    <div class="in">
+      <p class="label">Where every visit starts</p>
+      <div>
+        <p class="big">"What have you stopped doing at home that you'd like to do again?"</p>
+        <p class="small">We ask the person who lives there first. The answer decides the job, so the money goes to the fix that matters, not the one that looked obvious from three states away.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story">
+    <div class="in">
+      <div class="sec-head"><p class="num">A real example, with fictional names</p><h2 class="h-l">The wrong door.</h2></div>
+      <div class="story">
+        <article class="beat">
+          <p class="step">01 The request</p>
+          <div class="who"><img src="avatars/avatar-amina.svg" alt=""><div><b>Amina</b><span>Daughter, in Seattle</span></div></div>
+          <p class="bubble fam">Mom needs a rail at the front door. Can someone come and look?</p>
+          <div class="eva-row"><span class="eva-ic on" aria-label="Eva, speaking"><i></i><i></i><i></i></span><p class="bubble eva">Of course. Before I book anything, may I call your mother and ask what is hardest for her?</p></div>
+        </article>
+        <article class="beat">
+          <p class="step">02 Asking Khadra</p>
+          <div class="who"><img src="avatars/avatar-khadra.svg" alt=""><div><b>Khadra, 81</b><span>Apple Valley · speaks Somali</span></div></div>
+          <p class="quote">"I don't use the front door. I come in through the garage with my groceries."</p>
+          <p class="muted" style="margin:0;font-size:16px">Asked in Somali, by phone. She agreed to share only the appointment time with Amina.</p>
+        </article>
+        <article class="beat">
+          <p class="step">03 The right job</p>
+          <svg class="plan" viewBox="0 0 400 250" role="img" aria-label="Floor plan: the front-door rail is crossed out, and a route runs from the garage to the kitchen">
+            <path class="w" d="M120 20 H390 V230 H120 Z"/><path class="w" d="M20 70 H120 V230 H20 Z"/>
+            <path class="rm" d="M250 20 V120 M120 120 H200 M240 120 H390"/>
+            <rect class="rm" x="135" y="190" width="90" height="28" rx="3"/>
+            <path class="sw" d="M120 140 L160 140 A40 40 0 0 1 120 180 Z"/><path class="d" d="M120 140 L160 140 A40 40 0 0 1 120 180"/>
+            <path class="d" d="M310 230 L310 196 A34 34 0 0 1 344 230"/>
+            <line class="x" x1="292" y1="214" x2="362" y2="246"/><line class="x" x1="362" y1="214" x2="292" y2="246"/>
+            <path class="rt" d="M60 200 L60 160 L135 160 L175 190"/>
+            <g transform="translate(182 174)"><path class="bag" d="M-10 0 h20 l-2 18 h-16z M-5 0 v-4 a5 5 0 0 1 10 0 v4"/></g>
+            <text class="lb" x="70" y="58" text-anchor="middle">Garage</text><text class="lb" x="180" y="108" text-anchor="middle">Kitchen</text><text class="lb" x="320" y="70" text-anchor="middle">Living room</text>
+          </svg>
+          <p class="strike">Rail at the front door</p>
+          <p class="h-s">Garage entry: a rail, a safe step, and a shelf to set the groceries down.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" style="padding-top:0">
+    <div class="in">
+      <div class="sec-head"><p class="num">How it works</p><h2 class="h-l">Four steps, one person in charge.</h2></div>
+      <ol class="steps">
+        <li><span class="n">01</span><div><h3 class="h-m">Listen</h3><p>Call, text or use the app, in English, Somali or Spanish. We ask the person who lives there what is hard, and what they want to share with family.</p></div>
+          <div class="vis"><div class="eva-row"><span class="eva-ic" aria-label="Eva, at rest"><i></i><i></i><i></i></span><p class="bubble eva" style="font-size:17px">I'll let Amina know the appointment time, and nothing else.</p></div></div></li>
+        <li><span class="n">02</span><div><h3 class="h-m">Measure</h3><p>An assessor scans each room in about a minute, then checks every measurement a fix depends on with a tape. Nothing is quoted on a guess.</p></div>
+          <div class="vis"><div class="scan"><img src="img/bathroom.jpg" alt="The bathroom during the scan">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="wire" points="3,13.5 18,24.5 18,69.5 3,88"/><polyline class="wire" points="100,50.5 60.5,51 90,70.5 100,70.5"/></svg>
+            <span class="chip warn" style="left:4%;top:38%">Door 29.5 in</span><span class="chip risk" style="left:52%;top:58%">Tub rim 17 in</span></div></div></li>
+        <li><span class="n">03</span><div><h3 class="h-m">Plan</h3><p>You see the home today and after the fixes, with a price for each one. The plan stays a draft until the assessor signs off.</p></div>
+          <div class="vis"><div class="actions" style="gap:10px"><span class="tag t-risk"><i></i>5 to fix</span><span class="tag t-draft">Draft until checked</span><span class="tag t-ok"><i></i>Checked</span></div></div></li>
+        <li><span class="n">04</span><div><h3 class="h-m">Fix and follow up</h3><p>Contractors from our network quote the same job, line by line. Your coordinator manages the work and calls back until the person living there says it is better.</p></div>
+          <div class="vis"><div class="case"><table><tr><th>Open item</th><th>Who</th><th>Next</th></tr><tr><td>Garage rail and step</td><td>Riverbend</td><td>Tue 2 Dec</td></tr><tr><td>Grab bars</td><td>Riverbend</td><td>Wed 3 Dec</td></tr><tr><td>Call Khadra</td><td>Jo</td><td>Fri 5 Dec</td></tr></table></div></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Before and after -->
+  <section id="see" style="background:var(--mist)">
+    <div class="in">
+      <div class="sec-head"><p class="num">See it before it's built</p><h2 class="h-l">The same home, after the work.</h2></div>
+      <div class="ba">
+        <div class="ba-stage" id="ba">
+          <div class="seg" role="tablist" aria-label="Show the home"><button role="tab" aria-selected="true" data-v="today">Today</button><button role="tab" aria-selected="false" data-v="after">After the Fixes</button></div>
+          <div class="ba-img"><img class="today" src="img/home-today.jpg" alt="Khadra's home today: a tub, a single stair rail, a thick rug"><img class="after" src="img/home-after.jpg" alt="The same home after the fixes: a walk-in shower, rails on both sides of the stairs, a flat rug"></div>
+        </div>
+        <div class="fixlist">
+          <p class="label">Khadra's plan</p>
+          <ul>
+            <li>Garage rail, step and shelf<span>$1,150 to $1,600</span></li>
+            <li>Walk-in shower and grab bars<span>$5,800 to $7,500</span></li>
+            <li>Second rail on the stairs<span>$350 to $650</span></li>
+            <li>Path lights to the bathroom<span>$80 to $200</span></li>
+            <li>A flat, low-pile rug<span>$80 to $150</span></li>
+          </ul>
+          <p class="tot">Example prices. Every quote comes from our network, line by line.</p>
+        </div>
+      </div>
+      <div class="clash">
+        <div class="card">
+          <p class="label">Tested before anyone buys</p>
+          <svg class="plan" viewBox="0 0 360 170" role="img" aria-label="The garage door swings into the planned shelf; on the other side of the door it clears">
+            <path class="w" d="M90 10 V60 M90 120 V160 M90 160 H350"/>
+            <path class="sw" d="M90 60 L140 60 A50 60 0 0 1 90 120 Z"/><path class="d" d="M90 60 L140 60 A50 60 0 0 1 90 120"/>
+            <rect x="96" y="70" width="36" height="20" rx="3" fill="var(--flame)"/>
+            <rect x="96" y="128" width="36" height="20" rx="3" fill="var(--lime)" stroke="var(--ok-ink)" stroke-width="1.5"/>
+            <text class="lb" x="150" y="86">The door hits the shelf</text><text class="lb" x="150" y="144">Other side: clears by 4 in</text>
+          </svg>
+        </div>
+        <div class="card">
+          <p class="label">Room checked for her cane</p>
+          <p class="h-s">Every plan is drawn for the person, not for an average. The path from bed to bathroom is measured and lit for how Khadra walks at night.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Follow-through -->
+  <section>
+    <div class="in">
+      <div class="sec-head"><p class="num">After the work</p><h2 class="h-l">Done has two answers.</h2></div>
+      <div class="follow">
+        <div class="coord">
+          <div class="who"><img src="avatars/avatar-jo.svg" alt=""><div><b>Jo</b><span>Your Everhome coordinator</span></div></div>
+          <p>One person owns the job from the first call to the last check. Every open item has a name, a next step and a date.</p>
+          <div><div class="line"><span>Assessor visit</span><span>Tue 25 Nov</span></div><div class="line"><span>Work starts</span><span>Tue 2 Dec</span></div><div class="line"><span>Re-check visit</span><span>Fri 12 Dec</span></div></div>
+        </div>
+        <div class="answers">
+          <p class="label">The job is closed only when both say yes</p>
+          <div class="ans"><img src="avatars/avatar-luis.svg" alt=""><div><b>Riverbend Access Co.</b><span>"Rail, step and shelf installed."</span></div><span class="tag t-ok"><i></i>Installed</span></div>
+          <div class="ans"><img src="avatars/avatar-khadra.svg" alt=""><div><b>Khadra</b><span>"The shelf is on the wrong side of the door."</span></div><span class="tag t-risk"><i></i>Not yet</span></div>
+          <div class="ans"><img src="avatars/avatar-jo.svg" alt=""><div><b>Jo</b><span>Calls back the same day. Riverbend moves the shelf on Thursday.</span></div><span class="tag t-sand">Thu 4 Dec</span></div>
+          <div class="ans"><img src="avatars/avatar-khadra.svg" alt=""><div><b>Khadra</b><span>"I carry my groceries in by myself again."</span></div><span class="tag t-ok"><i></i>Closed</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" style="background:var(--mist)">
+    <div class="in">
+      <div class="sec-head"><p class="num">Pricing</p><h2 class="h-l">One-time prices. No subscriptions.</h2></div>
+      <div class="prices">
+        <article class="pc"><h3>Virtual 3D</h3><p class="amt">$199<small>one-time</small></p><p>You scan with your phone, guided step by step. Switch to an assessor visit any time and pay the difference.</p></article>
+        <article class="pc"><h3>In-Person Visit</h3><p class="amt">$299<small>one-time</small></p><p>An assessor walks the home room by room and leaves a written plan.</p><span class="tag t-sand">$250 for our first 5 families</span></article>
+        <article class="pc hl"><h3>Standard 3D</h3><p class="amt">$349<small>one-time</small></p><p>Visit and scan, the home today and after, measurements checked by your assessor, and quotes from our network.</p><span class="tag t-ok">Most families choose this</span></article>
+        <article class="pc"><h3>Home Plan</h3><p class="amt">$599<small>one-time</small></p><p>A 90-minute visit covering every room, and a plan for the next five years as needs change.</p></article>
+      </div>
+      <ul class="extras"><li><b>+$99</b> one-time for a second person in the same home</li><li><b>$75</b> one-time re-check after the work</li><li>Contractors in our network never add a fee to your quote</li></ul>
+      <div class="actions" style="margin-top:40px"><a class="btn btn-p" href="#top">Book a Visit</a><span class="muted" style="font-size:16px">Full refund until 48 hours before the visit.</span></div>
+    </div>
+  </section>
+
+  <!-- Promises -->
+  <section>
+    <div class="in">
+      <div class="sec-head"><p class="num">What we promise</p><h2 class="h-l">Plain rules, kept.</h2></div>
+      <div class="promises">
+        <div><b>Every contractor is checked</b><p>License, liability insurance, workers' comp and lead-safe work for older homes. A lapsed document blocks them automatically.</p></div>
+        <div><b>The person living there decides</b><p>Photos and health details are separate choices, shared only with who they choose, and deleted when they ask.</p></div>
+        <div><b>No surprise fees</b><p>The price you approve is the price you pay. Contractors pay our network fee, never you.</p></div>
+        <div><b>Safety, not medicine</b><p>We find hazards and plan fixes. We don't diagnose or give medical advice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contractors and partners -->
+  <section id="pros" style="padding-top:0">
+    <div class="in pros">
+      <div class="big">
+        <p class="label" style="color:#a9a6b2">For contractors</p>
+        <h2 class="h-l">Join the Everhome network.</h2>
+        <p>We work directly with a small network of licensed, insured contractors. Every job arrives measured and checked, with a plan and a cut list. You pay 10 to 12% only on work you win.</p>
+        <div class="actions"><a class="btn btn-p" href="#pros">Apply to Join</a><a class="tl" href="#pros">Read the Standards</a></div>
+      </div>
+      <div class="side">
+        <p class="label">For partners</p>
+        <h3 class="h-m">Use our network for your clients.</h3>
+        <p>Home care agencies and senior living teams can list their clients' jobs with us and get the same checked contractors.</p>
+        <ul><li>One coordinator per home</li><li>Same standards, same follow-up</li><li>Monthly partner listing</li></ul>
+        <div class="actions" style="margin-top:auto"><a class="btn btn-s" href="#pros">Talk to Us</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="foot-top">
+      <div style="display:grid;gap:14px"><a class="brand" href="#top"><img src="img/everhome-mark-ink.svg" alt="">Everhome</a><p class="muted" style="margin:0;font-size:16px">For families across Minnesota.</p>
+        <ul class="flags sm" aria-label="Languages"><li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="United States flag"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg></li><li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Somali flag"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg></li><li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Spanish flag"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg></li></ul></div>
+      <nav aria-label="Footer"><a href="#how">How It Works</a><a href="#story">A Real Example</a><a href="#pricing">Pricing</a><a href="#pros">For Contractors</a></nav>
+    </div>
+    <p class="signoff">More years at home.</p>
+    <p class="legal">Everhome is home safety consulting, not medical or therapy services. Work is carried out by independent, licensed contractors in the Everhome network. A mockup: people, homes, prices and contractors shown are examples.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const words = ['Mom.', 'Dad.', 'Grandma.', 'Grandpa.', 'Aunt.', 'Uncle.'];
+  const rot = document.getElementById('rot');
+  let i = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+    rot.classList.add('out');
+    setTimeout(() => { i = (i + 1) % words.length; rot.textContent = words[i]; rot.classList.remove('out'); }, 360);
+  }, 2400);
+  const ba = document.getElementById('ba');
+  ba.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+    ba.classList.toggle('after', b.dataset.v === 'after');
+    ba.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+  }));
+  const bar = document.getElementById('top-bar');
+  addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
+})();
+</script>
