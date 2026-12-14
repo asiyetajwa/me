@@ -1,1 +1,1 @@
-Default profile pictures. Flat characters, one palette colour each; show on `paper` or `white`, cropped in a circle or standing free. Assign one per person and keep it.
+Default profile pictures: line-drawn portraits on a soft grey rounded tile, cast for Everhome families (Khadra, Amina, Hassan, Rosa, Margaret, Walter, Sam) and its people (Jo the coordinator, Luis and Dee from contractors). Show the whole tile; never crop to a circle.

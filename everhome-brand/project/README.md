@@ -32,9 +32,9 @@ Everhome is home safety for Minnesota families: an assessor finds what makes a h
 
 ### Buttons and controls
 
-- One height for every button and tab: `control-h` (52px). Pills: `radius-pill`.
+- Slender: one height for every button and tab, `control-h` (40px), 15px text at weight 600. Pills: `radius-pill`.
 - At most one primary and one secondary button side by side, in one row. **Never stack buttons** on top of each other; on a phone, the second action becomes a text link under the first.
-- Primary: `ink` fill, white text. Secondary: transparent with a `border-control` (1.5px) `ink` border. In the apps the primary is `night`.
+- Primary: `ink` fill, white text. Secondary: transparent with a `border-control` (1px) `ink` line. In the apps the primary is `night`.
 - Focus: a 3px solid `focus` ring.
 
 ### Surfaces, spacing, radius
@@ -51,13 +51,13 @@ Everhome is home safety for Minnesota families: an assessor finds what makes a h
 
 ### People
 
-- Default profile pictures are the Avatars set: flat geometric characters with two eyes and a small smile, one colour each from the palette. Show them on `paper` or `white`, cropped in a circle or standing free.
-- Never use photos of real people as defaults.
+- Default profile pictures are the Avatars set: line-drawn portraits in bold ink lines with black hair and tops, grey shading and pink cheeks, on a soft grey rounded tile. They are cast for Everhome's families: older women and men, women in hijab, grey and white hair.
+- Show the whole tile; never crop it to a circle. Never use photos of real people as defaults.
 
 ### Eva
 
-- Eva is shown with the small voice tag (a lavender tag with three sound bars and the word "Eva"), next to what she says. No orb, no glow, no large animated shape.
-- In a call or a message, Eva's words sit on `lavender-soft`; the family's words sit on `white`.
+- Eva's icon has two states: **at rest**, a `lavender` circle with three small dots; **speaking or listening**, the dots rise into three moving bars. No orb, no glow, no large animated shape.
+- Show Eva only inside examples. In a call or a message, her words sit on `lavender-soft`; the family's words sit on `white`.
 
 ## The apps
 

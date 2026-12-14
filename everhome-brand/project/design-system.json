@@ -11,6 +11,7 @@
  "sections": {},
  "groups": [
   "Logo",
+  "Eva",
   "Avatars"
  ],
  "assetGroups": {
@@ -40,76 +41,98 @@
    "name": "Avatars",
    "tile": "s",
    "order": [
-    "avatar-01-round.svg",
-    "avatar-02-hourglass.svg",
-    "avatar-03-block.svg",
-    "avatar-04-keyhole.svg",
-    "avatar-05-pill.svg",
-    "avatar-06-mushroom.svg",
-    "avatar-07-tilt.svg",
-    "avatar-08-cone.svg",
-    "avatar-09-stack.svg",
-    "avatar-10-tall.svg"
+    "avatar-khadra.svg",
+    "avatar-amina.svg",
+    "avatar-hassan.svg",
+    "avatar-rosa.svg",
+    "avatar-margaret.svg",
+    "avatar-jo.svg",
+    "avatar-luis.svg",
+    "avatar-walter.svg",
+    "avatar-dee.svg",
+    "avatar-sam.svg"
    ],
    "files": {
-    "avatar-01-round.svg": {
-     "name": "avatar-01-round.svg",
-     "blob": "0960e39729146963cd7f072f493a64b6",
-     "size": 479,
+    "avatar-khadra.svg": {
+     "name": "avatar-khadra.svg",
+     "blob": "0a883d7a49b418144d8ecc0e433ae64f",
+     "size": 1613,
      "type": "image/svg+xml"
     },
-    "avatar-02-hourglass.svg": {
-     "name": "avatar-02-hourglass.svg",
-     "blob": "86c1da5729caea45925dca0a7461cb00",
-     "size": 443,
+    "avatar-amina.svg": {
+     "name": "avatar-amina.svg",
+     "blob": "d295b2427481f5d40f67768822e5e899",
+     "size": 1319,
      "type": "image/svg+xml"
     },
-    "avatar-03-block.svg": {
-     "name": "avatar-03-block.svg",
-     "blob": "8aa3cf6341c173390dce471fb9f7e944",
-     "size": 505,
+    "avatar-hassan.svg": {
+     "name": "avatar-hassan.svg",
+     "blob": "8f52d145729895793c69429820de0bc2",
+     "size": 1631,
      "type": "image/svg+xml"
     },
-    "avatar-04-keyhole.svg": {
-     "name": "avatar-04-keyhole.svg",
-     "blob": "135f63d9b35e14f720050b1331d88c26",
-     "size": 476,
+    "avatar-rosa.svg": {
+     "name": "avatar-rosa.svg",
+     "blob": "12d55fd9c6d24c2ad08183f209e04d3c",
+     "size": 1863,
      "type": "image/svg+xml"
     },
-    "avatar-05-pill.svg": {
-     "name": "avatar-05-pill.svg",
-     "blob": "493a0cda18fb022a9da51354fe8e70f2",
-     "size": 446,
+    "avatar-margaret.svg": {
+     "name": "avatar-margaret.svg",
+     "blob": "20067232883a8f162bd346bedeffcc11",
+     "size": 2265,
      "type": "image/svg+xml"
     },
-    "avatar-06-mushroom.svg": {
-     "name": "avatar-06-mushroom.svg",
-     "blob": "f01dab2872aa9012c3f64eabecdcb805",
-     "size": 513,
+    "avatar-jo.svg": {
+     "name": "avatar-jo.svg",
+     "blob": "74067921a724f5e94685243d98e69685",
+     "size": 1558,
      "type": "image/svg+xml"
     },
-    "avatar-07-tilt.svg": {
-     "name": "avatar-07-tilt.svg",
-     "blob": "4e868765f3e9d4a5483c1edf1e27e8fa",
-     "size": 590,
+    "avatar-luis.svg": {
+     "name": "avatar-luis.svg",
+     "blob": "3da0ec3f3de888131edad9dee0a1c23b",
+     "size": 2058,
      "type": "image/svg+xml"
     },
-    "avatar-08-cone.svg": {
-     "name": "avatar-08-cone.svg",
-     "blob": "628a0ee4189ed5cbd5888ac13a776e4d",
-     "size": 497,
+    "avatar-walter.svg": {
+     "name": "avatar-walter.svg",
+     "blob": "22bb2eff723ab8c5e84e7f78c850a681",
+     "size": 1656,
      "type": "image/svg+xml"
     },
-    "avatar-09-stack.svg": {
-     "name": "avatar-09-stack.svg",
-     "blob": "adc39f0f706ed1c06d7ba13736da55a4",
-     "size": 586,
+    "avatar-dee.svg": {
+     "name": "avatar-dee.svg",
+     "blob": "7b508164ac742a4fd6ed12e9dd2ed89c",
+     "size": 1548,
      "type": "image/svg+xml"
     },
-    "avatar-10-tall.svg": {
-     "name": "avatar-10-tall.svg",
-     "blob": "c2ba44da7082d2915c6e925789f01c16",
-     "size": 514,
+    "avatar-sam.svg": {
+     "name": "avatar-sam.svg",
+     "blob": "daf1537b38b14867422806e634fa6ff9",
+     "size": 1546,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Eva": {
+   "name": "Eva",
+   "tile": "s",
+   "order": [
+    "eva-rest.svg",
+    "eva-active.svg"
+   ],
+   "files": {
+    "eva-rest.svg": {
+     "name": "eva-rest.svg",
+     "blob": "5f031915b08f5dec9521f9932c5f4488",
+     "size": 281,
+     "type": "image/svg+xml"
+    },
+    "eva-active.svg": {
+     "name": "eva-active.svg",
+     "blob": "ce0584653ddace7562082e200729a3ad",
+     "size": 350,
      "type": "image/svg+xml"
     }
    }
@@ -121,8 +144,8 @@
  },
  "lastChange": {
   "by": "Claude",
-  "at": "2026-12-14T06:51:01Z",
+  "at": "2026-12-14T07:06:05Z",
   "via": "Claude Code",
-  "note": "First brand kit: palette, type, buttons, Eva tag, avatars, app style, floor plans"
+  "note": "Line-drawn portrait avatars, slender 40px buttons, Eva rest and active icons"
  }
 }

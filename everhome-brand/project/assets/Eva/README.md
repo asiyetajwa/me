@@ -1,0 +1,1 @@
+Eva's icon. `eva-rest.svg`: lavender circle, three ink dots, for when she is quiet. `eva-active.svg`: the dots risen into three bars, for when she is speaking or listening (animate the bars in live UI).

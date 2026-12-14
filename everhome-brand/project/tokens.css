@@ -34,9 +34,9 @@
   --radius-lg: 28px;
   --radius-pill: 999px;
   --border-hair: 1px;
-  --border-control: 1.5px;
-  --control-h: 52px;
-  --control-h-sm: 40px;
+  --border-control: 1px;
+  --control-h: 40px;
+  --control-h-sm: 32px;
   --font-display: "Schibsted Grotesk", "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --font-text: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --font-accent: "Newsreader", Georgia, serif;
