@@ -597,7 +597,6 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
         <h3 class="h-m"><span data-t="t122">Use our network for your clients.</span></h3>
         <p><span data-t="t123">Home care agencies and senior living teams can list their clients' jobs with us and get the same checked contractors.</span></p>
         <ul><li><span data-t="t124">One coordinator per home</span></li><li><span data-t="t125">Same standards, same follow-up</span></li><li><span data-t="t126">Monthly partner listing</span></li></ul>
-        <div class="actions" style="margin-top:auto"><a class="btn btn-s" href="#waitlist" data-wl="partner"><span data-t="t127">Talk to Us</span></a></div>
       </div>
     </div>
   </section>
@@ -622,7 +621,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
       <button class="wl-x" type="button" aria-label="Close" data-close><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4 16 16 M16 4 4 16" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>
     </div>
     <div class="wl-tabs" role="tablist">
-      <button role="tab" data-tab="family"><span><span data-t="t189">Families</span></span></button><button role="tab" data-tab="contractor"><span><span data-t="t190">Contractors</span></span></button><button role="tab" data-tab="partner"><span><span data-t="t191">Partners</span></span></button>
+      <button role="tab" data-tab="family"><span><span data-t="t189">Families</span></span></button><button role="tab" data-tab="contractor"><span><span data-t="t190">Contractors</span></span></button>
     </div>
     <p class="wl-was" hidden><span><span data-t="t192">You are already on the list. Change anything and save again.</span></span></p>
     <div class="wl-body">
@@ -737,38 +736,6 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
           <div class="wl-foot"><button class="btn btn-p" type="submit"><span><span data-t="t184">Join the Waitlist</span></span></button><p class="muted"><span><span data-t="t290">We ask for documents and two references after a first call.</span></span></p></div>
           <p class="wl-err" role="alert" hidden></p>
         </form>
-        <form class="wl-form" data-kind="partner" novalidate>
-          <fieldset><legend><span><span data-t="t291">Your organization</span></span></legend>
-            <div class="f2">
-              <label class="fld"><span class="fl"><span><span data-t="t194">Your full name</span></span></span><input name="name" required autocomplete="name"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t292">Your role</span></span></span><input name="role" autocomplete="organization-title"></label>
-            </div>
-            <label class="fld"><span class="fl"><span><span data-t="t293">Organization name</span></span></span><input name="business" required autocomplete="organization"></label>
-            <div class="fld"><span class="fl"><span><span data-t="t294">Type</span></span></span>
-              <div class="chips"><label><input type="radio" name="orgType" value="Home care agency" required><span><span><span data-t="t295">Home care agency</span></span></span></label><label><input type="radio" name="orgType" value="Senior living"><span><span><span data-t="t296">Senior living</span></span></span></label><label><input type="radio" name="orgType" value="County or nonprofit"><span><span><span data-t="t297">County or nonprofit</span></span></span></label><label><input type="radio" name="orgType" value="Health plan or clinic"><span><span><span data-t="t298">Health plan or clinic</span></span></span></label><label><input type="radio" name="orgType" value="Other"><span><span><span data-t="t253">Other</span></span></span></label></div></div>
-            <div class="f2">
-              <label class="fld"><span class="fl"><span><span data-t="t195">Phone</span></span></span><input name="phone" type="tel" required autocomplete="tel"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t196">Email</span></span></span><input name="email" type="email" required autocomplete="email"></label>
-            </div>
-            <div class="f3">
-              <label class="fld"><span class="fl"><span><span data-t="t205">City</span></span></span><input name="city" required autocomplete="address-level2"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t206">State</span></span></span><input name="state" value="MN" required maxlength="2"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t207">ZIP code</span></span></span><input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
-            </div>
-            <label class="fld"><span class="fl"><span><span data-t="t299">Homes you could refer each month</span></span></span><input name="volume" type="number" min="0" inputmode="numeric"></label>
-          </fieldset>
-          <fieldset><legend><span><span data-t="t217">Preferred plan</span></span></legend>
-            <div class="plans">
-              <label><input type="radio" name="plan" value="partner-listing" required><span><b><span data-t="t126">Monthly partner listing</span></b><i><span><span data-t="t300">A set monthly price for all your clients</span></span></i></span></label>
-              <label><input type="radio" name="plan" value="per-home"><span><b><span><span data-t="t301">Pay per home</span></span></b><i><span><span data-t="t302">Family plan prices, billed to you</span></span></i></span></label>
-              <label><input type="radio" name="plan" value="not-sure"><span><b><span><span data-t="t218">Not sure yet</span></span></b><i><span><span data-t="t279">Let's talk it through</span></span></i></span></label>
-            </div>
-            <label class="fld"><span class="fl"><span><span data-t="t288">Anything else we should know?</span></span> <em><span><span data-t="t197">optional</span></span></em></span><textarea name="notes" rows="3"></textarea></label>
-          </fieldset>
-          <label class="agree"><input type="checkbox" name="consent" value="yes" required><span><span><span data-t="t303">Everhome may contact me about the partner waitlist.</span></span></span></label>
-          <div class="wl-foot"><button class="btn btn-p" type="submit"><span><span data-t="t184">Join the Waitlist</span></span></button></div>
-          <p class="wl-err" role="alert" hidden></p>
-        </form>
       <div class="wl-done" hidden>
         <p class="label"><span><span data-t="t304">You're on the list</span></span></p>
         <h3 class="h-m"><span><span data-t="t305">Thank you. We will call you before anything is booked.</span></span></h3>
@@ -791,7 +758,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     </form>
     <div id="wl-board" hidden>
       <div class="wl-ad-head"><div><p class="label">Admin</p><h2 class="h-l">Waitlist</h2></div><div class="actions" id="wl-ad-dl"><button class="btn btn-s" type="button" id="wl-lockout">Lock</button></div></div>
-      <div class="wl-ad-tabs" role="tablist"><button data-ad="family" aria-pressed="true">Families <b>0</b></button><button data-ad="contractor" aria-pressed="false">Contractors <b>0</b></button><button data-ad="partner" aria-pressed="false">Partners <b>0</b></button></div>
+      <div class="wl-ad-tabs" role="tablist"><button data-ad="family" aria-pressed="true">Families <b>0</b></button><button data-ad="contractor" aria-pressed="false">Contractors <b>0</b></button></div>
       <div class="wl-ad-wrap"><table class="wl-ad"><thead></thead><tbody></tbody></table><p class="muted wl-ad-empty">No entries yet.</p></div>
       <p class="muted wl-ad-noacc" hidden>The password is right, but this account cannot read the waitlist. Sign in as the page owner or an editor.</p>
     </div>
@@ -913,11 +880,11 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
   voicePreview.addEventListener('click', () => setVoicePreview(voicePreview.getAttribute('aria-pressed') === 'false'));
   window.addEventListener('pagehide', () => setVoicePreview(false));
 
-  // Waitlist: families, contractors and partners. Entries are private (only editors and the owner read them).
+  // Waitlist: families and contractors. Entries are private (only editors and the owner read them).
   (() => {
     const dlg = document.getElementById('wl'); if (!dlg) return;
     const forms = [...dlg.querySelectorAll('.wl-form')], tabs = [...dlg.querySelectorAll('.wl-tabs button')], done = dlg.querySelector('.wl-done'), was = dlg.querySelector('.wl-was');
-    const COL = { family: 'families', contractor: 'contractors', partner: 'partners' };
+    const COL = { family: 'families', contractor: 'contractors' };
     let kind = 'family', api = null;
     const getApi = () => api ?? (api = (async () => {
       const c = window.claude; if (!c || !c.use) return {};
@@ -965,8 +932,9 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
       const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
       try {
         const { db, uid } = await getApi();
-        if (!db || !uid) { err.textContent = T('guest'); err.hidden = false; return; }
-        await db.doc(`${COL[f.dataset.kind]}/${uid}`).set(d);
+        if (db && uid) await db.doc(`${COL[f.dataset.kind]}/${uid}`).set(d);
+        else if (window.claude && window.claude.use) { err.textContent = T('guest'); err.hidden = false; return; }
+        else { const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw new Error(String(r.status)); }
         f.hidden = true; was.hidden = true; done.hidden = false; dlg.querySelector('.wl-in').scrollIntoView({ block: 'start' });
       } catch (x) { err.textContent = x && x.code === 'invalid_argument' ? T('guest') : T('fail'); err.hidden = false; }
       finally { btn.disabled = false; }
@@ -977,10 +945,10 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     // The password only opens the screen; the entries stay readable by the page owner and editors alone (db rules).
     (() => {
       const sec = document.getElementById('wl-admin'), lock = document.getElementById('wl-lock'), board = document.getElementById('wl-board');
-      const PW = '94fd8d62cf8b1ab651c046e400fc3e182e8a63d9f24fbb054071e35c6131d250';
-      const hash = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t.trim().toLowerCase().replace(/\s+/g, ' '))))].map((x) => x.toString(16).padStart(2, '0')).join('');
+      const PW = '__ADMIN_HASH__'; // filled in only in the published artifact copy; the live site checks on the server
+      const hash = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t.trim())))].map((x) => x.toString(16).padStart(2, '0')).join('');
       const others = () => [...sec.parentElement.children].filter((el) => el !== sec && !['SCRIPT', 'STYLE', 'LINK', 'DIALOG'].includes(el.tagName));
-      let started = false;
+      let started = false, live = null;
       function route() {
         const on = location.hash === '#admin';
         sec.hidden = !on; others().forEach((el) => { el.style.display = on ? 'none' : ''; });
@@ -988,21 +956,28 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
       }
       lock.addEventListener('submit', async (e) => {
         e.preventDefault(); const err = document.getElementById('wl-lock-err');
-        if (await hash(lock.elements.pw.value) !== PW) { err.hidden = false; lock.elements.pw.select(); return; }
-        err.hidden = true; lock.elements.pw.value = ''; try { sessionStorage.setItem('eh-admin', '1'); } catch (x) { /* no storage */ } open();
+        const pw = lock.elements.pw.value.trim();
+        if (window.claude && window.claude.use) {
+          if (await hash(pw) !== PW) { err.hidden = false; lock.elements.pw.select(); return; }
+          try { sessionStorage.setItem('eh-admin', '1'); } catch (x) { /* no storage */ }
+        } else {
+          let r = null; try { r = await fetch('/api/admin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: pw }) }); } catch (x) { /* offline */ }
+          if (!r || !r.ok) { err.hidden = false; lock.elements.pw.select(); return; }
+          live = await r.json();
+        }
+        err.hidden = true; lock.elements.pw.value = ''; open();
       });
       document.getElementById('wl-lockout').addEventListener('click', () => { try { sessionStorage.removeItem('eh-admin'); } catch (e) { /* no storage */ } location.hash = ''; location.reload(); });
       async function open() {
         lock.hidden = true; board.hidden = false; if (started) return; started = true;
         const { db, user } = await getApi();
-        const can = !!(db && user && (await user.canEdit()));
+        const can = !!(live || (db && user && (await user.canEdit())));
         sec.querySelector('.wl-ad-noacc').hidden = can; if (!can) return;
         const COLS = {
           family: ['submittedAt', 'name', 'phone', 'email', 'for', 'residentName', 'street', 'city', 'state', 'zip', 'homeType', 'tenure', 'plan', 'language', 'contactBy', 'heard', 'notes'],
           contractor: ['submittedAt', 'name', 'business', 'phone', 'email', 'website', 'city', 'state', 'zip', 'serviceArea', 'trades', 'years', 'crew', 'languages', 'licenses', 'licenseNumbers', 'liability', 'workersComp', 'leadSafe', 'caps', 'backgroundChecks', 'feePlan', 'leadTime', 'warranty', 'notes'],
-          partner: ['submittedAt', 'name', 'role', 'business', 'orgType', 'phone', 'email', 'city', 'state', 'zip', 'volume', 'plan', 'notes'],
         };
-        const rows = { family: [], contractor: [], partner: [] }; let cur = 'family';
+        const rows = { family: [], contractor: [] }; let cur = 'family';
         const cell = (v) => Array.isArray(v) ? v.join(', ') : String(v ?? '');
         const thead = sec.querySelector('thead'), tbody = sec.querySelector('tbody'), empty = sec.querySelector('.wl-ad-empty');
         function render() {
@@ -1013,15 +988,18 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
           empty.hidden = rows[cur].length > 0;
         }
         sec.querySelectorAll('[data-ad]').forEach((b) => b.addEventListener('click', () => { cur = b.dataset.ad; render(); }));
-        Object.entries(COL).forEach(([k, col]) => db.collection(col).orderBy('submittedAt', 'desc').onSnapshot((snap) => { rows[k] = snap.docs.map((d) => d.data()); render(); }, () => {}));
+        if (live) Object.keys(COL).forEach((k) => { rows[k] = live[COL[k]] ?? []; });
+        else Object.entries(COL).forEach(([k, col]) => db.collection(col).orderBy('submittedAt', 'desc').onSnapshot((snap) => { rows[k] = snap.docs.map((d) => d.data()); render(); }, () => {}));
         render();
-        const dl = await window.claude.use('downloads');
-        if (dl) {
+        const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+        const save = async (name, csv) => { if (dl) { try { await dl.save({ filename: name, data: csv }); } catch (e) { /* declined */ } return; }
+          const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+        {
           const b = document.createElement('button'); b.className = 'btn btn-s'; b.type = 'button'; b.textContent = 'Download CSV';
           b.addEventListener('click', async () => {
             const q = (v) => `"${cell(v).replace(/"/g, '""')}"`;
             const csv = [COLS[cur].join(','), ...rows[cur].map((r) => COLS[cur].map((c) => q(r[c])).join(','))].join('\n');
-            try { await dl.save({ filename: `everhome-waitlist-${COL[cur]}.csv`, data: csv }); } catch (e) { /* declined */ }
+            await save(`everhome-waitlist-${COL[cur]}.csv`, csv);
           });
           document.getElementById('wl-ad-dl').prepend(b);
         }
