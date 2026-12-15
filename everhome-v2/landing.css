@@ -122,7 +122,7 @@ header {border-bottom:1px solid var(--line)}
 .statement p.big {font:italic 450 clamp(32px,3.65vw,52px)/1.14 var(--accent);max-width:23ch;color:var(--night)}
 .statement p.small {font-size:17px;margin-top:14px}
 .case-story {display:grid;grid-template-columns:minmax(270px,.72fr) minmax(0,1.48fr);gap:clamp(18px,3vw,42px);align-items:start}
-.family-story {display:grid;gap:16px}
+.family-story {display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .beat,.answers,.coord,.pros .side,.pros .big {border-radius:16px}
 .beat {padding:20px;gap:12px;border:1px solid var(--line)}
 .beat .step,.beat .muted {margin:0}
@@ -141,7 +141,7 @@ header {border-bottom:1px solid var(--line)}
  .hero-copy {display:contents}.hero-copy .label{grid-row:1;margin:0}.hero-copy h1{grid-row:2;margin:0!important}.hero-img{grid-row:3}.hero-copy .lead{grid-row:4;margin:0;max-width:48ch}.hero-copy .actions{grid-row:5}
  .hero h1 .rot{display:inline}.hero{padding-block:30px}
  .explore .room-options{display:flex;gap:8px;overflow-x:auto;padding:3px;margin-bottom:14px}.room-options button{flex:0 0 120px}.room-options img{aspect-ratio:1.8}
- .room-detail,.case-story,.scan-layout,.steps{grid-template-columns:1fr}
+ .room-detail,.case-story,.scan-layout,.steps{grid-template-columns:minmax(0,1fr)}
  .room-description .ex-head {margin:0}.room-description .rf{padding-top:8px}
  .scan-layout {grid-template-areas:"heading" "stages" "device" "guide";grid-template-rows:auto;gap:14px}
  .scan-layout .sec-head {margin:0}

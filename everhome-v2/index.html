@@ -123,6 +123,12 @@ section { padding: 120px 0; }
 @media (max-width: 1000px) { .story { grid-template-columns: 1fr; } }
 
 /* How it works */
+/* Product film, one per language; loads only when played */
+.film { margin: 0 0 56px; max-width: 880px; }
+.film-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: var(--mist); border: 1px solid var(--line); }
+.film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; background: var(--mist); }
+.film figcaption { margin-top: 14px; font: 400 16px var(--text); color: var(--ink-2); }
+@media (max-width: 600px) { .film { margin-bottom: 36px; } .film-frame { border-radius: 16px; } }
 .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
 .steps li { display: grid; grid-template-columns: 90px minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; padding: 34px 0; border-bottom: 1px solid var(--line); align-items: start; }
 .steps .n { font: 600 44px/1 var(--display); letter-spacing: -.03em; }
@@ -250,6 +256,8 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
 .wipe.is-after .w-note i { background: var(--lime); } .wipe.is-after .n-today { opacity: 0; } .wipe.is-after .n-after { opacity: 1; }
 .w-foot { display: flex; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-top: 18px; font-size: 16px; color: var(--ink-2); }
 .w-foot p { margin: 0; } .w-foot b { color: var(--ink); font-weight: 700; margin-left: 10px; white-space: nowrap; }
+/* Long fix names (Somali, Spanish) wrap; the price stays on one line */
+.w-foot b { white-space: normal; } .w-foot b span { white-space: nowrap; }
 @media (max-width: 640px) { .w-note { left: 62%; } .w-note p { left: auto; right: 18px; top: 18px; max-width: 200px; font-size: 13px; } .w-lab.l { left: var(--gut); } .w-lab.r { right: var(--gut-r); } }
 
 /* Explore the home: the model as a map, a panel that opens today beside after */
@@ -488,6 +496,10 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
   <section id="how" style="padding-top:0">
     <div class="in">
       <div class="sec-head"><p class="num"><span data-t="t31">How it works</span></p><h2 class="h-l"><span data-t="t32">Four steps, one person in charge.</span></h2></div>
+      <figure class="film" id="film">
+        <div class="film-frame"><video id="film-video" controls preload="none" playsinline poster="media/everhome-film-en.jpg" aria-label="Everhome film"><source src="media/everhome-film-en.mp4" type="video/mp4"></video></div>
+        <figcaption id="film-cap">Watch how Everhome plans a safer home, in under three minutes.</figcaption>
+      </figure>
       <ol class="steps">
         <li><span class="n">01</span><div><h3 class="h-m"><span data-t="t33">Listen</span></h3><p><span data-t="t34">Call, text or use the app, in English, Somali or Spanish. We ask the person who lives there what is hard, and what they want to share with family.</span></p></div>
           <div class="vis"><div class="eva-row"><span class="eva-ic" aria-label="Eva, at rest"><i></i><i></i><i></i></span><p class="bubble eva" style="font-size:17px"><span data-t="t35">I'll let Claire know the appointment time, and nothing else.</span></p></div></div></li>
@@ -522,7 +534,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
           </div>
         </article><article class="beat">
           <p class="step"><span data-t="t21">02 Asking Helen</span></p>
-          <div class="who"><img data-family="parent" src="avatars/avatar-helen.webp" alt=""><div><b><span data-t="t170">Helen, 81</span></b><span><span data-t="t22">Apple Valley Â· speaks English</span></span></div></div>
+          <div class="who"><img data-family="parent" src="avatars/avatar-helen.webp" alt=""><div><b><span data-t="t170">Helen, 81</span></b><span><span data-t="t22">Apple Valley · speaks English</span></span></div></div>
           <p class="quote"><span data-t="t23">"I don't use the front door. I come in through the garage with my groceries."</span></p>
           <p class="muted" style="margin:0;font-size:16px"><span data-t="t24">Helen spoke with us in English. She asked us to share only the appointment time with Claire.</span></p>
         </article></div><div class="garage-story" id="garage"><div class="room-comparison" data-room="garage" data-start="100"></div><p class="h-s"><span data-t="t30">Garage entry: a rail from the car to the kitchen door.</span></p><div class="in w-foot"><p><span data-t="t133">Drag to compare</span></p><p><span data-t="t136">The door Helen uses, measured and fixed first. </span><b><span data-t="t50">Garage rail and step</span> <span data-t="p0">$450 to $900</span></b></p></div></div></div></div></section>
@@ -793,6 +805,13 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
       img.src = 'avatars/avatar-' + name + '.webp';
     });
     words = I.rot[l] || words; i = 0; rot.textContent = words[0];
+    const film = document.getElementById('film-video'), filmCap = document.getElementById('film-cap');
+    if (film && film.dataset.l !== l) {
+      film.dataset.l = l; film.pause(); film.poster = 'media/everhome-film-' + l + '.jpg';
+      film.querySelector('source').src = 'media/everhome-film-' + l + '.mp4'; film.load();
+      filmCap.textContent = { en: 'Watch how Everhome plans a safer home, in under three minutes.', es: 'Vea cómo Everhome planea una casa más segura, en menos de tres minutos.', so: 'Daawo sida Everhome u qorsheyso guri ammaan ah, wax ka yar saddex daqiiqo.' }[l];
+      film.setAttribute('aria-label', { en: 'Everhome film', es: 'Video de Everhome', so: 'Filimka Everhome' }[l]);
+    }
     document.querySelectorAll('.lsw button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
     try { localStorage.setItem('everhome-lang', l); } catch (e) { /* no storage: fine */ }
   }
