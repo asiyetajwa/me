@@ -217,7 +217,7 @@ BODY = r'''<body>
     <div class="ln"><span>Step nosing and anchors</span><div class="in2" id="q-2"></div></div>
     <div class="ln"><span>Labor, about 4 hours</span><div class="in2" id="q-3"></div></div>
     <div class="tot"><span>Total</span><b id="q-tot">$0</b></div>
-    <div class="same"><span class="avs"><img src="../everhome-v2/avatars/avatar-luis.webp" alt=""><img src="../everhome-v2/avatars/avatar-walter.svg" alt=""><img src="../everhome-v2/avatars/avatar-dee.svg" alt=""></span>Three network contractors quote these lines. The family compares like for like.</div>
+    <div class="same"><span class="avs"><img src="../everhome-v2/avatars/avatar-luis.webp" alt=""><img src="../everhome-v2/avatars/avatar-rafael.webp" alt=""><img src="../everhome-v2/avatars/avatar-claire.webp" alt=""></span>Three network contractors quote these lines. The family compares like for like.</div>
     <div class="btn" id="q-send">Send Quote</div>
   </div>
 </div></section>
