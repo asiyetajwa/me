@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2880 2150" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <polyline data-edge="tub-rim" stroke="#442f4b" stroke-width="13" points="0,1640 1201,1758 1616,1316 1059,1297 0,1640" />
+  <polyline data-edge="tub-front" stroke="#442f4b" stroke-width="13" points="1201,1758 1201,2147" />
+  <polyline data-edge="tub-rim" stroke="#c7f9ef" stroke-width="7" points="0,1640 1201,1758 1616,1316 1059,1297 0,1640" />
+  <polyline data-edge="tub-front" stroke="#c7f9ef" stroke-width="7" points="1201,1758 1201,2147" />
+  <g fill="#e2fff6" stroke="#442f4b" stroke-width="4">
+    <circle cx="1201" cy="1758" r="12"/>
+    <circle cx="1616" cy="1316" r="12"/>
+  </g>
+</svg>
