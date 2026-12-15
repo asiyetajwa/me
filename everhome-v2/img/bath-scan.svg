@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="2977" viewBox="0 0 2560 2977" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <polyline id="door-opening-13" class="wire" points="2035.7,2102.59 2035.7,838.81 2287.29,727.28 2287.29,2338.2" stroke="#49365d" stroke-width="13"/>
+  <polyline id="mirror-13" class="wire" points="1401.49,1379.12 1023.06,1380.86 1023.06,922.65 1443.99,927.23 1443.99,1193.02" stroke="#49365d" stroke-width="13"/>
+  <polyline id="tub-rim-13" class="wire" points="0,2542.64 813.61,2508.19 968.05,1870.95 449.87,1881.88 0,2293.09" stroke="#49365d" stroke-width="13"/>
+  <polyline id="tub-height-13" class="wire" points="977.93,1874.58 977.93,2164.11" stroke="#49365d" stroke-width="13"/>
+  <polyline id="floor-13" class="wire" points="1051.3,1899.69 1778.52,1883.61 1985.17,2084.0" stroke="#49365d" stroke-width="13"/>
+  <polyline id="door-opening-7" class="wire" points="2035.7,2102.59 2035.7,838.81 2287.29,727.28 2287.29,2338.2" stroke="#bff5ff" stroke-width="7"/>
+  <polyline id="mirror-7" class="wire" points="1401.49,1379.12 1023.06,1380.86 1023.06,922.65 1443.99,927.23 1443.99,1193.02" stroke="#bff5ff" stroke-width="7"/>
+  <polyline id="tub-rim-7" class="wire" points="0,2542.64 813.61,2508.19 968.05,1870.95 449.87,1881.88 0,2293.09" stroke="#bff5ff" stroke-width="7"/>
+  <polyline id="tub-height-7" class="wire" points="977.93,1874.58 977.93,2164.11" stroke="#bff5ff" stroke-width="7"/>
+  <polyline id="floor-7" class="wire" points="1051.3,1899.69 1778.52,1883.61 1985.17,2084.0" stroke="#bff5ff" stroke-width="7"/>
+</svg>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everhome | Inside Khadra’s home</title>
+<style>
+@font-face{font-family:Atkinson;src:url(fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f8f5ef;color:#282338;font:17px/1.44 Atkinson,Arial,sans-serif}main{max-width:1390px;margin:auto;padding:22px clamp(16px,4vw,68px) 44px}
+header,.tools,nav,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.tools,.bar{justify-content:space-between}header{border-bottom:1px solid #d9d2cc;padding-bottom:16px}header strong{font-size:24px;letter-spacing:-1px;display:flex;align-items:center;gap:8px}header img{width:33px;height:33px}small{font-weight:650;font-size:13px;letter-spacing:.11em;text-transform:uppercase;color:#71647c}h1{font:normal clamp(34px,4.2vw,65px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:.45em 0 .3em}
+nav{gap:6px;margin:18px 0}button,a{font:inherit;font-weight:650;color:inherit}button{border:1px solid #cdc5c5;border-radius:30px;padding:9px 17px;background:transparent;cursor:pointer}button:hover{background:#ebe3f6}button[aria-pressed=true]{background:#36244c;color:white;border-color:#36244c}figure{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,26%);align-items:center;gap:4%}
+#frame{margin:auto;position:relative;width:min(100%,calc(68vh * var(--ratio)));aspect-ratio:var(--ratio);isolation:isolate;overflow:hidden;background:#fff;border-radius:18px;--split:50%}
+#frame img{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}#after{clip-path:inset(0 0 0 var(--split))}#frame.scan #after{clip-path:none}
+#control{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y;z-index:2}#frame:focus-within{outline:3px solid #7b519e;outline-offset:3px}
+#divider{position:absolute;bottom:0;top:0;left:var(--split);width:2px;transform:translateX(-50%);background:white;box-shadow:0 0 4px #23143570;pointer-events:none}
+#divider:before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(90deg,#382b46 40%,white 40% 45%,#382b46 45% 55%,white 55% 60%,#382b46 60%) center / 28px 15px no-repeat #382b46;width:38px;height:38px;border-radius:50%;border:2px solid white;box-shadow:0 1px 7px #160f2366}
+.scan #divider,.scan input,.scan .tag,[hidden]{display:none!important}.tag{background:#30293de8;color:white;position:absolute;top:13px;left:13px;border-radius:7px;padding:5px 11px;font-size:14px;font-weight:650;pointer-events:none}.tag.right{left:auto;right:13px}
+h2{font-size:clamp(24px,2.6vw,39px);line-height:1.05;letter-spacing:-.04em;margin:.4em 0}p{color:#554b5f}a{font-size:14px;text-underline-offset:4px}.tools{margin-top:24px;justify-content:start;gap:6px}.tools button{font-size:15px;padding:8px 12px}.bar{margin-top:21px;border-top:1px solid #d8d1c9;padding-top:16px;font-size:14px}
+@media(max-width:800px){figure{display:block}figcaption{margin:20px 0 0}#frame{width:min(100%,calc(55vh * var(--ratio)))}nav{gap:5px}button{font-size:14px;padding:8px 12px}header small{font-size:11px}p{margin:.45em 0}.tools{margin-top:14px}}
+</style></head><body><main>
+<header><strong><img src="img/everhome-mark-ink.svg" alt="">Everhome</strong><small>Image review &nbsp; / &nbsp; 01</small></header>
+<h1>Inside Khadra’s home</h1><nav aria-label="Select a view"></nav>
+<figure><div id="frame" style="--ratio:1.31"><img id="today" alt=""><img id="after" alt=""><span class="tag">Today</span><span class="tag right">After</span><input id="control" type="range" min="0" max="100" aria-label="Amount of the original image visible" value="50"><div id="divider"></div></div>
+<figcaption aria-live="polite"><small id="index"></small><h2></h2><p></p><div class="tools" id="views"><button data-x="100">Today</button><button data-x="50">Compare</button><button data-x="0">After</button></div><div class="tools" id="layers"><button id="toggle">Hide Lines</button></div>
+<div class="bar"><a target="_blank" id="a">Today original</a><a target="_blank" id="b">After original</a></div></figcaption></figure></main>
+<script>
+const $=s=>document.querySelector(s), data=[
+['home','Whole Home',1.31,'One house, five changes','Drag the divider to see how the same home changes. Choose a room above for a closer look.'],
+['bath','Bathroom',1.28,'A step becomes a level entry','Look to the left. The tub gives way to a shower with a slatted seat, a linear drain and wall-mounted supports.'],
+['stairs','Stairs',1.205,'A rail on each side','Move the divider across the left side of the staircase. The treads and landing stay in place.'],
+['living','Living Room',1.41,'An open way through','The ottoman moves beside the sofa. Follow the front edge of the rug to see the change in pile.'],
+['hall','Night Hall',1.25,'A route after dark','Look along the baseboard. Low lights mark the way from the bedside to the bathroom doorway.'],
+['bath-scan','Scan',.86,'Measurements in place','Toggle the line layer to inspect the door opening, mirror, tub rim and floor against the original render.']];
+const range=$('#control'),frame=$('#frame'),btns=[];
+function split(n){range.value=n;frame.style.setProperty('--split',n+'%');document.querySelectorAll('[data-x]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.x===+n))}
+function select(i){const [key,label,r,h,desc]=data[i],scan=i===5,ext=i?'.jpg':'.png',file='img/'+key;
+btns.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));frame.style.setProperty('--ratio',r);frame.classList.toggle('scan',scan);
+$('#views').hidden=scan;$('#layers').hidden=!scan;$('#after').hidden=false;$('#toggle').textContent='Hide Lines';
+$('#today').src=$('#a').href=file+(scan?'.jpg':'-today'+ext);$('#after').src=$('#b').href=file+(scan?'.svg':'-after'+ext);
+$('#a').textContent=scan?'Scan original':'Today original';$('#b').textContent=scan?'Line layer':'After original';
+$('#today').alt=label+' today';$('#after').alt=scan?'Projected edges':label+' after changes';$('#index').textContent='0'+(i+1)+' / 06';$('h2').textContent=h;$('p').textContent=desc;split(50)}
+data.forEach((row,i)=>{const b=document.createElement('button');b.textContent=row[1];b.onclick=()=>select(i);$('nav').append(b);btns.push(b)});
+range.oninput=()=>split(range.value);document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>split(+b.dataset.x));
+$('#toggle').onclick=()=>{$('#after').hidden=!$('#after').hidden;$('#toggle').textContent=$('#after').hidden?'Show Lines':'Hide Lines'};select(0);
+</script></body></html>
