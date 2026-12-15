@@ -1,7 +1,6 @@
 (() => {
   const root = 'img/rooms';
   const details = new Set(['walkway', 'scan']);
-  const englishResidents = new Set(['courtyard', 'hall', 'bath', 'garage']);
   const comparisons = [];
 
   function build(container) {
@@ -16,7 +15,8 @@
     const [before, after, person] = frame.querySelectorAll('img');
     const range = container.querySelector('input');
     const [beforeButton, afterButton] = container.querySelectorAll('button');
-    let lang, text, labels, resident;
+    const hasResident = !details.has(key);
+    let lang, text, labels;
     range.value = container.dataset.start;
     for (const img of [before, after, person]) {
       img.draggable = false;
@@ -27,7 +27,7 @@
       frame.style.setProperty('--after', value + '%');
       frame.dataset.endpoint = String(value === 100 || value === 0);
       const state = value < 25 ? 'before' : value > 75 ? 'after' : null;
-      person.hidden = !resident || !state;
+      person.hidden = !hasResident || !state;
       if (!person.hidden) {
         const url = root + '/' + lang + '/' + key + '-' + state + '.webp';
         if (person.getAttribute('src') !== url) person.src = url;
@@ -40,7 +40,6 @@
       lang = language;
       text = window.EverhomeRoomText[lang];
       labels = text.rooms[key];
-      resident = !details.has(key) && (lang !== 'en' || englishResidents.has(key));
       const stem = root + '/shared/' + key + (details.has(key) ? '' : '-empty');
       before.src = stem + '-before.webp';
       after.src = key === 'scan' ? root + '/shared/tub-outline.svg' : stem + '-after.webp';
@@ -78,9 +77,8 @@
     comparisons.forEach(change => change(lang));
     for (const option of document.querySelectorAll('[data-preview]')) {
       const room = option.dataset.preview;
-      const shared = details.has(room) || (lang === 'en' && !englishResidents.has(room));
-      const file = shared && !details.has(room) ? room + '-empty-before' : room + '-before';
-      option.querySelector('img').src = root + '/' + (shared ? 'shared' : lang) + '/' + file + '.webp';
+      const folder = details.has(room) ? 'shared' : lang;
+      option.querySelector('img').src = root + '/' + folder + '/' + room + '-before.webp';
     }
   };
 })();
