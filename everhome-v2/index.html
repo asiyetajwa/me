@@ -129,6 +129,11 @@ section { padding: 120px 0; }
 .film-frame video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; background: var(--mist); }
 .film figcaption { margin-top: 14px; font: 400 16px var(--text); color: var(--ink-2); }
 @media (max-width: 600px) { .film { margin-bottom: 36px; } .film-frame { border-radius: 16px; } }
+.pro-film { margin: 4px 0 0; }
+.pro-film .film-frame { background: #24232a; border-color: #34333b; border-radius: 18px; }
+.pro-film .film-frame video { background: #24232a; }
+.pro-film figcaption { margin-top: 12px; font-size: 15px; color: #a9a6b2; }
+.pro-film[hidden] { display: none; }
 .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
 .steps li { display: grid; grid-template-columns: 90px minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; padding: 34px 0; border-bottom: 1px solid var(--line); align-items: start; }
 .steps .n { font: 600 44px/1 var(--display); letter-spacing: -.03em; }
@@ -602,6 +607,10 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
         <p class="label" style="color:#a9a6b2"><span data-t="t116">For contractors</span></p>
         <h2 class="h-l"><span data-t="t117">Join the Everhome network.</span></h2>
         <p><span data-t="t118">We work directly with a small network of licensed, insured contractors. Every job arrives measured and checked, with a plan and a cut list. You pay 10 to 12% only on work you win.</span></p>
+        <figure class="pro-film" id="pro-film">
+          <div class="film-frame"><video controls preload="none" playsinline poster="media/everhome-contractors-en.jpg" aria-label="Everhome film for contractors"><source src="media/everhome-contractors-en.mp4" type="video/mp4"></video></div>
+          <figcaption>See how a job reaches a contractor in the network, in about a minute and a half.</figcaption>
+        </figure>
         <div class="actions"><a class="btn btn-p" href="#waitlist" data-wl="contractor"><span data-t="t119">Apply to Join</span></a><a class="tl" href="#pros"><span data-t="t120">Read the Standards</span></a></div>
       </div>
       <div class="side">
@@ -805,6 +814,8 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
       img.src = 'avatars/avatar-' + name + '.webp';
     });
     words = I.rot[l] || words; i = 0; rot.textContent = words[0];
+    const proFilm = document.getElementById('pro-film');
+    if (proFilm) { proFilm.hidden = l !== 'en'; if (l !== 'en') proFilm.querySelector('video').pause(); }
     const film = document.getElementById('film-video'), filmCap = document.getElementById('film-cap');
     if (film && film.dataset.l !== l) {
       film.dataset.l = l; film.pause(); film.poster = 'media/everhome-film-' + l + '.jpg';
