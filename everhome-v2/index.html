@@ -607,7 +607,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
         <p class="label" style="color:#a9a6b2"><span data-t="t116">For contractors</span></p>
         <h2 class="h-l"><span data-t="t117">Join the Everhome network.</span></h2>
         <p><span data-t="t118">We work directly with a small network of licensed, insured contractors. Every job arrives measured and checked, with a plan and a cut list. You pay 10 to 12% only on work you win.</span></p>
-        <figure class="pro-film" id="pro-film">
+        <figure class="pro-film" id="pro-film" data-l="en">
           <div class="film-frame"><video controls preload="none" playsinline poster="media/everhome-contractors-en.jpg" aria-label="Everhome film for contractors"><source src="media/everhome-contractors-en.mp4" type="video/mp4"></video></div>
           <figcaption>See how a job reaches a contractor in the network, in about a minute and a half.</figcaption>
         </figure>
@@ -815,7 +815,13 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     });
     words = I.rot[l] || words; i = 0; rot.textContent = words[0];
     const proFilm = document.getElementById('pro-film');
-    if (proFilm) { proFilm.hidden = l !== 'en'; if (l !== 'en') proFilm.querySelector('video').pause(); }
+    if (proFilm && proFilm.dataset.l !== l) {
+      const v = proFilm.querySelector('video');
+      proFilm.dataset.l = l; v.pause(); v.poster = 'media/everhome-contractors-' + l + '.jpg';
+      v.querySelector('source').src = 'media/everhome-contractors-' + l + '.mp4'; v.load();
+      proFilm.querySelector('figcaption').textContent = { en: 'See how a job reaches a contractor in the network, in about a minute and a half.', es: 'Vea cómo llega un trabajo a un contratista de la red, en unos dos minutos.', so: 'Daawo sida shaqo ugu timaaddo qandaraasle shabakadda ku jira, qiyaastii laba daqiiqo.' }[l];
+      v.setAttribute('aria-label', { en: 'Everhome film for contractors', es: 'Video de Everhome para contratistas', so: 'Filimka Everhome ee qandaraaslayaasha' }[l]);
+    }
     const film = document.getElementById('film-video'), filmCap = document.getElementById('film-cap');
     if (film && film.dataset.l !== l) {
       film.dataset.l = l; film.pause(); film.poster = 'media/everhome-film-' + l + '.jpg';

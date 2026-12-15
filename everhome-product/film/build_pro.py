@@ -13,16 +13,29 @@ CSS = r'''
 #pthumb .mk { position: absolute; left: 96px; top: 84px; display: flex; gap: 12px; align-items: center; font: 600 30px var(--display); letter-spacing: -.02em; color: var(--white); }
 #pthumb .mk img { width: 34px; }
 #pthumb .kick { position: absolute; left: 96px; top: 214px; font: 700 17px var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--lavender); }
-#pthumb h1 { position: absolute; left: 96px; top: 252px; width: 700px; margin: 0; font: 600 96px/.95 var(--display); letter-spacing: -.045em; color: var(--white); }
-#pthumb .fee2 { position: absolute; left: 96px; top: 640px; display: flex; align-items: center; gap: 16px; height: 72px; padding: 0 28px 0 24px; border-radius: 999px; background: var(--lime); }
-#pthumb .fee2 b { font: 600 34px var(--display); letter-spacing: -.03em; } #pthumb .fee2 span { font: 500 19px var(--text); color: var(--ink-2); }
-#pthumb .por { position: absolute; right: 120px; top: 92px; width: 500px; height: 620px; border-radius: 36px; overflow: hidden; background: var(--sand); }
-#pthumb .por img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
-#pthumb .who2 { display: flex; align-items: center; gap: 12px; } #pthumb .who2 img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
-#pthumb .tag2 { position: absolute; right: 70px; top: 572px; width: 380px; padding: 20px 22px; border-radius: 24px; background: var(--white); box-shadow: 0 24px 50px rgba(0,0,0,.3); }
-#pthumb .tag2 small { display: block; font: 700 13px var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-#pthumb .tag2 b { display: block; margin: 6px 0 10px; font: 600 26px var(--display); letter-spacing: -.02em; }
-#pthumb .tag2 .pill { height: 32px; padding: 0 14px; font-size: 13px; }
+#pthumb h1 { position: absolute; left: 96px; top: 252px; width: 640px; margin: 0; font: 600 92px/.95 var(--display); letter-spacing: -.045em; color: var(--white); }
+#pthumb .fee2 { position: absolute; left: 96px; top: 650px; display: flex; align-items: center; gap: 16px; height: 72px; padding: 0 28px 0 24px; border-radius: 999px; background: var(--lime); }
+#pthumb .fee2 b { font: 600 34px var(--display); letter-spacing: -.03em; white-space: nowrap; } #pthumb .fee2 span { font: 500 19px var(--text); color: var(--ink-2); white-space: nowrap; }
+/* The job packet: cut list behind, job card in front, the tape across */
+#pthumb .pk-sheet { position: absolute; left: 870px; top: 118px; width: 500px; padding: 28px 30px; border-radius: 26px; background: var(--paper); transform: rotate(-5deg); box-shadow: 0 30px 60px rgba(0,0,0,.28); }
+#pthumb .pk-sheet h4 { margin: 0 0 14px; font: 600 24px var(--display); letter-spacing: -.02em; }
+#pthumb .pk-sheet .pk-r { display: flex; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--line); font-size: 17px; }
+#pthumb .pk-sheet .pk-r b { font-weight: 600; } #pthumb .pk-sheet .pk-r span { color: var(--ink-3); }
+#pthumb .pk-card { position: absolute; left: 960px; top: 352px; width: 480px; padding: 26px 28px; border-radius: 28px; background: var(--white); transform: rotate(2deg); box-shadow: 0 34px 70px rgba(0,0,0,.34); }
+#pthumb .pk-card .who2 { display: flex; align-items: center; gap: 14px; }
+#pthumb .pk-card .who2 img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+#pthumb .pk-card .who2 small { font: 700 13px var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+#pthumb .pk-card .who2 em { display: block; font-style: normal; font: 600 18px var(--display); color: var(--ink); text-transform: none; letter-spacing: 0; margin-top: 2px; }
+#pthumb .pk-card b.t { display: block; margin: 18px 0 14px; font: 600 34px/1.05 var(--display); letter-spacing: -.03em; }
+#pthumb .pk-card .chips3 { display: flex; gap: 8px; flex-wrap: wrap; }
+#pthumb .pk-card .chips3 span { height: 34px; padding: 0 13px; display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; background: var(--paper); font: 600 14px var(--text); }
+#pthumb .pk-card .chips3 .tick { margin: -3px 0 0; }
+#pthumb .pk-tape { position: absolute; left: 820px; top: 690px; width: 640px; height: 64px; transform: rotate(-3deg); }
+#pthumb .pk-tape .blade { position: absolute; left: 90px; right: 0; top: 10px; height: 44px; border-radius: 4px; background: var(--lime); border: 2px solid var(--ink); }
+#pthumb .pk-tape svg { position: absolute; left: 92px; top: 12px; width: 546px; height: 40px; }
+#pthumb .pk-tape .case { position: absolute; left: 0; top: -18px; width: 112px; height: 100px; border-radius: 26px; background: var(--ink); }
+#pthumb .pk-tape .case::after { content: ""; position: absolute; left: 34px; top: 28px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--lavender); }
+#pthumb .pk-tape .read { position: absolute; right: 22px; top: -50px; height: 40px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--ink); color: var(--white); font: 600 18px var(--display); }
 
 /* Hook: quotes that went nowhere, then one Everhome job */
 .slips { position: absolute; left: 468px; top: 168px; width: 600px; }
@@ -168,8 +181,15 @@ BODY = r'''<body>
   <div class="kick">For contractors</div>
   <h1>Every job arrives measured.</h1>
   <div class="fee2"><b>10 to 12%</b><span>only on work you win</span></div>
-  <div class="por"><img src="../everhome-v2/img/stairs-after.jpg" alt=""></div>
-  <div class="tag2"><div class="who2"><img src="../everhome-v2/avatars/avatar-luis.webp" alt=""><small>Luis · Riverbend Access Co.</small></div><b>Stair rails, both sides</b><span class="pill ok">Measured and checked</span></div>
+  <div class="pk-sheet"><h4>Cut list</h4>
+    <div class="pk-r"><b>Stainless handrail, 1½ in</b><span>72 in × 1</span></div>
+    <div class="pk-r"><b>Wall brackets</b><span>× 3</span></div>
+    <div class="pk-r"><b>Floor post with base plate</b><span>36 in × 1</span></div>
+    <div class="pk-r"><b>Concrete anchors</b><span>⅜ in × 8</span></div></div>
+  <div class="pk-card"><div class="who2"><img src="../everhome-v2/avatars/avatar-luis.webp" alt=""><small>New job<em>Luis · Riverbend Access Co.</em></small></div>
+    <b class="t">Garage rail and step</b>
+    <div class="chips3"><span><i class="tick"></i>Room scan</span><span><i class="tick"></i>Photos</span><span><i class="tick"></i>Tape-checked</span></div></div>
+  <div class="pk-tape"><div class="blade"></div><svg viewBox="0 0 546 40"><line x1="4.0" y1="0" x2="4.0" y2="18" stroke="#141317" stroke-width="2"/><line x1="17.5" y1="0" x2="17.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="31.0" y1="0" x2="31.0" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="44.5" y1="0" x2="44.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="58.0" y1="0" x2="58.0" y2="18" stroke="#141317" stroke-width="2"/><text x="58.0" y="36" text-anchor="middle" style="font:700 11px 'Atkinson Hyperlegible Next',sans-serif">1</text><line x1="71.5" y1="0" x2="71.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="85.0" y1="0" x2="85.0" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="98.5" y1="0" x2="98.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="112.0" y1="0" x2="112.0" y2="18" stroke="#141317" stroke-width="2"/><text x="112.0" y="36" text-anchor="middle" style="font:700 11px 'Atkinson Hyperlegible Next',sans-serif">2</text><line x1="125.5" y1="0" x2="125.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="139.0" y1="0" x2="139.0" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="152.5" y1="0" x2="152.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="166.0" y1="0" x2="166.0" y2="18" stroke="#141317" stroke-width="2"/><text x="166.0" y="36" text-anchor="middle" style="font:700 11px 'Atkinson Hyperlegible Next',sans-serif">3</text><line x1="179.5" y1="0" x2="179.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="193.0" y1="0" x2="193.0" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="206.5" y1="0" x2="206.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="220.0" y1="0" x2="220.0" y2="18" stroke="#141317" stroke-width="2"/><text x="220.0" y="36" text-anchor="middle" style="font:700 11px 'Atkinson Hyperlegible Next',sans-serif">4</text><line x1="233.5" y1="0" x2="233.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="247.0" y1="0" x2="247.0" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="260.5" y1="0" x2="260.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="274.0" y1="0" x2="274.0" y2="18" stroke="#141317" stroke-width="2"/><text x="274.0" y="36" text-anchor="middle" style="font:700 11px 'Atkinson Hyperlegible Next',sans-serif">5</text><line x1="287.5" y1="0" x2="287.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="301.0" y1="0" x2="301.0" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="314.5" y1="0" x2="314.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="328.0" y1="0" x2="328.0" y2="18" stroke="#141317" stroke-width="2"/><text x="328.0" y="36" text-anchor="middle" style="font:700 11px 'Atkinson Hyperlegible Next',sans-serif">6</text><line x1="341.5" y1="0" x2="341.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="355.0" y1="0" x2="355.0" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="368.5" y1="0" x2="368.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="382.0" y1="0" x2="382.0" y2="18" stroke="#141317" stroke-width="2"/><text x="382.0" y="36" text-anchor="middle" style="font:700 11px 'Atkinson Hyperlegible Next',sans-serif">7</text><line x1="395.5" y1="0" x2="395.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="409.0" y1="0" x2="409.0" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="422.5" y1="0" x2="422.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="436.0" y1="0" x2="436.0" y2="18" stroke="#141317" stroke-width="2"/><text x="436.0" y="36" text-anchor="middle" style="font:700 11px 'Atkinson Hyperlegible Next',sans-serif">8</text><line x1="449.5" y1="0" x2="449.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="463.0" y1="0" x2="463.0" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="476.5" y1="0" x2="476.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="490.0" y1="0" x2="490.0" y2="18" stroke="#141317" stroke-width="2"/><text x="490.0" y="36" text-anchor="middle" style="font:700 11px 'Atkinson Hyperlegible Next',sans-serif">9</text><line x1="503.5" y1="0" x2="503.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="517.0" y1="0" x2="517.0" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="530.5" y1="0" x2="530.5" y2="10" stroke="#141317" stroke-width="1.2"/><line x1="544.0" y1="0" x2="544.0" y2="18" stroke="#141317" stroke-width="2"/><text x="544.0" y="36" text-anchor="middle" style="font:700 11px 'Atkinson Hyperlegible Next',sans-serif">10</text></svg><div class="case"></div><div class="read">7½ in · Checked</div></div>
 </div></section>
 <!-- Hook -->
 <section class="set f-paper" id="hook"><div class="rig">
@@ -277,3 +297,12 @@ tail = tail.replace('</script>', js + '</script>', 1)
 out = head + '<body>\n' + body + tail
 (root / 'pro.html').write_text(out)
 print('pro.html', len(out))
+
+# Spanish and Somali pages
+import sys
+sys.path.insert(0, str(root / 'film'))
+from pro_i18n import translate
+for lang in ('es', 'so'):
+    html, missing = translate(out, lang)
+    (root / f'pro-{lang}.html').write_text(html)
+    print(f'pro-{lang}.html', len(html), 'untranslated:', missing)

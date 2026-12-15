@@ -6,7 +6,19 @@ const FPS = 30;
 const VO = process.env.VO_DIR;
 const dur = (id) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.join(VO, `${id}.mp3`)]).toString());
 const talk = (sels, on) => sels.map((s) => `F.talk('${s}', ${on})`).join('; ');
-const e3 = 'Helen, is it easier to bring the groceries in now?', r2 = 'It is. But the rail stops before the last step.';
+const LANG = process.env.LANG_FILM || 'en';
+// On-screen words the cues set, per film language (check-in lines as in the family films)
+const S = {
+  en: { e3: 'Helen, is it easier to bring the groceries in now?', r2: 'It is. But the rail stops before the last step.', rise: 'Garage step rise', scanv: '7.5 in', tapev: '7½ in',
+    checked: 'Checked', sent: 'Quote Sent', installed: 'Installed', s3t: 'Extend the rail to the last step' },
+  es: { e3: 'Rafael, ¿ahora le es más fácil entrar con las compras?', r2: 'Sí. Pero la baranda se acaba antes del último escalón.', rise: 'Alto del escalón del garaje', scanv: '7.5 pulg.', tapev: '7½ pulg.',
+    checked: 'Revisado', sent: 'Presupuesto Enviado', installed: 'Instalado', s3t: 'Alargar la baranda hasta el último escalón' },
+  so: { e3: 'Khadra, hadda ma kuu fududaatay inaad raashinka gudaha keento?', r2: 'Haa. Laakiin gacan-qabsigu wuxuu dhammaadaa jaranjarada ugu dambeysa ka hor.', rise: 'Dhererka jaranjarada garaashka', scanv: '7.5 inch', tapev: '7½ inch',
+    checked: 'La hubiyay', sent: 'Qiimaha Waa La Diray', installed: 'La rakibay', s3t: 'Gacan-qabsiga ha gaaro jaranjarada ugu dambeysa' },
+}[LANG];
+const { e3, r2 } = S;
+const q = (k) => JSON.stringify(S[k]);
+const clipId = (id) => LANG === 'en' ? id : id.replace(/^pro-/, `pro-${LANG}-`).replace(/^en-/, `${LANG}-`);
 const f = (x) => ['f', x];
 
 const SCENES = [
@@ -33,17 +45,17 @@ const SCENES = [
     { pause: 0.15, cues: [[0, "F.on('#cr2', 'done')"]] }, { pause: 0.15, cues: [[0, "F.on('#cr3', 'done')"]] },
     { pause: 0.15, cues: [[0, "F.on('#cr4', 'done')"]] }, { pause: 0.5, cues: [[0, "F.on('#cr5', 'done')"]] }] },
   { id: 'check', page: 'pro', items: [{ gap: 0.05, vo: 'pro-c4', cues: [
-    [0, "F.set('check'); F.measure('Garage step rise', '7.5 in'); F.camToNow('.meascard', 1.42); F.camTo('.meascard', 1.3, 2600)"],
+    [0, `F.set('check'); F.measure(${q('rise')}, ${q('scanv')}); F.camToNow('.meascard', 1.42); F.camTo('.meascard', 1.3, 2600)`],
     [f(0.42), 'F.tape(TAPE)'],
-    [f(0.64), "F.plain('#v-tape', '7½ in'); F.on('#n-tape', 'match'); F.on('#matchl')"],
-    [f(0.84), "F.plain('#ck-pill', 'Checked'); F.on('#ck-pill', 'draft', false); F.on('#ck-pill', 'ok')"]] }, { pause: 0.4 }] },
+    [f(0.64), `F.plain('#v-tape', ${q('tapev')}); F.on('#n-tape', 'match'); F.on('#matchl')`],
+    [f(0.84), `F.plain('#ck-pill', ${q('checked')}); F.on('#ck-pill', 'draft', false); F.on('#ck-pill', 'ok')`]] }, { pause: 0.4 }] },
   { id: 'quote', page: 'pro', items: [{ gap: 0.05, vo: 'pro-c5', cues: [
     [0, "F.set('qbset'); F.camToNow('.qb', 1.3); F.camTo('.qb', 1.22, 2000)"],
     [0.5, "F.qtype('#q-1', '330', 500); F.count('#q-tot', 330, 500)"],
     [1.35, "F.qtype('#q-2', '70', 400); F.count('#q-tot', 400, 500)"],
     [2.1, "F.qtype('#q-3', '240', 500); F.count('#q-tot', 640, 600)"],
     [f(0.66), "F.place(1250, 800); F.cursor(true); F.to('#q-send', 700)"],
-    [f(0.8), "F.press(() => { F.plain('#q-send', 'Quote Sent'); F.on('#q-send', 'lime') })"],
+    [f(0.8), `F.press(() => { F.plain('#q-send', ${q('sent')}); F.on('#q-send', 'lime') })`],
     [f(0.9), 'F.cursor(false)']] }, { pause: 0.4 }] },
   { id: 'money', page: 'pro', items: [{ gap: 0.05, vo: 'pro-c6', cues: [
     [0, "F.set('flowset'); F.camToNow('.flow', 1.3); F.camTo('.flow', 1.24, 2400)"],
@@ -54,10 +66,10 @@ const SCENES = [
     [0.3, "F.on('#jm1')"], [f(0.3), "F.on('#jm2')"], [f(0.5), "F.on('#jcal')"], [f(0.78), "F.on('#jm3')"]] }, { pause: 0.4 }] },
   { id: 'follow', page: 'pro', items: [
     { gap: 0.05, vo: 'pro-c8', cues: [[0, "F.set('follow'); F.camToNow('.schedcard', 1.6, .5, .5)"],
-      [1.2, "F.plain('#s1', 'Installed'); F.on('#s1', 'draft', false); F.on('#s1', 'ok')"]] },
+      [1.2, `F.plain('#s1', ${q('installed')}); F.on('#s1', 'draft', false); F.on('#s1', 'ok')`]] },
     { gap: 0.3, vo: 'en-e3', eva: ['#eva-ci'], cues: [[-0.3, "F.on('#checkin'); F.camTo('#checkin', 1.55, 800)"], [0, `F.words('#p-ci1', ${JSON.stringify(e3)}, DUR)`]] },
     { gap: 0.25, vo: 'en-r2', cues: [[0, `F.words('#p-ci2', ${JSON.stringify(r2)}, DUR)`]] },
-    { gap: 0.35, vo: 'pro-c9', cues: [[0, "F.camTo('.schedcard', 1.55, 800, .5, .7); F.on('#s3')"], [0.4, "F.type('#s3t', 'Extend the rail to the last step', 1500)"]] },
+    { gap: 0.35, vo: 'pro-c9', cues: [[0, `F.camTo('.schedcard', ${LANG === 'so' ? 1.42 : 1.55}, 800, .5, .7); F.on('#s3')`], [0.4, `F.type('#s3t', ${q('s3t')}, 1500)`]] },
     { pause: 0.4 }] },
   { id: 'pend', page: 'pro', items: [{ gap: 0.1, vo: 'pro-c10', cues: [
     [0, "F.set('pend'); F.camToNow('#pword', 1.2); F.camTo('#pword', 1.12, 3000); F.on('#pword')"],
@@ -71,8 +83,8 @@ function build() {
     const s = { id: sc.id, page: sc.page, start: t, cues: [], clips: [] }; let local = 0;
     for (const it of sc.items) {
       local += it.gap ?? 0;
-      const len = it.vo ? dur(it.vo) : it.pause;
-      if (it.vo) s.clips.push({ id: it.vo, at: t + local });
+      const vo = it.vo ? clipId(it.vo) : null, len = vo ? dur(vo) : it.pause;
+      if (vo) s.clips.push({ id: vo, at: t + local });
       if (it.eva) s.cues.push([local, talk(it.eva, true)], [local + len, talk(it.eva, false)]);
       for (const [when, code] of it.cues ?? []) {
         const at = Array.isArray(when) ? when[1] * len : when;
