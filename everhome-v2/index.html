@@ -127,8 +127,8 @@ section { padding: 120px 0; }
 .steps .n { font: 600 44px/1 var(--display); letter-spacing: -.03em; }
 .steps p { margin: 10px 0 0; color: var(--ink-2); max-width: 32em; }
 .steps .vis { min-width: 0; }
-.scan { position: relative; border-radius: 18px; overflow: hidden; height: 260px; }
-.scan img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; filter: brightness(.9); }
+.scan { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 2560 / 2977; max-width: 380px; background: var(--white); }
+.scan > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; }
 .scan svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .scan .wire { fill: none; stroke: #8fd3ff; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
 .chip { position: absolute; padding: 6px 12px; border-radius: 12px; background: rgba(20, 19, 23, .86); color: var(--white); font: 700 14px var(--text); border: 1px solid #8fd3ff; white-space: nowrap; }
@@ -217,7 +217,7 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
 .hero-bleed { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: 24px; }
 .hero-copy { padding-left: max(calc(var(--gut) + 24px), calc((100vw - 1320px) / 2 + 24px)); padding-top: 24px; }
 .hero-img { position: relative; }
-.hero-img img, .ex-map img { width: 100%; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 72% 78% at 52% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 72% 78% at 52% 50%, #000 62%, transparent 100%); }
+.hero-img img, .ex-map img { width: 100%; height: auto; mix-blend-mode: multiply; }
 .hero-note { display: flex; align-items: center; gap: 16px; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); max-width: 30em; }
 .hero-note .count { font: 600 56px/.9 var(--display); letter-spacing: -.04em; }
 .hero-note p { margin: 0; font-size: 16px; color: var(--ink-2); }
@@ -269,7 +269,16 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
 .ex-item.on .ex-body { grid-template-rows: 1fr; }
 .ex-body { grid-template-columns: 1fr; }
 .ex-in { min-height: 0; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mwipe { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; background: var(--white); }
+.mw-l { position: absolute; inset: 0; background-repeat: no-repeat; }
+.mw-a { clip-path: inset(0 0 0 var(--p)); }
+.mw-line { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: var(--white); pointer-events: none; }
+.mw-knob { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--white); display: grid; place-items: center; box-shadow: 0 3px 10px rgba(20,19,23,.25); }
+.mw-knob svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.mw-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; }
+.mwipe:focus-within .mw-knob { outline: 3px solid var(--night); outline-offset: 2px; }
+.mw-lab { position: absolute; top: 10px; padding: 3px 9px; border-radius: 999px; background: var(--white); font: 700 11px var(--text); letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
+.mw-lab.l { left: 10px; } .mw-lab.r { right: 10px; }
 .pair figure { margin: 0; } .pair figcaption { font: 700 12px var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-top: 6px; }
 .crop { aspect-ratio: 4 / 3; border-radius: 14px; background-size: 330% auto; background-repeat: no-repeat; background-color: var(--white); }
 .rf { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; font-size: 16px; }
@@ -312,8 +321,8 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
         <div class="hero-note"><span class="count">5</span><p><span data-t="t9">Khadra's home after a one-hour visit: five places where a fall is likely, each with a fix and a price.</span></p></div>
       </div>
       <div class="hero-img">
-        <img src="img/home-today.jpg" alt="A model of Khadra's home from the scan, with five places marked where a fall is likely">
-        <a class="pin" href="#explore" data-i="0" style="left:33%;top:39%" aria-label="Spot 1">1</a><a class="pin" href="#explore" data-i="1" style="left:10%;top:52%" aria-label="Spot 2">2</a><a class="pin" href="#explore" data-i="2" style="left:64%;top:56%" aria-label="Spot 3">3</a><a class="pin" href="#explore" data-i="3" style="left:47%;top:29%" aria-label="Spot 4">4</a><a class="pin" href="#explore" data-i="4" style="left:50.5%;top:60%" aria-label="Spot 5">5</a>
+        <img src="img/web/home-today-1680.webp" srcset="img/web/home-today-960.webp 960w, img/web/home-today-1680.webp 1680w" sizes="(max-width: 960px) 100vw, 56vw" width="3456" height="2638" alt="A model of Khadra's home from the scan, with five places marked where a fall is likely">
+        <a class="pin" href="#explore" data-i="0" style="left:28.117%;top:36.293%" aria-label="Spot 1">1</a><a class="pin" href="#explore" data-i="1" style="left:23.257%;top:48.754%" aria-label="Spot 2">2</a><a class="pin" href="#explore" data-i="2" style="left:48.986%;top:70.939%" aria-label="Spot 3">3</a><a class="pin" href="#explore" data-i="3" style="left:38.51%;top:47.64%" aria-label="Spot 4">4</a><a class="pin" href="#explore" data-i="4" style="left:45.727%;top:57.334%" aria-label="Spot 5">5</a>
       </div>
     </div>
   </div>
@@ -371,9 +380,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
         <li><span class="n">01</span><div><h3 class="h-m"><span data-t="t33">Listen</span></h3><p><span data-t="t34">Call, text or use the app, in English, Somali or Spanish. We ask the person who lives there what is hard, and what they want to share with family.</span></p></div>
           <div class="vis"><div class="eva-row"><span class="eva-ic" aria-label="Eva, at rest"><i></i><i></i><i></i></span><p class="bubble eva" style="font-size:17px"><span data-t="t35">I'll let Amina know the appointment time, and nothing else.</span></p></div></div></li>
         <li><span class="n">02</span><div><h3 class="h-m"><span data-t="t36">Measure</span></h3><p><span data-t="t37">An assessor scans each room in about a minute, then checks every measurement a fix depends on with a tape. Nothing is quoted on a guess.</span></p></div>
-          <div class="vis"><div class="scan"><img src="img/bathroom.jpg" alt="The bathroom during the scan">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="wire" points="3,13.5 18,24.5 18,69.5 3,88"/><polyline class="wire" points="100,50.5 60.5,51 90,70.5 100,70.5"/></svg>
-            <span class="chip warn" style="left:4%;top:38%"><span data-t="t38">Door 29.5 in</span></span><span class="chip risk" style="left:52%;top:58%"><span data-t="t39">Tub rim 17 in</span></span></div></div></li>
+          <div class="vis"><div class="scan"><img src="img/web/bath-scan-1120.webp" width="2560" height="2977" alt="The bathroom during the scan, with the measured edges drawn in"><img src="img/bath-scan.svg" alt="" aria-hidden="true"><span class="chip warn" style="left:56%;top:13%"><span data-t="t38">Door 29.5 in</span></span><span class="chip risk" style="left:8%;top:66%"><span data-t="t39">Tub rim 17 in</span></span></div></div></li>
         <li><span class="n">03</span><div><h3 class="h-m"><span data-t="t40">Plan</span></h3><p><span data-t="t41">You see the home today and after the fixes, with a price for each one. The plan stays a draft until the assessor signs off.</span></p></div>
           <div class="vis"><div class="actions" style="gap:10px"><span class="tag t-risk"><i></i><span data-t="t42">5 to fix</span></span><span class="tag t-draft"><span data-t="t43">Draft until checked</span></span><span class="tag t-ok"><i></i><span data-t="t44">Checked</span></span></div></div></li>
         <li><span class="n">04</span><div><h3 class="h-m"><span data-t="t45">Fix and follow up</span></h3><p><span data-t="t46">Contractors from our network quote the same job, line by line. Your coordinator manages the work and calls back until the person living there says it is better.</span></p></div>
@@ -402,8 +409,8 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
       <div class="sec-head"><p class="num"><span data-t="t138">Explore Khadra's home</span></p><h2 class="h-l"><span data-t="t139">Every risk, where it is.</span></h2></div>
       <div class="explore">
         <div class="ex-map">
-          <img src="img/home-today.jpg" alt="Khadra's home from the scan, with numbered spots to explore">
-          <button class="pin" data-i="0" style="left:33%;top:39%" aria-label="Spot 1">1</button><button class="pin" data-i="1" style="left:10%;top:52%" aria-label="Spot 2">2</button><button class="pin" data-i="2" style="left:64%;top:56%" aria-label="Spot 3">3</button><button class="pin" data-i="3" style="left:47%;top:29%" aria-label="Spot 4">4</button><button class="pin" data-i="4" style="left:50.5%;top:60%" aria-label="Spot 5">5</button>
+          <img src="img/web/home-today-1680.webp" srcset="img/web/home-today-960.webp 960w, img/web/home-today-1680.webp 1680w" sizes="(max-width: 960px) 100vw, 60vw" width="3456" height="2638" alt="Khadra's home from the scan, with numbered spots to explore">
+          <button class="pin" data-i="0" style="left:28.117%;top:36.293%" aria-label="Spot 1">1</button><button class="pin" data-i="1" style="left:23.257%;top:48.754%" aria-label="Spot 2">2</button><button class="pin" data-i="2" style="left:48.986%;top:70.939%" aria-label="Spot 3">3</button><button class="pin" data-i="3" style="left:38.51%;top:47.64%" aria-label="Spot 4">4</button><button class="pin" data-i="4" style="left:45.727%;top:57.334%" aria-label="Spot 5">5</button>
         </div>
         <div class="ex-panel">
           <p class="hint"><span data-t="t140">Tap a number to see the room today and after the fix.</span></p>
@@ -411,7 +418,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
           <li class="ex-item on" data-i="0">
             <button class="ex-head" aria-expanded="true"><span class="n">1</span><b><span data-t="t141">Bathroom</span></b><span class="pr"><span data-t="p1">$5,800 to $7,500</span></span></button>
             <div class="ex-body"><div>
-              <div class="pair"><figure><div class="crop" style="background-image:url(img/home-today.jpg);background-position:33% 39%"></div><figcaption><span data-t="t61">Today</span></figcaption></figure><figure><div class="crop" style="background-image:url(img/home-after.jpg);background-position:36% 33%"></div><figcaption><span data-t="t137">After</span></figcaption></figure></div>
+              <div class="mwipe" style="--p:50%"><div class="mw-l" style="background-image:url(img/web/bath-today-960.webp);background-size:cover;background-position:50% 72%"></div><div class="mw-l mw-a" style="background-image:url(img/web/bath-after-960.webp);background-size:cover;background-position:50% 72%"></div><span class="mw-lab l"><span data-t="t61">Today</span></span><span class="mw-lab r"><span data-t="t137">After</span></span><div class="mw-line"><span class="mw-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div><input class="mw-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare"></div>
               <p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t148">Tub rim 17 in, no grab bars</span></p>
               <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t149">Walk-in shower, grab bars at 34 in</span></p>
             </div></div>
@@ -419,7 +426,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
           <li class="ex-item" data-i="1">
             <button class="ex-head" aria-expanded="false"><span class="n">2</span><b><span data-t="t142">Stairs</span></b><span class="pr"><span data-t="p2">$350 to $650</span></span></button>
             <div class="ex-body"><div>
-              <div class="pair"><figure><div class="crop" style="background-image:url(img/home-today.jpg);background-position:10% 52%"></div><figcaption><span data-t="t61">Today</span></figcaption></figure><figure><div class="crop" style="background-image:url(img/home-after.jpg);background-position:26% 48%"></div><figcaption><span data-t="t137">After</span></figcaption></figure></div>
+              <div class="mwipe" style="--p:50%"><div class="mw-l" style="background-image:url(img/web/stairs-today-960.webp);background-size:cover;background-position:50% 72%"></div><div class="mw-l mw-a" style="background-image:url(img/web/stairs-after-960.webp);background-size:cover;background-position:50% 72%"></div><span class="mw-lab l"><span data-t="t61">Today</span></span><span class="mw-lab r"><span data-t="t137">After</span></span><div class="mw-line"><span class="mw-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div><input class="mw-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare"></div>
               <p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t150">Rail on one side only</span></p>
               <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t151">Rails on both sides</span></p>
             </div></div>
@@ -427,7 +434,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
           <li class="ex-item" data-i="2">
             <button class="ex-head" aria-expanded="false"><span class="n">3</span><b><span data-t="t28">Living room</span></b><span class="pr"><span data-t="p4">$80 to $150</span></span></button>
             <div class="ex-body"><div>
-              <div class="pair"><figure><div class="crop" style="background-image:url(img/home-today.jpg);background-position:64% 56%"></div><figcaption><span data-t="t61">Today</span></figcaption></figure><figure><div class="crop" style="background-image:url(img/home-after.jpg);background-position:63% 51%"></div><figcaption><span data-t="t137">After</span></figcaption></figure></div>
+              <div class="mwipe" style="--p:50%"><div class="mw-l" style="background-image:url(img/web/living-today-960.webp);background-size:cover;background-position:50% 50%"></div><div class="mw-l mw-a" style="background-image:url(img/web/living-after-960.webp);background-size:cover;background-position:50% 50%"></div><span class="mw-lab l"><span data-t="t61">Today</span></span><span class="mw-lab r"><span data-t="t137">After</span></span><div class="mw-line"><span class="mw-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div><input class="mw-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare"></div>
               <p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t152">Thick rug with a raised edge</span></p>
               <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t153">Flat, low-pile rug</span></p>
             </div></div>
@@ -435,7 +442,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
           <li class="ex-item" data-i="3">
             <button class="ex-head" aria-expanded="false"><span class="n">4</span><b><span data-t="t143">Hallway at night</span></b><span class="pr"><span data-t="p3">$80 to $200</span></span></button>
             <div class="ex-body"><div>
-              <div class="pair"><figure><div class="crop" style="background-image:url(img/home-today.jpg);background-position:47% 29%"></div><figcaption><span data-t="t61">Today</span></figcaption></figure><figure><div class="crop" style="background-image:url(img/home-after.jpg);background-position:53% 25%"></div><figcaption><span data-t="t137">After</span></figcaption></figure></div>
+              <div class="mwipe" style="--p:50%"><div class="mw-l" style="background-image:url(img/web/hall-today-960.webp);background-size:cover;background-position:50% 80%"></div><div class="mw-l mw-a" style="background-image:url(img/web/hall-after-960.webp);background-size:cover;background-position:50% 80%"></div><span class="mw-lab l"><span data-t="t61">Today</span></span><span class="mw-lab r"><span data-t="t137">After</span></span><div class="mw-line"><span class="mw-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div><input class="mw-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare"></div>
               <p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t154">Dark path from bed to bathroom</span></p>
               <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t155">Motion path lights, checked for her cane</span></p>
             </div></div>
@@ -443,7 +450,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
           <li class="ex-item" data-i="4">
             <button class="ex-head" aria-expanded="false"><span class="n">5</span><b><span data-t="t144">Walkway</span></b><span class="pr"><span data-t="t147">No cost</span></span></button>
             <div class="ex-body"><div>
-              <div class="pair"><figure><div class="crop" style="background-image:url(img/home-today.jpg);background-position:50.5% 60%"></div><figcaption><span data-t="t61">Today</span></figcaption></figure><figure><div class="crop" style="background-image:url(img/home-after.jpg);background-position:50% 63%"></div><figcaption><span data-t="t137">After</span></figcaption></figure></div>
+              <div class="mwipe" style="--p:50%"><div class="mw-l" style="background-image:url(img/web/living-today-960.webp);background-size:200% auto;background-position:0% 85%"></div><div class="mw-l mw-a" style="background-image:url(img/web/living-after-960.webp);background-size:200% auto;background-position:0% 85%"></div><span class="mw-lab l"><span data-t="t61">Today</span></span><span class="mw-lab r"><span data-t="t137">After</span></span><div class="mw-line"><span class="mw-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div><input class="mw-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare"></div>
               <p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t156">Low ottoman in the walkway</span></p>
               <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t157">Walkway cleared</span></p>
             </div></div>
@@ -578,9 +585,14 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     requestAnimationFrame(step);
   }, { threshold: .5 }).observe(wipe);
 
+
+  // Explore cards: each room's today and after, dragged
+  document.querySelectorAll('.mwipe').forEach((w) => { const r = w.querySelector('.mw-range'); r.addEventListener('input', () => w.style.setProperty('--p', r.value + '%')); });
+  const nudge = (w) => { if (!w || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const r = w.querySelector('.mw-range'); const t0 = performance.now();
+    const k = (t) => { const f = Math.min(1, (t - t0) / 1400); const v = 50 + Math.sin(f * Math.PI * 2) * 30 * (1 - f); w.style.setProperty('--p', v + '%'); r.value = v; if (f < 1) requestAnimationFrame(k); }; requestAnimationFrame(k); };
   // Explore the home: a pin or a row opens that spot, today beside after
   const items = [...document.querySelectorAll('.ex-item')], pins = [...document.querySelectorAll('.ex-map .pin')];
-  const pick = (i) => { items.forEach((it, k) => { it.classList.toggle('on', k === i); it.querySelector('.ex-head').setAttribute('aria-expanded', String(k === i)); }); pins.forEach((p, k) => p.classList.toggle('on', k === i)); };
+  const pick = (i) => { items.forEach((it, k) => { it.classList.toggle('on', k === i); it.querySelector('.ex-head').setAttribute('aria-expanded', String(k === i)); }); pins.forEach((p, k) => p.classList.toggle('on', k === i)); setTimeout(() => nudge(items[i].querySelector('.mwipe')), 350); };
   items.forEach((it, i) => it.querySelector('.ex-head').addEventListener('click', () => pick(i)));
   pins.forEach((p, i) => p.addEventListener('click', () => pick(i)));
   document.querySelectorAll('.hero-img .pin').forEach((p) => p.addEventListener('click', () => pick(+p.dataset.i)));
