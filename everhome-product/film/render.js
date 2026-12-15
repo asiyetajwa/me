@@ -10,7 +10,7 @@ const TL = JSON.parse(fs.readFileSync(process.env.TL, 'utf8'));
 const [base, outDir, from = 'thumb', to = 'outro'] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
 const S = TL.scenes;
-const PAGES = { landing: `${base}/everhome-v2/index.html`, film: `${base}/everhome-product/index.html?lang=${process.env.LANG_FILM || 'en'}` };
+const PAGES = { landing: `${base}/everhome-v2/index.html`, film: `${base}/everhome-product/index.html?lang=${process.env.LANG_FILM || 'en'}`, pro: `${base}/everhome-product/pro.html` };
 const RIG = fs.readFileSync(require('path').join(__dirname, 'landing-rig.js'), 'utf8');
 
 const SHIM = `(() => {
