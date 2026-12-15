@@ -308,9 +308,9 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
 .fld { display: grid; gap: 6px; min-width: 0; }
 .fl { font: 600 15px var(--text); color: var(--ink); }
 .fl em { font-style: normal; font-weight: 400; color: var(--ink-3); }
-.wl-form input:not([type=radio]):not([type=checkbox]), .wl-form textarea { width: 100%; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font: 400 17px var(--text); color: var(--ink); }
+.wl-lock input, .wl-form input:not([type=radio]):not([type=checkbox]), .wl-form textarea { width: 100%; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font: 400 17px var(--text); color: var(--ink); }
 .wl-form textarea { height: auto; padding: 10px 14px; resize: vertical; }
-.wl-form input:focus-visible, .wl-form textarea:focus-visible { outline: 2px solid var(--night); outline-offset: 1px; border-color: var(--night); }
+.wl-lock input:focus-visible, .wl-form input:focus-visible, .wl-form textarea:focus-visible { outline: 2px solid var(--night); outline-offset: 1px; border-color: var(--night); }
 .wl-form [aria-invalid="true"] { border-color: var(--risk-ink) !important; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips label, .plans label { position: relative; cursor: pointer; }
@@ -334,7 +334,11 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
 .wl-done h3 { margin: 0; }
 .wl-done .actions { margin-top: 10px; }
 .wl-done button.tl { background: none; border: 0; padding: 0; cursor: pointer; }
-#wl-admin { background: var(--white); border-top: 1px solid var(--line); padding: 64px 0; }
+#wl-admin { background: var(--white); min-height: 100vh; padding: 64px 0; }
+.wl-lock { max-width: 360px; margin: 12vh auto 0; display: grid; gap: 18px; }
+.wl-lock h1 { margin: 6px 0 0; }
+.wl-lock .btn { justify-self: start; }
+.wl-lock[hidden], #wl-board[hidden], .wl-ad-noacc[hidden] { display: none; }
 .wl-ad-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
 .wl-ad-head h2 { margin: 8px 0 4px; }
 .wl-ad-tabs { display: flex; gap: 8px; margin: 28px 0 16px; flex-wrap: wrap; }
@@ -771,12 +775,22 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
   </div>
 </dialog>
 
-<!-- Owner view: only Editors and the owner see this; entries are private to them -->
+<!-- Admin: its own screen at #admin, behind a password. Nothing on the landing page links here. -->
 <section id="wl-admin" hidden>
   <div class="in">
-    <div class="wl-ad-head"><div><p class="label">Owner view</p><h2 class="h-l"><span data-t="t187">Waitlist</span></h2><p class="muted" id="wl-ad-note">Only you and editors of this page can see these entries.</p></div><div class="actions" id="wl-ad-dl"></div></div>
-    <div class="wl-ad-tabs" role="tablist"><button data-ad="family" aria-pressed="true">Families <b>0</b></button><button data-ad="contractor" aria-pressed="false">Contractors <b>0</b></button><button data-ad="partner" aria-pressed="false">Partners <b>0</b></button></div>
-    <div class="wl-ad-wrap"><table class="wl-ad"><thead></thead><tbody></tbody></table><p class="muted wl-ad-empty">No entries yet.</p></div>
+    <form class="wl-lock" id="wl-lock" autocomplete="off">
+      <img src="img/everhome-mark-ink.svg" alt="" width="32" height="40">
+      <h1 class="h-l">Waitlist Admin</h1>
+      <label class="fld"><span>Password</span><input type="password" name="pw" required autofocus></label>
+      <p class="wl-err" id="wl-lock-err" hidden>That password is not right.</p>
+      <button class="btn btn-p" type="submit">Open the Waitlist</button>
+    </form>
+    <div id="wl-board" hidden>
+      <div class="wl-ad-head"><div><p class="label">Admin</p><h2 class="h-l">Waitlist</h2></div><div class="actions" id="wl-ad-dl"><button class="btn btn-s" type="button" id="wl-lockout">Lock</button></div></div>
+      <div class="wl-ad-tabs" role="tablist"><button data-ad="family" aria-pressed="true">Families <b>0</b></button><button data-ad="contractor" aria-pressed="false">Contractors <b>0</b></button><button data-ad="partner" aria-pressed="false">Partners <b>0</b></button></div>
+      <div class="wl-ad-wrap"><table class="wl-ad"><thead></thead><tbody></tbody></table><p class="muted wl-ad-empty">No entries yet.</p></div>
+      <p class="muted wl-ad-noacc" hidden>The password is right, but this account cannot read the waitlist. Sign in as the page owner or an editor.</p>
+    </div>
   </div>
 </section>
 
@@ -955,43 +969,64 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     }));
     if (location.hash === '#waitlist') { show('family'); dlg.showModal(); }
 
-    // Owner view: live list with a CSV download
-    (async () => {
-      const { db, user } = await getApi(); if (!db || !user || !(await user.canEdit())) return;
-      const sec = document.getElementById('wl-admin'); sec.hidden = false;
-      const COLS = {
-        family: ['submittedAt', 'name', 'phone', 'email', 'for', 'residentName', 'street', 'city', 'state', 'zip', 'homeType', 'tenure', 'plan', 'language', 'contactBy', 'heard', 'notes'],
-        contractor: ['submittedAt', 'name', 'business', 'phone', 'email', 'website', 'city', 'state', 'zip', 'serviceArea', 'trades', 'years', 'crew', 'languages', 'licenses', 'licenseNumbers', 'liability', 'workersComp', 'leadSafe', 'caps', 'backgroundChecks', 'feePlan', 'leadTime', 'warranty', 'notes'],
-        partner: ['submittedAt', 'name', 'role', 'business', 'orgType', 'phone', 'email', 'city', 'state', 'zip', 'volume', 'plan', 'notes'],
-      };
-      const rows = { family: [], contractor: [], partner: [] }; let cur = 'family';
-      const cell = (v) => Array.isArray(v) ? v.join(', ') : String(v ?? '');
-      const thead = sec.querySelector('thead'), tbody = sec.querySelector('tbody'), empty = sec.querySelector('.wl-ad-empty');
-      function render() {
-        sec.querySelectorAll('[data-ad]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.ad === cur)); b.querySelector('b').textContent = String(rows[b.dataset.ad].length); });
-        thead.replaceChildren(); tbody.replaceChildren();
-        const hr = document.createElement('tr'); COLS[cur].forEach((c) => { const th = document.createElement('th'); th.textContent = c === 'submittedAt' ? 'joined' : c.replace(/([A-Z])/g, ' $1').toLowerCase(); hr.appendChild(th); }); thead.appendChild(hr);
-        rows[cur].forEach((r) => { const tr = document.createElement('tr'); COLS[cur].forEach((c) => { const td = document.createElement('td'); td.textContent = c === 'submittedAt' ? cell(r[c]).slice(0, 10) : cell(r[c]); tr.appendChild(td); }); tbody.appendChild(tr); });
-        empty.hidden = rows[cur].length > 0;
+    // Admin (#admin): password screen, then the live lists with a CSV download.
+    // The password only opens the screen; the entries stay readable by the page owner and editors alone (db rules).
+    (() => {
+      const sec = document.getElementById('wl-admin'), lock = document.getElementById('wl-lock'), board = document.getElementById('wl-board');
+      const PW = '94fd8d62cf8b1ab651c046e400fc3e182e8a63d9f24fbb054071e35c6131d250';
+      const hash = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t.trim().toLowerCase().replace(/\s+/g, ' '))))].map((x) => x.toString(16).padStart(2, '0')).join('');
+      const others = () => [...sec.parentElement.children].filter((el) => el !== sec && !['SCRIPT', 'STYLE', 'LINK', 'DIALOG'].includes(el.tagName));
+      let started = false;
+      function route() {
+        const on = location.hash === '#admin';
+        sec.hidden = !on; others().forEach((el) => { el.style.display = on ? 'none' : ''; });
+        if (on) { let ok = false; try { ok = sessionStorage.getItem('eh-admin') === '1'; } catch (e) { /* no storage */ } if (ok) open(); else { lock.hidden = false; board.hidden = true; lock.elements.pw.focus(); } window.scrollTo(0, 0); }
       }
-      sec.querySelectorAll('[data-ad]').forEach((b) => b.addEventListener('click', () => { cur = b.dataset.ad; render(); }));
-      Object.entries(COL).forEach(([k, col]) => db.collection(col).orderBy('submittedAt', 'desc').onSnapshot((snap) => { rows[k] = snap.docs.map((d) => d.data()); render(); }, () => {}));
-      render();
-      const dl = await window.claude.use('downloads');
-      if (dl) {
-        const b = document.createElement('button'); b.className = 'btn btn-s'; b.type = 'button'; b.textContent = 'Download CSV';
-        b.addEventListener('click', async () => {
-          const q = (v) => `"${cell(v).replace(/"/g, '""')}"`;
-          const csv = [COLS[cur].join(','), ...rows[cur].map((r) => COLS[cur].map((c) => q(r[c])).join(','))].join('\n');
-          try { await dl.save({ filename: `everhome-waitlist-${COL[cur]}.csv`, data: csv }); } catch (e) { /* declined */ }
-        });
-        document.getElementById('wl-ad-dl').appendChild(b);
+      lock.addEventListener('submit', async (e) => {
+        e.preventDefault(); const err = document.getElementById('wl-lock-err');
+        if (await hash(lock.elements.pw.value) !== PW) { err.hidden = false; lock.elements.pw.select(); return; }
+        err.hidden = true; lock.elements.pw.value = ''; try { sessionStorage.setItem('eh-admin', '1'); } catch (x) { /* no storage */ } open();
+      });
+      document.getElementById('wl-lockout').addEventListener('click', () => { try { sessionStorage.removeItem('eh-admin'); } catch (e) { /* no storage */ } location.hash = ''; location.reload(); });
+      async function open() {
+        lock.hidden = true; board.hidden = false; if (started) return; started = true;
+        const { db, user } = await getApi();
+        const can = !!(db && user && (await user.canEdit()));
+        sec.querySelector('.wl-ad-noacc').hidden = can; if (!can) return;
+        const COLS = {
+          family: ['submittedAt', 'name', 'phone', 'email', 'for', 'residentName', 'street', 'city', 'state', 'zip', 'homeType', 'tenure', 'plan', 'language', 'contactBy', 'heard', 'notes'],
+          contractor: ['submittedAt', 'name', 'business', 'phone', 'email', 'website', 'city', 'state', 'zip', 'serviceArea', 'trades', 'years', 'crew', 'languages', 'licenses', 'licenseNumbers', 'liability', 'workersComp', 'leadSafe', 'caps', 'backgroundChecks', 'feePlan', 'leadTime', 'warranty', 'notes'],
+          partner: ['submittedAt', 'name', 'role', 'business', 'orgType', 'phone', 'email', 'city', 'state', 'zip', 'volume', 'plan', 'notes'],
+        };
+        const rows = { family: [], contractor: [], partner: [] }; let cur = 'family';
+        const cell = (v) => Array.isArray(v) ? v.join(', ') : String(v ?? '');
+        const thead = sec.querySelector('thead'), tbody = sec.querySelector('tbody'), empty = sec.querySelector('.wl-ad-empty');
+        function render() {
+          sec.querySelectorAll('[data-ad]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.ad === cur)); b.querySelector('b').textContent = String(rows[b.dataset.ad].length); });
+          thead.replaceChildren(); tbody.replaceChildren();
+          const hr = document.createElement('tr'); COLS[cur].forEach((c) => { const th = document.createElement('th'); th.textContent = c === 'submittedAt' ? 'joined' : c.replace(/([A-Z])/g, ' $1').toLowerCase(); hr.appendChild(th); }); thead.appendChild(hr);
+          rows[cur].forEach((r) => { const tr = document.createElement('tr'); COLS[cur].forEach((c) => { const td = document.createElement('td'); td.textContent = c === 'submittedAt' ? cell(r[c]).slice(0, 10) : cell(r[c]); tr.appendChild(td); }); tbody.appendChild(tr); });
+          empty.hidden = rows[cur].length > 0;
+        }
+        sec.querySelectorAll('[data-ad]').forEach((b) => b.addEventListener('click', () => { cur = b.dataset.ad; render(); }));
+        Object.entries(COL).forEach(([k, col]) => db.collection(col).orderBy('submittedAt', 'desc').onSnapshot((snap) => { rows[k] = snap.docs.map((d) => d.data()); render(); }, () => {}));
+        render();
+        const dl = await window.claude.use('downloads');
+        if (dl) {
+          const b = document.createElement('button'); b.className = 'btn btn-s'; b.type = 'button'; b.textContent = 'Download CSV';
+          b.addEventListener('click', async () => {
+            const q = (v) => `"${cell(v).replace(/"/g, '""')}"`;
+            const csv = [COLS[cur].join(','), ...rows[cur].map((r) => COLS[cur].map((c) => q(r[c])).join(','))].join('\n');
+            try { await dl.save({ filename: `everhome-waitlist-${COL[cur]}.csv`, data: csv }); } catch (e) { /* declined */ }
+          });
+          document.getElementById('wl-ad-dl').prepend(b);
+        }
       }
+      addEventListener('hashchange', route); route();
     })();
   })();
   const bar = document.getElementById('top-bar');
   addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
 })();
 </script>
-
 
