@@ -24,7 +24,7 @@ T = [
  ("Call or text us in your language: ", "Llámenos o escríbanos en su idioma: ", "Nagala soo xiriir afkaaga: "),
  # statement
  ("Where every visit starts", "Así empieza cada visita", "Halka booqasho walba ka bilaabato"),
- ("\"What have you stopped doing at home that you'd like to do again?\"", "\"¿Qué ha dejado de hacer en casa que le gustaría volver a hacer?\"", "\"Maxaad joojisay inaad guriga ku sameyso, oo aad jeclaan lahayd inaad mar kale sameyso?\""),
+ ("\"How do you wish your home worked for you?\"", "\"¿Cómo le gustaría que su casa funcionara para usted?\"", "\"Sidee ayaad jeclaan lahayd in gurigaagu kuugu shaqeeyo?\""),
  ("We ask the person who lives there first. The answer decides the job, so the money goes to the fix that matters, not the one that looked obvious from three states away.",
   "Primero le preguntamos a la persona que vive allí. Su respuesta decide el trabajo, para que el dinero vaya al arreglo que importa, no al que parecía obvio desde tres estados de distancia.",
   "Marka hore waxaan weydiinnaa qofka halkaas ku nool. Jawaabtiisa ayaa go'aamisa shaqada, si lacagtu ugu baxdo hagaajinta muhiimka ah, ee aysan ugu bixin tii u muuqatay mid cad meel fog."),
@@ -44,7 +44,7 @@ T = [
  ("Kitchen", "Cocina", "Jikada"),
  ("Living room", "Sala", "Qolka fadhiga"),
  ("Rail at the front door", "Pasamanos en la puerta principal", "Gacan-qabsi albaabka hore"),
- ("Garage entry: a rail, a safe step, and a shelf to set the groceries down.", "Entrada del garaje: un pasamanos, un escalón seguro y una repisa para dejar las compras.", "Albaabka garaashka: gacan-qabsi, jaranjaro badbaado leh, iyo shelf lagu dhigo raashinka."),
+ ("Garage entry: a rail from the car to the kitchen door.", "Entrada del garaje: un pasamanos del carro a la puerta de la cocina.", "Albaabka garaashka: gacan-qabsi laga bilaabo baabuurka ilaa albaabka jikada."),
  # how it works
  ("How it works", "Cómo funciona", "Sida ay u shaqeyso"),
  ("Four steps, one person in charge.", "Cuatro pasos, una persona a cargo.", "Afar tallaabo, hal qof oo masuul ah."),
@@ -112,11 +112,11 @@ T = [
  ("Work starts", "Empieza la obra", "Shaqadu way bilaabanaysaa"),
  ("Re-check visit", "Visita de revisión", "Booqasho dib-u-hubin"),
  ("The job is closed only when both say yes", "El trabajo se cierra solo cuando los dos dicen que sí", "Shaqada waxaa la xiraa marka labaduba yiraahdaan haa"),
- ("\"Rail, step and shelf installed.\"", "\"Pasamanos, escalón y repisa instalados.\"", "\"Gacan-qabsiga, jaranjarada iyo shelf-ka waa la rakibay.\""),
+ ("\"Rail installed at the garage steps.\"", "\"Pasamanos instalado en los escalones del garaje.\"", "\"Gacan-qabsiga waa lagu rakibay jaranjarada garaashka.\""),
  ("Installed", "Instalado", "La rakibay"),
- ("\"The shelf is on the wrong side of the door.\"", "\"La repisa quedó del lado equivocado de la puerta.\"", "\"Shelf-ku wuxuu ku yaal dhinaca khaldan ee albaabka.\""),
+ ("\"The rail stops before the last step.\"", "\"El pasamanos se acaba antes del último escalón.\"", "\"Gacan-qabsigu wuu istaagaa ka hor jaranjarada ugu dambeysa.\""),
  ("Not yet", "Todavía no", "Weli maya"),
- ("Calls back the same day. Riverbend moves the shelf on Thursday.", "Devuelve la llamada el mismo día. Riverbend mueve la repisa el jueves.", "Isla maalintaas ayay dib u wacdaa. Riverbend waxay shelf-ka wareejinaysaa Khamiista."),
+ ("Calls back the same day. Riverbend extends the rail on Thursday.", "Devuelve la llamada el mismo día. Riverbend alarga el pasamanos el jueves.", "Isla maalintaas ayay dib u wacdaa. Riverbend waxay dheereyneysaa gacan-qabsiga Khamiista."),
  ("\"I carry my groceries in by myself again.\"", "\"Otra vez entro mis compras yo sola.\"", "\"Mar kale ayaan keligay raashinka gudaha u keenaa.\""),
  ("Closed", "Cerrado", "La xiray"),
  # pricing
@@ -168,6 +168,34 @@ T = [
  ("Everhome is home safety consulting, not medical or therapy services. Work is carried out by independent, licensed contractors in the Everhome network. A mockup: people, homes, prices and contractors shown are examples.",
   "Everhome es asesoría de seguridad en el hogar, no servicios médicos ni de terapia. El trabajo lo hacen contratistas independientes con licencia de la red de Everhome. Una maqueta: las personas, casas, precios y contratistas que se muestran son ejemplos.",
   "Everhome waa la-talin badbaadada guriga, ma aha adeeg caafimaad ama daaweyn. Shaqada waxaa qabta qandaraaslayaal madax-bannaan oo shati leh oo ka tirsan shabakadda Everhome. Tani waa muunad: dadka, guryaha, qiimayaasha iyo qandaraaslayaasha la muujiyay waa tusaalooyin."),
+ # garage slider and home explorer (added 15 Dec)
+ ("The right door.", "La puerta correcta.", "Albaabka saxda ah."),
+ ("From the car to the kitchen, every day.", "Del carro a la cocina, todos los días.", "Baabuurka ilaa jikada, maalin walba."),
+ ("Drag to compare", "Arrastre para comparar", "Jiid si aad u barbardhigto"),
+ ("Two steps up, 7 in each, nothing to hold", "Dos escalones de 7 in, sin nada de qué agarrarse", "Laba jaranjarood oo 7 in ah, wax la qabsado ma jiro"),
+ ("A rail on the wall side, 34 in high, from the car to the door", "Un pasamanos del lado de la pared, a 34 in de alto, del carro a la puerta", "Gacan-qabsi dhinaca darbiga, 34 in dherer, baabuurka ilaa albaabka"),
+ ("The door Khadra uses, measured and fixed first. ", "La puerta que usa Khadra, medida y arreglada primero. ", "Albaabka Khadra isticmaasho, la cabbiray oo marka hore la hagaajiyay. "),
+ ("After", "Después", "Kadib"),
+ ("Explore Khadra's home", "Explore la casa de Khadra", "Sahmi guriga Khadra"),
+ ("Every risk, where it is.", "Cada riesgo, donde está.", "Khatar walba, meesha ay ku taal."),
+ ("Tap a number to see the room today and after the fix.", "Toque un número para ver el cuarto hoy y después del arreglo.", "Taabo lambar si aad u aragto qolka maanta iyo kadib hagaajinta."),
+ ("Bathroom", "Baño", "Musqusha"),
+ ("Stairs", "Escalera", "Jaranjarada"),
+ ("Hallway at night", "Pasillo de noche", "Waddada habeenkii"),
+ ("Walkway", "Paso", "Jidka"),
+ ("Risk", "Riesgo", "Khatar"),
+ ("Fix", "Arreglo", "Hagaajin"),
+ ("No cost", "Sin costo", "Bilaash"),
+ ("Tub rim 17 in, no grab bars", "Borde de tina de 17 in, sin barras", "Qubeyska 17 in, bir qabsi ma leh"),
+ ("Walk-in shower, grab bars at 34 in", "Ducha sin borde, barras a 34 in", "Qubeys la galo, bir qabsi 34 in"),
+ ("Rail on one side only", "Pasamanos de un solo lado", "Gacan-qabsi hal dhinac oo keliya"),
+ ("Rails on both sides", "Pasamanos de los dos lados", "Gacan-qabsi labada dhinac"),
+ ("Thick rug with a raised edge", "Alfombra gruesa con borde levantado", "Roog qaro weyn oo cidhif kor u kacsan leh"),
+ ("Flat, low-pile rug", "Alfombra plana y baja", "Roog siman oo hoose"),
+ ("Dark path from bed to bathroom", "Camino oscuro de la cama al baño", "Jid mugdi ah sariirta ilaa musqusha"),
+ ("Motion path lights, checked for her cane", "Luces con sensor, revisadas para su bastón", "Nalal dhaqdhaqaaq ku shida, loo hubiyay ul-tiirsigeeda"),
+ ("Low ottoman in the walkway", "Taburete bajo en el paso", "Kursi hoose oo jidka ku jira"),
+ ("Walkway cleared", "Paso despejado", "Jidka waa la banneeyay"),
 ]
 
 ROT = {
@@ -175,7 +203,7 @@ ROT = {
  "es": ["Mamá.", "Papá.", "la abuela.", "el abuelo.", "la tía.", "el tío."],
  "so": ["Hooyo.", "Aabo.", "Ayeeyo.", "Awoowe.", "Eedo.", "Adeer."],
 }
-PRICES = ["$1,150 to $1,600", "$5,800 to $7,500", "$350 to $650", "$80 to $200", "$80 to $150"]  # tagged as p0 to p4 in index.html
+PRICES = ["$450 to $900", "$5,800 to $7,500", "$350 to $650", "$80 to $200", "$80 to $150"]  # tagged as p0 to p4 in index.html
 SVG_TEXT = {"Garage", "Kitchen", "Living room", "The door hits the shelf", "Other side: clears by 4 in"}
 
 if __name__ == "__main__":
