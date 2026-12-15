@@ -35,10 +35,15 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
 .eva { width: 52px; height: 52px; border-radius: 50%; background: var(--lavender); display: grid; place-items: center; flex: none; }
 .eva i { display: block; }
 .eva .dots { display: flex; gap: 6px; } .eva .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
-.eva .bars { display: none; gap: 5px; align-items: center; height: 22px; } .eva .bars i { width: 5px; height: 8px; border-radius: 3px; background: var(--ink); }
-.eva.talk .dots { display: none; } .eva.talk .bars { display: flex; }
-.eva.talk .bars i { animation: bar .9s ease-in-out infinite; } .eva.talk .bars i:nth-child(2) { animation-delay: .15s; } .eva.talk .bars i:nth-child(3) { animation-delay: .3s; }
-@keyframes bar { 0%, 100% { height: 8px; } 50% { height: 22px; } }
+/* Eva speaking: DZA's voice pulse (img/eva-voice.svg) */
+.eva { position: relative; }
+.eva .pulse { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.eva.talk { background: none; } .eva.talk .dots { display: none; } .eva.talk .pulse { display: block; }
+.pulse .disc { fill: var(--lavender); transform-origin: 24px 24px; animation: breathe 1.8s ease-in-out infinite; }
+.pulse .vb { fill: var(--ink); transform-box: fill-box; transform-origin: center; animation: voice .96s ease-in-out infinite alternate; }
+.pulse .mid { animation-delay: -.55s; animation-duration: .84s; } .pulse .last { animation-delay: -.35s; animation-duration: 1.12s; }
+@keyframes breathe { 0%, 100% { transform: scale(.96); } 50% { transform: scale(1.035); } }
+@keyframes voice { 0% { transform: scaleY(.5); } 60% { transform: scaleY(1.05); } 100% { transform: scaleY(.82); } }
 
 /* Call transcript */
 .call { right: 64px; top: 64px; width: 440px; display: grid; gap: 14px; }
@@ -93,6 +98,17 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
 .ba.wipe .fix { opacity: 1; transform: none; }
 .fix b { display: block; font: 600 24px var(--display); letter-spacing: -.01em; } .fix span { display: block; margin-top: 4px; font-size: 19px; color: var(--ink-2); }
 
+
+/* Sample visit note */
+.note { position: absolute; inset: 0; background: var(--paper); opacity: 0; transition: opacity .6s; z-index: 3; }
+.note.on { opacity: 1; }
+.note .pg { position: absolute; top: 96px; width: 520px; height: 673px; background: #faf8f4 center/cover; border-radius: 6px; box-shadow: 0 1px 2px rgba(20,19,23,.08), 0 18px 40px rgba(20,19,23,.12); transition: transform 1.1s cubic-bezier(.3,.1,.2,1), opacity .7s; opacity: 0; }
+.note .p1 { left: 340px; transform: translate(60px, 30px) rotate(-2deg); }
+.note .p2 { left: 680px; transform: translate(-60px, 40px) rotate(2deg); }
+.note.on .p1 { opacity: 1; transform: rotate(-3deg); }
+.note.on .p2 { opacity: 1; transform: rotate(2.5deg); transition-delay: .35s; }
+.note .chip { position: absolute; left: 64px; top: 64px; background: var(--ink); color: var(--white); }
+
 /* Follow-through */
 .follow { right: 64px; top: 64px; width: 460px; display: grid; gap: 14px; }
 .status { display: flex; align-items: center; gap: 10px; font: 600 18px var(--text); color: #d6d4dc; }
@@ -130,7 +146,7 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
 <section class="sc" id="s-call">
   <div class="bg kb top" data-img="garage-before" style="transform-origin: 46% 20%"></div>
   <div class="card ink call fade" data-step="call">
-    <div class="who"><span class="eva" id="eva-h"><span class="dots"><i></i><i></i><i></i></span><span class="bars"><i></i><i></i><i></i></span></span><div><b>Eva</b><small data-s="evaSub"></small></div></div>
+    <div class="who"><span class="eva" id="eva-h"><span class="dots"><i></i><i></i><i></i></span><svg class="pulse" viewBox="0 0 48 48" aria-hidden="true"><circle class="disc" cx="24" cy="24" r="22"/><rect class="vb" x="13.4" y="17" width="5.2" height="14" rx="2.6"/><rect class="vb mid" x="21.4" y="12" width="5.2" height="24" rx="2.6"/><rect class="vb last" x="29.4" y="15" width="5.2" height="18" rx="2.6"/></svg></span><div><b>Eva</b><small data-s="evaSub"></small></div></div>
     <div class="sep"></div>
     <div class="line fade" data-step="q"><span class="eva"><span class="dots"><i></i><i></i><i></i></span></span><p class="t" data-s="q1" style="margin:0"></p></div>
     <div class="line fade" data-step="a"><img class="av" data-av="resident" alt=""><p class="t" data-s="a1" style="margin:0"></p></div>
@@ -178,6 +194,7 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
   <div class="ba" id="ba-hall"><div class="bg" data-img="hall-before"></div><div class="bg after" data-img="hall-after"></div><div class="wl"></div>
     <div class="tag"><span class="chip"><span class="t1" data-s="today"></span><span class="t2" data-s="after"></span></span></div>
     <div class="fix"><b data-s="fix3"></b><span data-s="price3"></span></div></div>
+  <div class="note" id="note"><span class="chip" data-s="noteLab"></span><div class="pg p1" data-note="1"></div><div class="pg p2" data-note="2"></div></div>
 </section>
 
 <section class="sc" id="s-follow">
@@ -185,7 +202,7 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
   <div class="card ink follow fade" data-step="f">
     <div class="status"><i></i><span data-s="installed"></span></div>
     <div class="sep"></div>
-    <div class="line fade" data-step="q"><span class="eva" id="eva-f"><span class="dots"><i></i><i></i><i></i></span><span class="bars"><i></i><i></i><i></i></span></span><p class="t" data-s="q2" style="margin:0"></p></div>
+    <div class="line fade" data-step="q"><span class="eva" id="eva-f"><span class="dots"><i></i><i></i><i></i></span><svg class="pulse" viewBox="0 0 48 48" aria-hidden="true"><circle class="disc" cx="24" cy="24" r="22"/><rect class="vb" x="13.4" y="17" width="5.2" height="14" rx="2.6"/><rect class="vb mid" x="21.4" y="12" width="5.2" height="24" rx="2.6"/><rect class="vb last" x="29.4" y="15" width="5.2" height="18" rx="2.6"/></svg></span><p class="t" data-s="q2" style="margin:0"></p></div>
     <div class="line fade" data-step="a"><img class="av" data-av="resident" alt=""><p class="t" data-s="a2" style="margin:0"></p></div>
   </div>
   <div class="card case fade" data-step="jo">
@@ -218,7 +235,7 @@ const S = {
     today: 'Today', after: 'After the fixes',
     fix1: 'Garage rail and step', price1: '$450 to $900', fix2: 'Walk-in shower and grab bars', price2: '$5,800 to $7,500', fix3: 'Path lights to the bathroom', price3: '$80 to $200',
     installed: 'Riverbend marked the rail installed', q2: 'Is it easier to bring the groceries in now?', a2: 'The rail stops before the last step.',
-    joRole: 'Everhome coordinator', jo1: 'Called Helen back the same day', jo2: 'Riverbend extends the rail on Thursday', tagline: 'More years at home.' },
+    joRole: 'Everhome coordinator', jo1: 'Called Helen back the same day', jo2: 'Riverbend extends the rail on Thursday', tagline: 'More years at home.', noteLab: 'Sample visit note' },
   es: { dName: 'Elena', dWhere: 'Chicago · sus papás viven en Minnesota', request: '¿Alguien puede poner una baranda en la entrada de mis papás?',
     evaSub: 'Asistente automática de Everhome', q1: '¿Qué puerta usa usted todos los días?', a1: 'La del garaje. La de enfrente casi nunca la usamos.',
     front: 'Puerta principal', garage: 'Garaje', pin: 'La puerta que Rafael usa cada día',
@@ -227,7 +244,7 @@ const S = {
     today: 'Hoy', after: 'Después de los arreglos',
     fix1: 'Baranda y escalón del garaje', price1: '$450 a $900', fix2: 'Ducha sin borde y barras de apoyo', price2: '$5,800 a $7,500', fix3: 'Luces en el camino al baño', price3: '$80 a $200',
     installed: 'Riverbend marcó la baranda como instalada', q2: '¿Ahora le es más fácil entrar con las compras?', a2: 'La baranda se acaba antes del último escalón.',
-    joRole: 'Coordinadora de Everhome', jo1: 'Le devolvió la llamada a Rafael ese mismo día', jo2: 'Riverbend alarga la baranda el jueves', tagline: 'Más años en casa.' },
+    joRole: 'Coordinadora de Everhome', jo1: 'Le devolvió la llamada a Rafael ese mismo día', jo2: 'Riverbend alarga la baranda el jueves', tagline: 'Más años en casa.', noteLab: 'Nota de visita de ejemplo' },
   so: { dName: 'Amina', dWhere: 'Seattle · hooyadeed waxay ku nooshahay Minnesota', request: 'Qof ma gelin karaa gacan-qabsi jaranjarada hore ee hooyo?',
     evaSub: 'Kaaliyaha otomaatigga ah ee Everhome', q1: 'Albaabkee ayaad maalin kasta isticmaashaa?', a1: 'Kan garaashka. Albaabka hore cidna ma isticmaasho.',
     front: 'Albaabka hore', garage: 'Garaashka', pin: 'Albaabka Khadra maalin kasta isticmaasho',
@@ -236,13 +253,14 @@ const S = {
     today: 'Maanta', after: 'Kadib hagaajinta',
     fix1: 'Gacan-qabsiga iyo jaranjarada garaashka', price1: '$450 ilaa $900', fix2: 'Qubeys aan cidhif lahayn iyo gacan-qabsiyo', price2: '$5,800 ilaa $7,500', fix3: 'Nalal jidka musqusha', price3: '$80 ilaa $200',
     installed: 'Riverbend waxay calaamadisay in gacan-qabsiga la rakibay', q2: 'Hadda ma kuu fududaatay inaad raashinka gudaha keento?', a2: 'Gacan-qabsigu wuxuu dhammaadaa jaranjarada ugu dambeysa ka hor.',
-    joRole: 'Isku-duwaha Everhome', jo1: 'Isla maalintaas ayay Khadra dib u soo wacday', jo2: 'Riverbend waxay dheereynaysaa gacan-qabsiga Khamiista', tagline: 'Sannado badan oo guriga ah.' },
+    joRole: 'Isku-duwaha Everhome', jo1: 'Isla maalintaas ayay Khadra dib u soo wacday', jo2: 'Riverbend waxay dheereynaysaa gacan-qabsiga Khamiista', tagline: 'Sannado badan oo guriga ah.', noteLab: 'Tusaale qoraalka booqashada' },
 };
 const CAST = { en: { daughter: 'claire', resident: 'helen' }, es: { daughter: 'elena', resident: 'rafael' }, so: { daughter: 'amina', resident: 'khadra' } };
 const L = new URLSearchParams(location.search).get('lang') || 'en';
 document.documentElement.lang = L;
 document.querySelectorAll('[data-s]').forEach((e) => { e.textContent = S[L][e.dataset.s]; });
 document.querySelectorAll('[data-img]').forEach((e) => { e.style.backgroundImage = `url(img/rooms/${L}/${e.dataset.img}.webp)`; });
+document.querySelectorAll('[data-note]').forEach((e) => { e.style.backgroundImage = `url(img/note-${L}-${e.dataset.note}.png)`; });
 document.querySelectorAll('[data-av]').forEach((e) => { e.src = `img/av/avatar-${CAST[L][e.dataset.av]}.webp`; });
 document.querySelectorAll('.langs span').forEach((e) => e.classList.toggle('me', e.dataset.l === L));
 // Fit each object tag in the phone to its word

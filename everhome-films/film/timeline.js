@@ -39,8 +39,8 @@ const SCENES = [
   { id: 'plan', items: [
     { gap: 0.2, vo: 'n4', sub: true, cues: [[0, "ST.cls('#ba-garage', 'on')"], [['c', 1], "ST.cls('#ba-garage', 'wipe')"],
       [['c', 2], "ST.cls('#ba-garage', 'on', false); ST.cls('#ba-bath', 'on')"], [['c', 2, 0.6], "ST.cls('#ba-bath', 'wipe')"],
-      [['c', 3], "ST.cls('#ba-bath', 'on', false); ST.cls('#ba-hall', 'on')"], [['c', 3, 0.4], "ST.cls('#ba-hall', 'wipe')"]] },
-    { pause: 1.4 }] },
+      [['c', 3], "ST.cls('#ba-bath', 'on', false); ST.cls('#ba-hall', 'on')"], [['c', 3, 0.4], "ST.cls('#ba-hall', 'wipe')"], [['c', 4], "ST.cls('#note', 'on')"]] },
+    { pause: 2.6 }] },
   { id: 'follow', items: [
     { pause: 0.9, cues: [[0.1, "ST.step('f')"]] },
     { vo: 'e3', eva: '#eva-f', cues: [[0, "ST.step('q')"]] },
