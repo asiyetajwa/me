@@ -348,13 +348,75 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
 html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw, 92px); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Waitlist */
+.pc-go { margin-top: auto; padding-top: 8px; align-self: flex-start; }
+#wl { width: min(760px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+#wl::backdrop { background: rgba(20, 19, 23, .45); }
+.wl-in { display: flex; flex-direction: column; min-height: 100%; padding: 28px clamp(16px, 4vw, 44px) 40px; }
+.wl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.wl-head h2 { margin: 8px 0 0; }
+.wl-x { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.wl-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 24px 0 0; padding: 4px; border: 1px solid var(--line); border-radius: 22px; background: var(--white); align-self: flex-start; max-width: 100%; }
+#wl-title:focus { outline: none; }
+.wl-tabs button { height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: none; font: 600 15px var(--text); color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.wl-tabs button[aria-selected="true"] { background: var(--ink); color: var(--white); }
+.wl-was { margin: 16px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--lavender-soft); font-size: 16px; }
+.wl-body { margin-top: 8px; }
+.wl-form fieldset { border: 0; margin: 0; padding: 24px 0 4px; border-bottom: 1px solid var(--line); display: grid; gap: 16px; min-width: 0; }
+.wl-form legend { float: left; width: 100%; padding: 0 0 4px; font: 600 20px var(--display); letter-spacing: -.01em; }
+.f2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.f3 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px; }
+.fld { display: grid; gap: 6px; min-width: 0; }
+.fl { font: 600 15px var(--text); color: var(--ink); }
+.fl em { font-style: normal; font-weight: 400; color: var(--ink-3); }
+.wl-form input:not([type=radio]):not([type=checkbox]), .wl-form textarea { width: 100%; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); font: 400 17px var(--text); color: var(--ink); }
+.wl-form textarea { height: auto; padding: 10px 14px; resize: vertical; }
+.wl-form input:focus-visible, .wl-form textarea:focus-visible { outline: 2px solid var(--night); outline-offset: 1px; border-color: var(--night); }
+.wl-form [aria-invalid="true"] { border-color: var(--risk-ink) !important; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label, .plans label { position: relative; cursor: pointer; }
+.chips input, .plans input, .agree input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chips label > span { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font: 500 16px/1.25 var(--text); }
+.chips input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.chips input:focus-visible + span, .plans input:focus-visible + span, .agree input:focus-visible + span::before { outline: 2px solid var(--night); outline-offset: 2px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.plans label > span { display: grid; gap: 4px; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+.plans b { font: 600 17px var(--display); } .plans i { font-style: normal; font-size: 15px; color: var(--ink-3); }
+.plans input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--lavender-soft); }
+.hint { margin: -6px 0 0; font-size: 15px; color: var(--ink-3); }
+.agree { display: block; margin: 22px 0 0; position: relative; cursor: pointer; font-size: 16px; color: var(--ink-2); }
+.agree > span { display: block; padding-left: 34px; position: relative; }
+.agree > span::before { content: ""; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border: 1px solid var(--ink-3); border-radius: 6px; background: var(--white); }
+.agree input:checked + span::after { content: ""; position: absolute; left: 8px; top: 4px; width: 6px; height: 12px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.wl-foot { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-top: 22px; }
+.wl-foot p { margin: 0; font-size: 15px; }
+.wl-err { margin: 14px 0 0; color: var(--risk-ink); font-weight: 600; }
+.wl-done { padding: 40px 0; display: grid; gap: 12px; }
+.wl-done h3 { margin: 0; }
+.wl-done .actions { margin-top: 10px; }
+.wl-done button.tl { background: none; border: 0; padding: 0; cursor: pointer; }
+#wl-admin { background: var(--white); border-top: 1px solid var(--line); padding: 64px 0; }
+.wl-ad-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.wl-ad-head h2 { margin: 8px 0 4px; }
+.wl-ad-tabs { display: flex; gap: 8px; margin: 28px 0 16px; flex-wrap: wrap; }
+.wl-ad-tabs button { height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font: 600 15px var(--text); cursor: pointer; }
+.wl-ad-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.wl-ad-tabs b { margin-left: 6px; font-weight: 700; }
+.wl-ad-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+.wl-ad { width: 100%; border-collapse: collapse; font-size: 15px; }
+.wl-ad th, .wl-ad td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.wl-ad th { font: 700 12px var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; background: var(--paper); }
+.wl-ad td { max-width: 280px; }
+.wl-ad-empty { padding: 16px; margin: 0; }
+@media (max-width: 640px) { .f2, .f3 { grid-template-columns: 1fr; } #wl { border-left: 0; } }
 </style>
 
 <header id="top-bar">
   <div class="in nav">
     <a class="brand" href="#top"><img src="img/everhome-mark-ink.svg" alt="">Everhome</a>
     <nav class="links" aria-label="Main"><a href="#how"><span data-t="t0">How It Works</span></a><a href="#story"><span data-t="t1">A Real Example</span></a><a href="#pricing"><span data-t="t2">Pricing</span></a><a href="#pros"><span data-t="t3">For Contractors</span></a></nav>
-    <div class="nav-r"><div class="lsw" role="group" aria-label="Language"><button data-l="en" aria-pressed="true"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg><span>EN</span></button><button data-l="es" aria-pressed="false" lang="es"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg><span>ES</span></button><button data-l="so" aria-pressed="false" lang="so"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg><span>SO</span></button></div><a class="btn btn-p" href="#pricing"><span data-t="t4">Book a Visit</span></a></div>
+    <div class="nav-r"><div class="lsw" role="group" aria-label="Language"><button data-l="en" aria-pressed="true"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg><span>EN</span></button><button data-l="es" aria-pressed="false" lang="es"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg><span>ES</span></button><button data-l="so" aria-pressed="false" lang="so"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg><span>SO</span></button></div><a class="btn btn-p" href="#waitlist" data-wl="family"><span><span data-t="t185">Join the Waitlist</span></span></a></div>
   </div>
 </header>
 
@@ -366,7 +428,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
         <p class="label"><span data-t="t5">Home safety for Minnesota families</span></p>
         <h1 class="h-xl" style="margin-top:22px"><span data-t="t6">Find the fall risks before they find </span><span class="rot" id="rot" aria-live="polite">Mom.</span></h1>
         <p class="lead"><span data-t="t7">Everhome looks at a home the way the person living there uses it, plans the fixes, and has our own vetted contractors do the work. One coordinator manages it until it is done.</span></p>
-        <div class="actions"><a class="btn btn-p" href="#pricing"><span data-t="t4">Book a Visit</span></a><a class="tl" href="#how"><span data-t="t8">See How It Works</span></a></div>
+        <div class="actions"><a class="btn btn-p" href="#waitlist" data-wl="family"><span><span data-t="t185">Join the Waitlist</span></span></a><a class="tl" href="#how"><span data-t="t8">See How It Works</span></a></div>
         <div class="hero-note"><span class="count">5</span><p><span data-t="t9">Khadra's home after a one-hour visit: five places where a fall is likely, each with a fix and a price.</span></p></div>
       </div>
       <div class="hero-img">
@@ -598,13 +660,13 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     <div class="in">
       <div class="sec-head"><p class="num"><span data-t="t2">Pricing</span></p><h2 class="h-l"><span data-t="t90">One-time prices. No subscriptions.</span></h2></div>
       <div class="prices">
-        <article class="pc"><h3><span data-t="t91">Virtual 3D</span></h3><p class="amt">$199<small><span data-t="t92">one-time</span></small></p><p><span data-t="t93">You scan with your phone, guided step by step. Switch to an assessor visit any time and pay the difference.</span></p></article>
-        <article class="pc"><h3><span data-t="t94">In-Person Visit</span></h3><p class="amt">$299<small><span data-t="t92">one-time</span></small></p><p><span data-t="t95">An assessor walks the home room by room and leaves a written plan.</span></p><span class="tag t-sand"><span data-t="t96">$250 for our first 5 families</span></span></article>
-        <article class="pc hl"><h3><span data-t="t97">Standard 3D</span></h3><p class="amt">$349<small><span data-t="t92">one-time</span></small></p><p><span data-t="t98">Visit and scan, the home today and after, measurements checked by your assessor, and quotes from our network.</span></p><span class="tag t-ok"><span data-t="t99">Most families choose this</span></span></article>
-        <article class="pc"><h3><span data-t="t100">Home Plan</span></h3><p class="amt">$599<small><span data-t="t92">one-time</span></small></p><p><span data-t="t101">A 90-minute visit covering every room, and a plan for the next five years as needs change.</span></p></article>
+        <article class="pc"><h3><span data-t="t91">Virtual 3D</span></h3><p class="amt">$199<small><span data-t="t92">one-time</span></small></p><p><span data-t="t93">You scan with your phone, guided step by step. Switch to an assessor visit any time and pay the difference.</span></p><a class="tl pc-go" href="#waitlist" data-wl="family" data-plan="virtual-3d"><span><span data-t="t187">Join With This Plan</span></span></a></article>
+        <article class="pc"><h3><span data-t="t94">In-Person Visit</span></h3><p class="amt">$299<small><span data-t="t92">one-time</span></small></p><p><span data-t="t95">An assessor walks the home room by room and leaves a written plan.</span></p><span class="tag t-sand"><span data-t="t96">$250 for our first 5 families</span></span><a class="tl pc-go" href="#waitlist" data-wl="family" data-plan="in-person"><span><span data-t="t187">Join With This Plan</span></span></a></article>
+        <article class="pc hl"><h3><span data-t="t97">Standard 3D</span></h3><p class="amt">$349<small><span data-t="t92">one-time</span></small></p><p><span data-t="t98">Visit and scan, the home today and after, measurements checked by your assessor, and quotes from our network.</span></p><span class="tag t-ok"><span data-t="t99">Most families choose this</span></span><a class="tl pc-go" href="#waitlist" data-wl="family" data-plan="standard-3d"><span><span data-t="t187">Join With This Plan</span></span></a></article>
+        <article class="pc"><h3><span data-t="t100">Home Plan</span></h3><p class="amt">$599<small><span data-t="t92">one-time</span></small></p><p><span data-t="t101">A 90-minute visit covering every room, and a plan for the next five years as needs change.</span></p><a class="tl pc-go" href="#waitlist" data-wl="family" data-plan="home-plan"><span><span data-t="t187">Join With This Plan</span></span></a></article>
       </div>
       <ul class="extras"><li><b>+$99</b><span data-t="t102"> one-time for a second person in the same home</span></li><li><b>$75</b><span data-t="t103"> one-time re-check after the work</span></li><li><span data-t="t104">Contractors in our network never add a fee to your quote</span></li></ul>
-      <div class="actions" style="margin-top:40px"><a class="btn btn-p" href="#top"><span data-t="t4">Book a Visit</span></a><span class="muted" style="font-size:16px"><span data-t="t105">Full refund until 48 hours before the visit.</span></span></div>
+      <div class="actions" style="margin-top:40px"><a class="btn btn-p" href="#waitlist" data-wl="family"><span><span data-t="t185">Join the Waitlist</span></span></a><span class="muted" style="font-size:16px"><span><span data-t="t186">Visits start in Minnesota in spring. Join now and we will call you first.</span></span></span></div>
     </div>
   </section>
 
@@ -628,14 +690,14 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
         <p class="label" style="color:#a9a6b2"><span data-t="t116">For contractors</span></p>
         <h2 class="h-l"><span data-t="t117">Join the Everhome network.</span></h2>
         <p><span data-t="t118">We work directly with a small network of licensed, insured contractors. Every job arrives measured and checked, with a plan and a cut list. You pay 10 to 12% only on work you win.</span></p>
-        <div class="actions"><a class="btn btn-p" href="#pros"><span data-t="t119">Apply to Join</span></a><a class="tl" href="#pros"><span data-t="t120">Read the Standards</span></a></div>
+        <div class="actions"><a class="btn btn-p" href="#waitlist" data-wl="contractor"><span data-t="t119">Apply to Join</span></a><a class="tl" href="#pros"><span data-t="t120">Read the Standards</span></a></div>
       </div>
       <div class="side">
         <p class="label"><span data-t="t121">For partners</span></p>
         <h3 class="h-m"><span data-t="t122">Use our network for your clients.</span></h3>
         <p><span data-t="t123">Home care agencies and senior living teams can list their clients' jobs with us and get the same checked contractors.</span></p>
         <ul><li><span data-t="t124">One coordinator per home</span></li><li><span data-t="t125">Same standards, same follow-up</span></li><li><span data-t="t126">Monthly partner listing</span></li></ul>
-        <div class="actions" style="margin-top:auto"><a class="btn btn-s" href="#pros"><span data-t="t127">Talk to Us</span></a></div>
+        <div class="actions" style="margin-top:auto"><a class="btn btn-s" href="#waitlist" data-wl="partner"><span data-t="t127">Talk to Us</span></a></div>
       </div>
     </div>
   </section>
@@ -652,6 +714,179 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     <p class="legal"><span data-t="t130">Everhome is home safety consulting, not medical or therapy services. Work is carried out by independent, licensed contractors in the Everhome network. A mockup: people, homes, prices and contractors shown are examples.</span></p>
   </div>
 </footer>
+
+<dialog id="wl" aria-labelledby="wl-title">
+  <div class="wl-in">
+    <div class="wl-head">
+      <div><p class="label"><span><span data-t="t188">Waitlist</span></span></p><h2 id="wl-title" class="h-m" tabindex="-1" autofocus><span><span data-t="t189">Be first when we open in your area.</span></span></h2></div>
+      <button class="wl-x" type="button" aria-label="Close" data-close><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4 16 16 M16 4 4 16" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="wl-tabs" role="tablist">
+      <button role="tab" data-tab="family"><span><span data-t="t190">Families</span></span></button><button role="tab" data-tab="contractor"><span><span data-t="t191">Contractors</span></span></button><button role="tab" data-tab="partner"><span><span data-t="t192">Partners</span></span></button>
+    </div>
+    <p class="wl-was" hidden><span><span data-t="t193">You are already on the list. Change anything and save again.</span></span></p>
+    <div class="wl-body">
+        <form class="wl-form" data-kind="family" novalidate>
+          <fieldset><legend><span><span data-t="t194">About you</span></span></legend>
+            <div class="f2">
+              <label class="fld"><span class="fl"><span><span data-t="t195">Your full name</span></span></span><input name="name" required autocomplete="name"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t196">Phone</span></span></span><input name="phone" type="tel" required autocomplete="tel"></label>
+            </div>
+            <label class="fld"><span class="fl"><span><span data-t="t197">Email</span></span> <em><span><span data-t="t198">optional</span></span></em></span><input name="email" type="email" autocomplete="email"></label>
+            <div class="fld"><span class="fl"><span><span data-t="t199">Who is the visit for?</span></span></span>
+              <div class="chips"><label><input type="radio" name="for" value="Myself" required><span><span><span data-t="t200">Myself</span></span></span></label><label><input type="radio" name="for" value="A parent or relative"><span><span><span data-t="t201">A parent or relative</span></span></span></label><label><input type="radio" name="for" value="Someone I care for"><span><span><span data-t="t202">Someone I care for</span></span></span></label></div></div>
+            <label class="fld"><span class="fl"><span><span data-t="t203">Their first name</span></span> <em><span><span data-t="t198">optional</span></span></em></span><input name="residentName"></label>
+          </fieldset>
+          <fieldset><legend><span><span data-t="t204">Where is the home?</span></span></legend>
+            <label class="fld"><span class="fl"><span><span data-t="t205">Street address</span></span> <em><span><span data-t="t198">optional</span></span></em></span><input name="street" autocomplete="street-address"></label>
+            <div class="f3">
+              <label class="fld"><span class="fl"><span><span data-t="t206">City</span></span></span><input name="city" required autocomplete="address-level2"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t207">State</span></span></span><input name="state" value="MN" required maxlength="2" autocomplete="address-level1"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t208">ZIP code</span></span></span><input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
+            </div>
+            <p class="hint" data-zip-note hidden><span><span data-t="t209">We are starting in Minnesota. We will keep your place and tell you when we reach your area.</span></span></p>
+            <div class="fld"><span class="fl"><span><span data-t="t210">Home type</span></span></span>
+              <div class="chips"><label><input type="radio" name="homeType" value="House"><span><span><span data-t="t211">House</span></span></span></label><label><input type="radio" name="homeType" value="Townhome"><span><span><span data-t="t212">Townhome</span></span></span></label><label><input type="radio" name="homeType" value="Apartment or condo"><span><span><span data-t="t213">Apartment or condo</span></span></span></label><label><input type="radio" name="homeType" value="Mobile home"><span><span><span data-t="t214">Mobile home</span></span></span></label></div></div>
+            <div class="fld"><span class="fl"><span><span data-t="t215">Own or rent?</span></span></span>
+              <div class="chips"><label><input type="radio" name="tenure" value="Own"><span><span><span data-t="t216">Own</span></span></span></label><label><input type="radio" name="tenure" value="Rent"><span><span><span data-t="t217">Rent</span></span></span></label></div></div>
+          </fieldset>
+          <fieldset><legend><span><span data-t="t218">Preferred plan</span></span></legend>
+            <div class="plans">
+              <label><input type="radio" name="plan" value="virtual-3d" required><span><b><span data-t="t91">Virtual 3D</span></b><i>$199</i></span></label>
+              <label><input type="radio" name="plan" value="in-person"><span><b><span data-t="t94">In-Person Visit</span></b><i>$299</i></span></label>
+              <label><input type="radio" name="plan" value="standard-3d"><span><b><span data-t="t97">Standard 3D</span></b><i>$349</i></span></label>
+              <label><input type="radio" name="plan" value="home-plan"><span><b><span data-t="t100">Home Plan</span></b><i>$599</i></span></label>
+              <label><input type="radio" name="plan" value="not-sure"><span><b><span><span data-t="t219">Not sure yet</span></span></b><i><span><span data-t="t220">We will help you choose</span></span></i></span></label>
+            </div>
+          </fieldset>
+          <fieldset><legend><span><span data-t="t221">How should we reach you?</span></span></legend>
+            <div class="fld"><span class="fl"><span><span data-t="t222">Language</span></span></span>
+              <div class="chips"><label><input type="radio" name="language" value="English"><span>English</span></label><label><input type="radio" name="language" value="Spanish"><span>Español</span></label><label><input type="radio" name="language" value="Somali"><span>Soomaali</span></label></div></div>
+            <div class="fld"><span class="fl"><span><span data-t="t223">Best way</span></span></span>
+              <div class="chips"><label><input type="radio" name="contactBy" value="Call" checked><span><span><span data-t="t224">Call</span></span></span></label><label><input type="radio" name="contactBy" value="Text"><span><span><span data-t="t225">Text</span></span></span></label><label><input type="radio" name="contactBy" value="Email"><span><span><span data-t="t197">Email</span></span></span></label></div></div>
+            <label class="fld"><span class="fl"><span><span data-t="t226">What is hardest at home right now?</span></span> <em><span><span data-t="t198">optional</span></span></em></span><textarea name="notes" rows="3"></textarea></label>
+            <div class="fld"><span class="fl"><span><span data-t="t227">How did you hear about us?</span></span> <em><span><span data-t="t198">optional</span></span></em></span>
+              <div class="chips"><label><input type="radio" name="heard" value="Friend or family"><span><span><span data-t="t228">Friend or family</span></span></span></label><label><input type="radio" name="heard" value="Community or faith group"><span><span><span data-t="t229">Community or faith group</span></span></span></label><label><input type="radio" name="heard" value="Care provider"><span><span><span data-t="t230">Care provider</span></span></span></label><label><input type="radio" name="heard" value="Online"><span><span><span data-t="t231">Online</span></span></span></label></div></div>
+          </fieldset>
+          <label class="agree"><input type="checkbox" name="consent" value="yes" required><span><span><span data-t="t232">Everhome may contact me about the waitlist. If I joined for someone else, they know and agree.</span></span></span></label>
+          <div class="wl-foot"><button class="btn btn-p" type="submit"><span><span data-t="t185">Join the Waitlist</span></span></button><p class="muted"><span><span data-t="t233">No payment now. We call you before anything is booked.</span></span></p></div>
+          <p class="wl-err" role="alert" hidden></p>
+        </form>
+        <form class="wl-form" data-kind="contractor" novalidate>
+          <fieldset><legend><span><span data-t="t234">Your business</span></span></legend>
+            <div class="f2">
+              <label class="fld"><span class="fl"><span><span data-t="t195">Your full name</span></span></span><input name="name" required autocomplete="name"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t235">Business name</span></span></span><input name="business" required autocomplete="organization"></label>
+            </div>
+            <div class="f2">
+              <label class="fld"><span class="fl"><span><span data-t="t196">Phone</span></span></span><input name="phone" type="tel" required autocomplete="tel"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t197">Email</span></span></span><input name="email" type="email" required autocomplete="email"></label>
+            </div>
+            <label class="fld"><span class="fl"><span><span data-t="t236">Website</span></span> <em><span><span data-t="t198">optional</span></span></em></span><input name="website" type="url" placeholder="https://"></label>
+            <div class="f3">
+              <label class="fld"><span class="fl"><span><span data-t="t206">City</span></span></span><input name="city" required autocomplete="address-level2"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t207">State</span></span></span><input name="state" value="MN" required maxlength="2"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t208">ZIP code</span></span></span><input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
+            </div>
+            <label class="fld"><span class="fl"><span><span data-t="t237">Where you work</span></span></span><input name="serviceArea" required placeholder="Dakota County, south Minneapolis, or 25 miles from my ZIP"></label>
+          </fieldset>
+          <fieldset><legend><span><span data-t="t238">Trades and experience</span></span></legend>
+            <div class="fld"><span class="fl"><span><span data-t="t239">What you do</span></span> <em><span><span data-t="t240">choose all that apply</span></span></em></span>
+              <div class="chips"><label><input type="checkbox" name="trades" value="General contracting"><span><span><span data-t="t241">General contracting</span></span></span></label><label><input type="checkbox" name="trades" value="Remodeling"><span><span><span data-t="t242">Remodeling</span></span></span></label><label><input type="checkbox" name="trades" value="Carpentry and rails"><span><span><span data-t="t243">Carpentry and rails</span></span></span></label><label><input type="checkbox" name="trades" value="Grab bars and accessibility"><span><span><span data-t="t244">Grab bars and accessibility</span></span></span></label><label><input type="checkbox" name="trades" value="Ramps and steps"><span><span><span data-t="t245">Ramps and steps</span></span></span></label><label><input type="checkbox" name="trades" value="Bathroom conversions"><span><span><span data-t="t246">Bathroom conversions</span></span></span></label><label><input type="checkbox" name="trades" value="Electrical and lighting"><span><span><span data-t="t247">Electrical and lighting</span></span></span></label><label><input type="checkbox" name="trades" value="Plumbing"><span><span><span data-t="t248">Plumbing</span></span></span></label><label><input type="checkbox" name="trades" value="Flooring"><span><span><span data-t="t249">Flooring</span></span></span></label><label><input type="checkbox" name="trades" value="Handyman"><span><span><span data-t="t250">Handyman</span></span></span></label></div></div>
+            <div class="f2">
+              <label class="fld"><span class="fl"><span><span data-t="t251">Years in the trade</span></span></span><input name="years" type="number" min="0" max="70" required inputmode="numeric"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t252">People on your crew</span></span></span><input name="crew" type="number" min="1" max="500" inputmode="numeric"></label>
+            </div>
+            <div class="fld"><span class="fl"><span><span data-t="t253">Languages your crew speaks</span></span></span>
+              <div class="chips"><label><input type="checkbox" name="languages" value="English"><span>English</span></label><label><input type="checkbox" name="languages" value="Spanish"><span>Español</span></label><label><input type="checkbox" name="languages" value="Somali"><span>Soomaali</span></label><label><input type="checkbox" name="languages" value="Other"><span><span><span data-t="t254">Other</span></span></span></label></div></div>
+          </fieldset>
+          <fieldset><legend><span><span data-t="t255">Licenses and insurance</span></span></legend>
+            <div class="fld"><span class="fl"><span><span data-t="t256">Minnesota licenses you hold</span></span> <em><span><span data-t="t240">choose all that apply</span></span></em></span>
+              <div class="chips"><label><input type="checkbox" name="licenses" value="Residential building contractor"><span><span><span data-t="t257">Residential building contractor</span></span></span></label><label><input type="checkbox" name="licenses" value="Residential remodeler"><span><span><span data-t="t258">Residential remodeler</span></span></span></label><label><input type="checkbox" name="licenses" value="Electrical"><span><span><span data-t="t259">Electrical</span></span></span></label><label><input type="checkbox" name="licenses" value="Plumbing"><span><span><span data-t="t248">Plumbing</span></span></span></label><label><input type="checkbox" name="licenses" value="None needed for my work"><span><span><span data-t="t260">None needed for my work</span></span></span></label></div></div>
+            <label class="fld"><span class="fl"><span><span data-t="t261">License numbers</span></span></span><input name="licenseNumbers" placeholder="BC000000"></label>
+            <p class="hint"><span><span data-t="t262">We check every license with the Minnesota Department of Labor and Industry before your first job.</span></span></p>
+            <div class="f2">
+              <div class="fld"><span class="fl"><span><span data-t="t263">General liability insurance</span></span></span>
+                <div class="chips"><label><input type="radio" name="liability" value="Yes" required><span><span><span data-t="t264">Yes</span></span></span></label><label><input type="radio" name="liability" value="No"><span><span><span data-t="t265">No</span></span></span></label></div></div>
+              <div class="fld"><span class="fl"><span><span data-t="t266">Workers' compensation</span></span></span>
+                <div class="chips"><label><input type="radio" name="workersComp" value="Yes"><span><span><span data-t="t264">Yes</span></span></span></label><label><input type="radio" name="workersComp" value="Exempt, no employees"><span><span><span data-t="t267">Exempt, no employees</span></span></span></label><label><input type="radio" name="workersComp" value="No"><span><span><span data-t="t265">No</span></span></span></label></div></div>
+            </div>
+            <div class="f2">
+              <div class="fld"><span class="fl"><span><span data-t="t268">Lead-safe certified (EPA RRP)</span></span></span>
+                <div class="chips"><label><input type="radio" name="leadSafe" value="Yes"><span><span><span data-t="t264">Yes</span></span></span></label><label><input type="radio" name="leadSafe" value="In progress"><span><span><span data-t="t269">In progress</span></span></span></label><label><input type="radio" name="leadSafe" value="No"><span><span><span data-t="t265">No</span></span></span></label></div></div>
+              <div class="fld"><span class="fl"><span><span data-t="t270">Aging-in-place training (CAPS)</span></span></span>
+                <div class="chips"><label><input type="radio" name="caps" value="Yes"><span><span><span data-t="t264">Yes</span></span></span></label><label><input type="radio" name="caps" value="No"><span><span><span data-t="t265">No</span></span></span></label></div></div>
+            </div>
+            <div class="fld"><span class="fl"><span><span data-t="t271">Background checks for everyone who enters a home</span></span></span>
+              <div class="chips"><label><input type="radio" name="backgroundChecks" value="Already done"><span><span><span data-t="t272">Already done</span></span></span></label><label><input type="radio" name="backgroundChecks" value="Willing to do them"><span><span><span data-t="t273">Willing to do them</span></span></span></label><label><input type="radio" name="backgroundChecks" value="No"><span><span><span data-t="t265">No</span></span></span></label></div></div>
+          </fieldset>
+          <fieldset><legend><span><span data-t="t274">Working with Everhome</span></span></legend>
+            <div class="fld"><span class="fl"><span><span data-t="t275">Preferred network fee</span></span></span>
+              <div class="plans">
+                <label><input type="radio" name="feePlan" value="percent" required><span><b><span><span data-t="t276">10 to 12% of work you win</span></span></b><i><span><span data-t="t277">Nothing when you don't win</span></span></i></span></label>
+                <label><input type="radio" name="feePlan" value="flat"><span><b><span><span data-t="t278">Flat fee per job</span></span></b><i><span><span data-t="t279">The same on every job you win</span></span></i></span></label>
+                <label><input type="radio" name="feePlan" value="not-sure"><span><b><span><span data-t="t219">Not sure yet</span></span></b><i><span><span data-t="t280">Let's talk it through</span></span></i></span></label>
+              </div></div>
+            <div class="fld"><span class="fl"><span><span data-t="t281">How soon can you usually start a small job?</span></span></span>
+              <div class="chips"><label><input type="radio" name="leadTime" value="Within a week"><span><span><span data-t="t282">Within a week</span></span></span></label><label><input type="radio" name="leadTime" value="Two to three weeks"><span><span><span data-t="t283">Two to three weeks</span></span></span></label><label><input type="radio" name="leadTime" value="A month or more"><span><span><span data-t="t284">A month or more</span></span></span></label></div></div>
+            <div class="fld"><span class="fl"><span><span data-t="t285">Warranty on your work</span></span></span>
+              <div class="chips"><label><input type="radio" name="warranty" value="1 year"><span><span><span data-t="t286">1 year</span></span></span></label><label><input type="radio" name="warranty" value="2 years or more"><span><span><span data-t="t287">2 years or more</span></span></span></label><label><input type="radio" name="warranty" value="Depends on the job"><span><span><span data-t="t288">Depends on the job</span></span></span></label></div></div>
+            <label class="fld"><span class="fl"><span><span data-t="t289">Anything else we should know?</span></span> <em><span><span data-t="t198">optional</span></span></em></span><textarea name="notes" rows="3"></textarea></label>
+          </fieldset>
+          <label class="agree"><input type="checkbox" name="consent" value="yes" required><span><span><span data-t="t290">Everhome may contact me and verify my licenses, insurance and references.</span></span></span></label>
+          <div class="wl-foot"><button class="btn btn-p" type="submit"><span><span data-t="t185">Join the Waitlist</span></span></button><p class="muted"><span><span data-t="t291">We ask for documents and two references after a first call.</span></span></p></div>
+          <p class="wl-err" role="alert" hidden></p>
+        </form>
+        <form class="wl-form" data-kind="partner" novalidate>
+          <fieldset><legend><span><span data-t="t292">Your organization</span></span></legend>
+            <div class="f2">
+              <label class="fld"><span class="fl"><span><span data-t="t195">Your full name</span></span></span><input name="name" required autocomplete="name"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t293">Your role</span></span></span><input name="role" autocomplete="organization-title"></label>
+            </div>
+            <label class="fld"><span class="fl"><span><span data-t="t294">Organization name</span></span></span><input name="business" required autocomplete="organization"></label>
+            <div class="fld"><span class="fl"><span><span data-t="t295">Type</span></span></span>
+              <div class="chips"><label><input type="radio" name="orgType" value="Home care agency" required><span><span><span data-t="t296">Home care agency</span></span></span></label><label><input type="radio" name="orgType" value="Senior living"><span><span><span data-t="t297">Senior living</span></span></span></label><label><input type="radio" name="orgType" value="County or nonprofit"><span><span><span data-t="t298">County or nonprofit</span></span></span></label><label><input type="radio" name="orgType" value="Health plan or clinic"><span><span><span data-t="t299">Health plan or clinic</span></span></span></label><label><input type="radio" name="orgType" value="Other"><span><span><span data-t="t254">Other</span></span></span></label></div></div>
+            <div class="f2">
+              <label class="fld"><span class="fl"><span><span data-t="t196">Phone</span></span></span><input name="phone" type="tel" required autocomplete="tel"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t197">Email</span></span></span><input name="email" type="email" required autocomplete="email"></label>
+            </div>
+            <div class="f3">
+              <label class="fld"><span class="fl"><span><span data-t="t206">City</span></span></span><input name="city" required autocomplete="address-level2"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t207">State</span></span></span><input name="state" value="MN" required maxlength="2"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t208">ZIP code</span></span></span><input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
+            </div>
+            <label class="fld"><span class="fl"><span><span data-t="t300">Homes you could refer each month</span></span></span><input name="volume" type="number" min="0" inputmode="numeric"></label>
+          </fieldset>
+          <fieldset><legend><span><span data-t="t218">Preferred plan</span></span></legend>
+            <div class="plans">
+              <label><input type="radio" name="plan" value="partner-listing" required><span><b><span data-t="t126">Monthly partner listing</span></b><i><span><span data-t="t301">A set monthly price for all your clients</span></span></i></span></label>
+              <label><input type="radio" name="plan" value="per-home"><span><b><span><span data-t="t302">Pay per home</span></span></b><i><span><span data-t="t303">Family plan prices, billed to you</span></span></i></span></label>
+              <label><input type="radio" name="plan" value="not-sure"><span><b><span><span data-t="t219">Not sure yet</span></span></b><i><span><span data-t="t280">Let's talk it through</span></span></i></span></label>
+            </div>
+            <label class="fld"><span class="fl"><span><span data-t="t289">Anything else we should know?</span></span> <em><span><span data-t="t198">optional</span></span></em></span><textarea name="notes" rows="3"></textarea></label>
+          </fieldset>
+          <label class="agree"><input type="checkbox" name="consent" value="yes" required><span><span><span data-t="t304">Everhome may contact me about the partner waitlist.</span></span></span></label>
+          <div class="wl-foot"><button class="btn btn-p" type="submit"><span><span data-t="t185">Join the Waitlist</span></span></button></div>
+          <p class="wl-err" role="alert" hidden></p>
+        </form>
+      <div class="wl-done" hidden>
+        <p class="label"><span><span data-t="t305">You're on the list</span></span></p>
+        <h3 class="h-m"><span><span data-t="t306">Thank you. We will call you before anything is booked.</span></span></h3>
+        <p class="muted"><span><span data-t="t307">Your details are kept private and used only for the waitlist. Ask us to delete them at any time.</span></span></p>
+        <div class="actions"><button class="btn btn-s" type="button" data-close><span><span data-t="t308">Close</span></span></button><button class="tl" type="button" data-edit><span><span data-t="t309">Change My Details</span></span></button></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Owner view: only Editors and the owner see this; entries are private to them -->
+<section id="wl-admin" hidden>
+  <div class="in">
+    <div class="wl-ad-head"><div><p class="label">Owner view</p><h2 class="h-l"><span data-t="t188">Waitlist</span></h2><p class="muted" id="wl-ad-note">Only you and editors of this page can see these entries.</p></div><div class="actions" id="wl-ad-dl"></div></div>
+    <div class="wl-ad-tabs" role="tablist"><button data-ad="family" aria-pressed="true">Families <b>0</b></button><button data-ad="contractor" aria-pressed="false">Contractors <b>0</b></button><button data-ad="partner" aria-pressed="false">Partners <b>0</b></button></div>
+    <div class="wl-ad-wrap"><table class="wl-ad"><thead></thead><tbody></tbody></table><p class="muted wl-ad-empty">No entries yet.</p></div>
+  </div>
+</section>
 
 <script src="i18n.js"></script>
 <script>
@@ -736,6 +971,101 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     else { let done = false; new IntersectionObserver((en) => { if (!done && en.some((e) => e.isIntersecting)) { done = true; run(); } }, { threshold: .35 }).observe(mod); }
     document.getElementById('scanreplay').addEventListener('click', run);
     new MutationObserver(() => { if (performance.now() - t0 >= T) { t0 = performance.now() - T; frame(performance.now()); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  })();
+
+  // Waitlist: families, contractors and partners. Entries are private (only editors and the owner read them).
+  (() => {
+    const dlg = document.getElementById('wl'); if (!dlg) return;
+    const forms = [...dlg.querySelectorAll('.wl-form')], tabs = [...dlg.querySelectorAll('.wl-tabs button')], done = dlg.querySelector('.wl-done'), was = dlg.querySelector('.wl-was');
+    const COL = { family: 'families', contractor: 'contractors', partner: 'partners' };
+    let kind = 'family', api = null;
+    const getApi = () => api ?? (api = (async () => {
+      const c = window.claude; if (!c || !c.use) return {};
+      const [db, user] = await Promise.all([c.use('db'), c.use('user')]);
+      const uid = user ? await user.id() : null;
+      return { db, user, uid };
+    })());
+    const form = () => forms.find((f) => f.dataset.kind === kind);
+    function fill(f, d) {
+      [...f.elements].forEach((el) => { if (!el.name || !(el.name in d)) return; const v = d[el.name];
+        if (el.type === 'radio') el.checked = el.value === v; else if (el.type === 'checkbox') el.checked = Array.isArray(v) ? v.includes(el.value) : v === el.value; else el.value = v ?? ''; });
+    }
+    async function show(k, plan) {
+      kind = k; done.hidden = true; was.hidden = true;
+      forms.forEach((f) => { f.hidden = f.dataset.kind !== k; });
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === k)));
+      if (plan) { const r = form().querySelector(`input[name="plan"][value="${plan}"]`); if (r) r.checked = true; }
+      dlg.querySelector('.wl-in').scrollTop = 0; dlg.scrollTop = 0;
+      const { db, uid } = await getApi();
+      if (!db || !uid || kind !== k) return;
+      try { const snap = await db.doc(`${COL[k]}/${uid}`).get(); if (snap.exists && kind === k) { fill(form(), snap.data()); if (plan) { const r = form().querySelector(`input[name="plan"][value="${plan}"]`); if (r) r.checked = true; } was.hidden = false; } } catch (e) { /* new entry */ }
+    }
+    document.querySelectorAll('[data-wl]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show(a.dataset.wl, a.dataset.plan); if (!dlg.open) dlg.showModal(); }));
+    tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.tab)));
+    dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.querySelector('[data-edit]').addEventListener('click', () => show(kind));
+    // ZIP: five digits; outside Minnesota we still keep their place
+    forms.forEach((f) => { const z = f.elements.zip, note = f.querySelector('[data-zip-note]');
+      z.addEventListener('input', () => { z.value = z.value.replace(/\D/g, '').slice(0, 5); if (note) { const n = +z.value; note.hidden = !(z.value.length === 5 && (n < 55001 || n > 56763)); } }); });
+    const T = (en) => { const l = document.documentElement.lang; const M = { es: { req: 'Revise los campos marcados en rojo.', guest: 'Para unirse desde esta vista previa, inicie sesión con acceso de colaborador. El sitio público tendrá su propio formulario.', fail: 'No pudimos guardarlo. Inténtelo de nuevo en un momento.' }, so: { req: 'Fadlan hubi meelaha casaanka lagu calaamadeeyay.', guest: 'Si aad ugu biirto bogga tijaabada ah, gal adigoo leh fasax ka-qaybgale. Bogga dadweynaha wuxuu yeelan doonaa foom u gaar ah.', fail: 'Ma kaydin karin. Mar kale isku day dhowr daqiiqo kadib.' } }; return (M[l] && M[l][en]) || { req: 'Please check the fields marked in red.', guest: 'To join from this preview, sign in with Contributor access. The public site will have its own form.', fail: 'We could not save that. Please try again in a moment.' }[en]; };
+    forms.forEach((f) => f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = f.querySelector('.wl-err'); err.hidden = true;
+      let ok = true, first = null;
+      [...f.elements].forEach((el) => { if (!el.name) return; const bad = !el.checkValidity(); if (el.type !== 'radio' && el.type !== 'checkbox') el.setAttribute('aria-invalid', String(bad));
+        if (bad) { ok = false; first = first || el; if (el.type === 'radio' || el.type === 'checkbox') el.closest('.fld, .agree')?.querySelectorAll('span').forEach(() => {}); } });
+      if (!ok) { err.textContent = T('req'); err.hidden = false; (first.type === 'radio' || first.type === 'checkbox' ? first.closest('.fld, .agree, fieldset') : first).scrollIntoView({ block: 'center', behavior: 'smooth' }); if (first.focus) first.focus({ preventScroll: true }); return; }
+      const d = {};
+      for (const el of f.elements) { if (!el.name) continue;
+        if (el.type === 'checkbox' && f.querySelectorAll(`input[name="${el.name}"]`).length > 1) { d[el.name] = d[el.name] || []; if (el.checked) d[el.name].push(el.value); }
+        else if (el.type === 'radio' || el.type === 'checkbox') { if (el.checked) d[el.name] = el.value; else if (!(el.name in d)) d[el.name] = ''; }
+        else d[el.name] = el.value.trim().slice(0, 2000); }
+      d.kind = f.dataset.kind; d.pageLanguage = document.documentElement.lang; d.submittedAt = new Date().toISOString();
+      const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+      try {
+        const { db, uid } = await getApi();
+        if (!db || !uid) { err.textContent = T('guest'); err.hidden = false; return; }
+        await db.doc(`${COL[f.dataset.kind]}/${uid}`).set(d);
+        f.hidden = true; was.hidden = true; done.hidden = false; dlg.querySelector('.wl-in').scrollIntoView({ block: 'start' });
+      } catch (x) { err.textContent = x && x.code === 'invalid_argument' ? T('guest') : T('fail'); err.hidden = false; }
+      finally { btn.disabled = false; }
+    }));
+    if (location.hash === '#waitlist') { show('family'); dlg.showModal(); }
+
+    // Owner view: live list with a CSV download
+    (async () => {
+      const { db, user } = await getApi(); if (!db || !user || !(await user.canEdit())) return;
+      const sec = document.getElementById('wl-admin'); sec.hidden = false;
+      const COLS = {
+        family: ['submittedAt', 'name', 'phone', 'email', 'for', 'residentName', 'street', 'city', 'state', 'zip', 'homeType', 'tenure', 'plan', 'language', 'contactBy', 'heard', 'notes'],
+        contractor: ['submittedAt', 'name', 'business', 'phone', 'email', 'website', 'city', 'state', 'zip', 'serviceArea', 'trades', 'years', 'crew', 'languages', 'licenses', 'licenseNumbers', 'liability', 'workersComp', 'leadSafe', 'caps', 'backgroundChecks', 'feePlan', 'leadTime', 'warranty', 'notes'],
+        partner: ['submittedAt', 'name', 'role', 'business', 'orgType', 'phone', 'email', 'city', 'state', 'zip', 'volume', 'plan', 'notes'],
+      };
+      const rows = { family: [], contractor: [], partner: [] }; let cur = 'family';
+      const cell = (v) => Array.isArray(v) ? v.join(', ') : String(v ?? '');
+      const thead = sec.querySelector('thead'), tbody = sec.querySelector('tbody'), empty = sec.querySelector('.wl-ad-empty');
+      function render() {
+        sec.querySelectorAll('[data-ad]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.ad === cur)); b.querySelector('b').textContent = String(rows[b.dataset.ad].length); });
+        thead.replaceChildren(); tbody.replaceChildren();
+        const hr = document.createElement('tr'); COLS[cur].forEach((c) => { const th = document.createElement('th'); th.textContent = c === 'submittedAt' ? 'joined' : c.replace(/([A-Z])/g, ' $1').toLowerCase(); hr.appendChild(th); }); thead.appendChild(hr);
+        rows[cur].forEach((r) => { const tr = document.createElement('tr'); COLS[cur].forEach((c) => { const td = document.createElement('td'); td.textContent = c === 'submittedAt' ? cell(r[c]).slice(0, 10) : cell(r[c]); tr.appendChild(td); }); tbody.appendChild(tr); });
+        empty.hidden = rows[cur].length > 0;
+      }
+      sec.querySelectorAll('[data-ad]').forEach((b) => b.addEventListener('click', () => { cur = b.dataset.ad; render(); }));
+      Object.entries(COL).forEach(([k, col]) => db.collection(col).orderBy('submittedAt', 'desc').onSnapshot((snap) => { rows[k] = snap.docs.map((d) => d.data()); render(); }, () => {}));
+      render();
+      const dl = await window.claude.use('downloads');
+      if (dl) {
+        const b = document.createElement('button'); b.className = 'btn btn-s'; b.type = 'button'; b.textContent = 'Download CSV';
+        b.addEventListener('click', async () => {
+          const q = (v) => `"${cell(v).replace(/"/g, '""')}"`;
+          const csv = [COLS[cur].join(','), ...rows[cur].map((r) => COLS[cur].map((c) => q(r[c])).join(','))].join('\n');
+          try { await dl.save({ filename: `everhome-waitlist-${COL[cur]}.csv`, data: csv }); } catch (e) { /* declined */ }
+        });
+        document.getElementById('wl-ad-dl').appendChild(b);
+      }
+    })();
   })();
   const bar = document.getElementById('top-bar');
   addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
