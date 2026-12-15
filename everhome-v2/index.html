@@ -502,7 +502,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     <div class="in">
       <div class="sec-head"><p class="num"><span data-t="t31">How it works</span></p><h2 class="h-l"><span data-t="t32">Four steps, one person in charge.</span></h2></div>
       <figure class="film" id="film">
-        <div class="film-frame"><video id="film-video" controls preload="none" playsinline poster="media/everhome-film-en.jpg" aria-label="Everhome film"><source src="media/everhome-film-en.mp4" type="video/mp4"></video></div>
+        <div class="film-frame"><video id="film-video" controls preload="none" playsinline poster="media/everhome-film-en.jpg?v=2" aria-label="Everhome film"><source src="media/everhome-film-en.mp4" type="video/mp4"></video></div>
         <figcaption id="film-cap">Watch how Everhome plans a safer home, in under three minutes.</figcaption>
       </figure>
       <ol class="steps">
@@ -824,7 +824,7 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     }
     const film = document.getElementById('film-video'), filmCap = document.getElementById('film-cap');
     if (film && film.dataset.l !== l) {
-      film.dataset.l = l; film.pause(); film.poster = 'media/everhome-film-' + l + '.jpg';
+      film.dataset.l = l; film.pause(); film.poster = 'media/everhome-film-' + l + '.jpg?v=2';
       film.querySelector('source').src = 'media/everhome-film-' + l + '.mp4'; film.load();
       filmCap.textContent = { en: 'Watch how Everhome plans a safer home, in under three minutes.', es: 'Vea cómo Everhome planea una casa más segura, en menos de tres minutos.', so: 'Daawo sida Everhome u qorsheyso guri ammaan ah, wax ka yar saddex daqiiqo.' }[l];
       film.setAttribute('aria-label', { en: 'Everhome film', es: 'Video de Everhome', so: 'Filimka Everhome' }[l]);
