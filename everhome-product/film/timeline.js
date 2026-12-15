@@ -88,9 +88,9 @@ const SCENES = [
     [2.3, "F.to('#q1 .li', 1100, .5, .9)"],
     [3.5, "F.to('#pick', 600)"], [4.15, "F.press(() => F.on('#pick', 'lime'))"],
     [4.45, "F.cursor(false); F.burst('#pick', '#f6f5f1', () => { F.set('woset'); F.camToNow('.wocard', 1.12, .5, .45); F.cam('woset', 768, 432, 1.0, 2600) })"],
-    [4.95, 'F.sign(1500)'],
-    [6.6, "F.place(1250, 800); F.cursor(true); F.to('#signbtn', 600)"], [7.3, "F.press(() => { F.plain('#signbtn', 'Signed'); F.on('#signbtn', 'lime') })"],
-    [7.5, "F.on('#coord'); F.cursor(false); F.camTo('#coord', 1.4, 1300)"]] }, { pause: 0.4 }] },
+    [4.85, 'F.sign(2300)'],
+    [6.9, "F.place(1250, 800); F.cursor(true); F.to('#signbtn', 600)"], [7.55, "F.press(() => { F.plain('#signbtn', 'Signed'); F.on('#signbtn', 'lime') })"],
+    [7.8, "F.on('#coord'); F.cursor(false); F.camTo('#coord', 1.4, 1300)"]] }, { pause: 0.4 }] },
   { id: 'follow', page: 'film', items: [
     { gap: 0.1, vo: 'pen-p9', cues: [
       [0, "F.set('follow'); F.camToNow('.schedcard', 1.6, .5, .5)"],
