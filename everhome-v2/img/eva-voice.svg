@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-labelledby="eva-title">
+  <title id="eva-title">Eva in voice mode</title>
+  <style>
+    .disc {transform-origin:24px 24px;animation:breathe 1.8s ease-in-out infinite}
+    .bar {transform-box:fill-box;transform-origin:center;animation:voice .96s ease-in-out infinite alternate}
+    .middle {animation-delay:-.55s;animation-duration:.84s}
+    .last {animation-delay:-.35s;animation-duration:1.12s}
+    @keyframes breathe {0%,100% {transform:scale(.96)} 50% {transform:scale(1.035)}}
+    @keyframes voice {0% {transform:scaleY(.5)} 60% {transform:scaleY(1.05)} 100% {transform:scaleY(.82)}}
+    @media (prefers-reduced-motion:reduce) {.disc,.bar {animation:none}}
+  </style>
+  <circle class="disc" cx="24" cy="24" r="22" fill="#b8aeea"/>
+  <g fill="#141317">
+    <rect class="bar" x="13.4" y="17" width="5.2" height="14" rx="2.6"/>
+    <rect class="bar middle" x="21.4" y="12" width="5.2" height="24" rx="2.6"/>
+    <rect class="bar last" x="29.4" y="15" width="5.2" height="18" rx="2.6"/>
+  </g>
+</svg>

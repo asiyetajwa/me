@@ -23,3 +23,5 @@ For animated strokes, use one inline SVG with the delivered viewBox, the photo a
 ## Material and photography credits
 
 [Poly Haven](https://polyhaven.com/) supplied photographic textures for [oak planks](https://polyhaven.com/a/oak_wood_planks), [oak veneer](https://polyhaven.com/a/oak_veneer_02), [marble](https://polyhaven.com/a/marble_01), [plaster](https://polyhaven.com/a/grey_plaster) and [fabric](https://polyhaven.com/a/fabric_pattern_05). The stair view uses [Autumn Forest](https://polyhaven.com/a/autumn_forest_04). Framed prints use [Kiara](https://polyhaven.com/a/kiara_1_dawn), [Venice](https://polyhaven.com/a/venice_sunset) and [Spruit](https://polyhaven.com/a/spruit_sunrise).
+
+The English, Spanish and Somali garage comparisons under img/rooms use 2K Gemini 3 Pro Image edits. Each after view uses the empty garage and a reference for the resident. Each before view uses the empty garage without the rail and its matching after photograph for the person, clothing and groceries. Each scene was rendered with the bag in hand.

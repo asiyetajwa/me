@@ -22,7 +22,7 @@ clips = []
 for s in S:
     pass
     for x in s.get('clips', []):
-        clips.append((f"{vo}/story-{x['id']}.mp3", x['at']))
+        clips.append((f"{vo}/{tl['lang']}-{x['id']}.mp3", x['at']))
 inputs, parts = [], []
 for i, (f, at) in enumerate(clips):
     inputs += ['-i', f]

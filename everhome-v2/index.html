@@ -1,3 +1,7 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Everhome Landing Mockup</title>
 <meta name="description" content="Everhome: home safety for Minnesota families. We find what makes a home hard to live in, plan the fixes, and our own vetted contractors do the work.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -52,7 +56,6 @@ header.scrolled { border-bottom-color: var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 22px var(--display); letter-spacing: -.02em; }
 .brand img { height: 26px; width: auto; }
 .links { display: flex; gap: 30px; } .links a { text-decoration: none; font: 600 15px var(--text); color: var(--ink-2); } .links a:hover { color: var(--ink); }
-@media (max-width: 900px) { .links { display: none; } }
 
 /* Hero */
 .hero { padding: 48px 0 0; }
@@ -103,8 +106,6 @@ section { padding: 120px 0; }
 .eva-row { display: flex; gap: 10px; align-items: flex-end; }
 .eva-ic { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--lavender); display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
 .eva-ic i { width: 4px; height: 4px; border-radius: 50%; background: var(--ink); }
-.eva-ic.on i { border-radius: 2px; animation: talk 1s ease-in-out infinite; } .eva-ic.on i:nth-child(2) { animation-delay: -.35s; } .eva-ic.on i:nth-child(3) { animation-delay: -.7s; }
-@keyframes talk { 0%, 100% { height: 6px; } 50% { height: 16px; } }
 .beat .quote { font-size: clamp(26px, 2.4vw, 32px); }
 .plan { width: 100%; background: var(--paper); border-radius: 18px; padding: 10px; }
 .plan .w { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
@@ -127,8 +128,8 @@ section { padding: 120px 0; }
 .steps .n { font: 600 44px/1 var(--display); letter-spacing: -.03em; }
 .steps p { margin: 10px 0 0; color: var(--ink-2); max-width: 32em; }
 .steps .vis { min-width: 0; }
-.scan { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 2560 / 2977; max-width: 380px; background: var(--white); }
-.scan > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; }
+.scan { position: relative; border-radius: 18px; overflow: hidden; height: 260px; }
+.scan img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; filter: brightness(.9); }
 .scan svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .scan .wire { fill: none; stroke: #8fd3ff; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
 .chip { position: absolute; padding: 6px 12px; border-radius: 12px; background: rgba(20, 19, 23, .86); color: var(--white); font: 700 14px var(--text); border: 1px solid #8fd3ff; white-space: nowrap; }
@@ -217,7 +218,7 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
 .hero-bleed { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: 24px; }
 .hero-copy { padding-left: max(calc(var(--gut) + 24px), calc((100vw - 1320px) / 2 + 24px)); padding-top: 24px; }
 .hero-img { position: relative; }
-.hero-img img, .ex-map img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.hero-img img, .ex-map img { width: 100%; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 72% 78% at 52% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 72% 78% at 52% 50%, #000 62%, transparent 100%); }
 .hero-note { display: flex; align-items: center; gap: 16px; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); max-width: 30em; }
 .hero-note .count { font: 600 56px/.9 var(--display); letter-spacing: -.04em; }
 .hero-note p { margin: 0; font-size: 16px; color: var(--ink-2); }
@@ -248,7 +249,7 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
 .w-note .n-after { opacity: 0; }
 .wipe.is-after .w-note i { background: var(--lime); } .wipe.is-after .n-today { opacity: 0; } .wipe.is-after .n-after { opacity: 1; }
 .w-foot { display: flex; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-top: 18px; font-size: 16px; color: var(--ink-2); }
-.w-foot p { margin: 0; } .w-foot p { min-width: 0; } .w-foot b { color: var(--ink); font-weight: 700; margin-left: 10px; } .w-foot b > span { white-space: nowrap; }
+.w-foot p { margin: 0; } .w-foot b { color: var(--ink); font-weight: 700; margin-left: 10px; white-space: nowrap; }
 @media (max-width: 640px) { .w-note { left: 62%; } .w-note p { left: auto; right: 18px; top: 18px; max-width: 200px; font-size: 13px; } .w-lab.l { left: var(--gut); } .w-lab.r { right: var(--gut-r); } }
 
 /* Explore the home: the model as a map, a panel that opens today beside after */
@@ -269,71 +270,13 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
 .ex-item.on .ex-body { grid-template-rows: 1fr; }
 .ex-body { grid-template-columns: 1fr; }
 .ex-in { min-height: 0; }
-.mwipe { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; background: var(--white); }
-.mw-l { position: absolute; inset: 0; background-repeat: no-repeat; }
-.mw-a { clip-path: inset(0 0 0 var(--p)); }
-.mw-line { position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; margin-left: -1px; background: var(--white); pointer-events: none; }
-.mw-knob { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--white); display: grid; place-items: center; box-shadow: 0 3px 10px rgba(20,19,23,.25); }
-.mw-knob svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.mw-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; }
-.mwipe:focus-within .mw-knob { outline: 3px solid var(--night); outline-offset: 2px; }
-.mw-lab { position: absolute; top: 10px; padding: 3px 9px; border-radius: 999px; background: var(--white); font: 700 11px var(--text); letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
-.mw-lab.l { left: 10px; } .mw-lab.r { right: 10px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pair figure { margin: 0; } .pair figcaption { font: 700 12px var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-top: 6px; }
 .crop { aspect-ratio: 4 / 3; border-radius: 14px; background-size: 330% auto; background-repeat: no-repeat; background-color: var(--white); }
 .rf { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; font-size: 16px; }
 .rf .tag { flex: none; height: 26px; font-size: 12px; }
 .ex-item.on .ex-body > div { padding-bottom: 18px; }
 @media (max-width: 960px) { .explore { grid-template-columns: 1fr; } }
-
-
-/* The scan module: a phone finding the room, and the measured result */
-.scan-sec { background: var(--ink); color: var(--white); }
-.scan-sec .sec-head .num { color: #a9a6b2; }
-.scan-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 56px; align-items: center; }
-.phone-wrap { display: flex; justify-content: center; }
-.sphone { position: relative; width: 320px; aspect-ratio: 9 / 19; border-radius: 46px; overflow: hidden; background: #000; box-shadow: 0 0 0 10px #2a2830, 0 0 0 11px #3a3842; }
-.sphone .cam { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cam .walls path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.cam .obj { opacity: 0; transform-box: fill-box; transition: opacity .5s; }
-.cam .obj.shown { opacity: 1; }
-.cam .olab { fill: #ffffff; stroke: none; }
-.cam text { fill: var(--ink); stroke: none; font: 700 50px var(--text); text-anchor: middle; }
-.sp-top { position: absolute; top: 18px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; }
-.sp-pill, .sp-time { padding: 6px 12px; border-radius: 999px; background: rgba(20,19,23,.62); font: 400 13px var(--text); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.sp-time { font-variant-numeric: tabular-nums; font-weight: 700; }
-.sp-bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 22px; background: linear-gradient(transparent, rgba(10,9,14,.82)); display: grid; gap: 10px; justify-items: center; }
-.sp-bar { width: 100%; height: 4px; border-radius: 4px; background: rgba(255,255,255,.25); overflow: hidden; } .sp-bar i { display: block; height: 100%; width: 0; background: #fff; border-radius: 4px; }
-.sp-rooms { display: flex; gap: 6px; } .sp-rooms i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.3); } .sp-rooms i.d { background: var(--lime); } .sp-rooms i.a { background: #fff; }
-.sp-tip { margin: 0; font: 600 14px var(--text); color: #fff; } .sp-tip > span { display: none; } .sp-tip > span.on { display: inline; }
-.result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: center; }
-.fplan { width: 100%; background: var(--paper); border-radius: 24px; padding: 10px; }
-.fplan .fw path { fill: var(--white); stroke: var(--ink); stroke-width: 8; stroke-linejoin: round; }
-.fplan .gap { fill: var(--white); }
-.fplan .dswing { fill: none; stroke: var(--night); stroke-width: 2; }
-.fplan .fx rect { fill: none; stroke: var(--ink-3); stroke-width: 2; }
-.fplan .flabels text { font: 700 19px var(--text); fill: var(--ink-3); text-anchor: middle; } .fplan .flabels text.sm { font-size: 15px; }
-.fplan .dim { opacity: 0; transition: opacity .5s; } .fplan .dim.shown { opacity: 1; }
-.fplan .dim path { fill: none; stroke: var(--ink); stroke-width: 2; }
-.fplan .turn { fill: none; stroke: var(--risk-ink); stroke-width: 2; stroke-dasharray: 7 7; }
-.fplan .dt { font: 700 22px var(--text); fill: var(--ink); } .fplan .warnt { fill: var(--risk-ink); }
-.mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(255,255,255,.25); }
-.mlist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.14); opacity: .25; transition: opacity .4s; }
-.mlist li.shown { opacity: 1; }
-.ml-n { font-size: 16px; color: #d6d4dc; } .mlist b { font: 600 22px var(--display); letter-spacing: -.01em; text-align: right; }
-.mlist .mflag { font: 700 14px var(--text); color: #ff9a7a; } .mlist .mflag.soft { visibility: hidden; }
-.mlist .st { grid-column: 2; justify-self: end; font: 700 12px var(--text); letter-spacing: .06em; text-transform: uppercase; }
-.mlist .s1 { color: #b9b0f0; } .mlist .s2 { display: none; color: var(--lime); }
-.mlist li.ok .s1 { display: none; } .mlist li.ok .s2 { display: inline; }
-.mlist li.ok .s2::before { content: ""; display: inline-block; width: 7px; height: 12px; border: solid var(--lime); border-width: 0 2px 2px 0; transform: rotate(45deg); margin-right: 8px; vertical-align: 1px; }
-.sstep { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid rgba(255,255,255,.25); }
-.sstep li { padding-top: 18px; opacity: .45; transition: opacity .4s; border-top: 2px solid transparent; margin-top: -1px; }
-.sstep li.on { opacity: 1; border-top-color: var(--lavender); }
-.sstep li > span { font: 600 15px var(--text); color: #a9a6b2; margin-right: 10px; } .sstep b { font: 600 24px var(--display); letter-spacing: -.01em; }
-.sstep p { margin: 8px 0 0; color: #d6d4dc; font-size: 17px; }
-.replay { margin: 28px 0 0; } .replay .tl { color: var(--white); text-decoration-color: #8f8c98; background: none; border: 0; padding: 0; cursor: pointer; }
-@media (max-width: 1100px) { .scan-grid { grid-template-columns: 1fr; } .result { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 700px) { .result { grid-template-columns: 1fr; } .sstep { grid-template-columns: 1fr; gap: 0; } .sphone { width: 280px; } }
 
 /* Language switch */
 .nav-r { display: flex; align-items: center; gap: 14px; }
@@ -344,7 +287,6 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
 .lsw.big button { height: 40px; padding: 0 16px; font: 600 15px var(--text); letter-spacing: 0; gap: 10px; }
 .lsw.big button .flag { width: 26px; }
 @media (max-width: 640px) { .nav-r .lsw button span { display: none; } .nav-r .lsw button { padding: 0 9px; } .nav-r { gap: 8px; } }
-@media (max-width: 640px) { .nav-r > .btn { display: none; } }
 html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw, 92px); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
@@ -411,12 +353,20 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
 .wl-ad-empty { padding: 16px; margin: 0; }
 @media (max-width: 640px) { .f2, .f3 { grid-template-columns: 1fr; } #wl { border-left: 0; } }
 </style>
+<link rel="stylesheet" href="rooms.css">
+<link rel="stylesheet" href="landing.css">
+</head><body>
 
 <header id="top-bar">
   <div class="in nav">
     <a class="brand" href="#top"><img src="img/everhome-mark-ink.svg" alt="">Everhome</a>
-    <nav class="links" aria-label="Main"><a href="#how"><span data-t="t0">How It Works</span></a><a href="#story"><span data-t="t1">A Real Example</span></a><a href="#pricing"><span data-t="t2">Pricing</span></a><a href="#pros"><span data-t="t3">For Contractors</span></a></nav>
-    <div class="nav-r"><div class="lsw" role="group" aria-label="Language"><button data-l="en" aria-pressed="true"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg><span>EN</span></button><button data-l="es" aria-pressed="false" lang="es"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg><span>ES</span></button><button data-l="so" aria-pressed="false" lang="so"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg><span>SO</span></button></div><a class="btn btn-p" href="#waitlist" data-wl="family"><span><span data-t="t185">Join the Waitlist</span></span></a></div>
+    <nav class="links" aria-label="Main">
+      <a href="#explore"><span data-t="t158">Home Sections</span></a>
+      <a href="#room-scan"><span data-t="t181">Mobile App Scanning</span></a>
+      <a href="#pricing"><span data-t="t2">Pricing</span></a>
+      <a href="#pros"><span data-t="t3">For Contractors</span></a>
+    </nav>
+    <div class="nav-r"><div class="lsw" role="group" aria-label="Language"><button data-l="en" aria-label="English" title="English" aria-pressed="true"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg></button><button data-l="es" aria-label="Español" title="Español" aria-pressed="false" lang="es"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg></button><button data-l="so" aria-label="Soomaali" title="Soomaali" aria-pressed="false" lang="so"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg></button></div></div>
   </div>
 </header>
 
@@ -426,26 +376,126 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     <div class="hero-bleed">
       <div class="hero-copy">
         <p class="label"><span data-t="t5">Home safety for Minnesota families</span></p>
-        <h1 class="h-xl" style="margin-top:22px"><span data-t="t6">Find the fall risks before they find </span><span class="rot" id="rot" aria-live="polite">Mom.</span></h1>
+        <h1 class="h-xl" style="margin-top:22px"><span data-t="t6">Find the risks at home before they find </span><span class="rot" id="rot">Mom.</span></h1>
         <p class="lead"><span data-t="t7">Everhome looks at a home the way the person living there uses it, plans the fixes, and has our own vetted contractors do the work. One coordinator manages it until it is done.</span></p>
-        <div class="actions"><a class="btn btn-p" href="#waitlist" data-wl="family"><span><span data-t="t185">Join the Waitlist</span></span></a><a class="tl" href="#how"><span data-t="t8">See How It Works</span></a></div>
-        <div class="hero-note"><span class="count">5</span><p><span data-t="t9">Khadra's home after a one-hour visit: five places where a fall is likely, each with a fix and a price.</span></p></div>
+        <div class="actions"><a class="btn btn-p" href="#waitlist" data-wl="family"><span><span data-t="t184">Join the Waitlist</span></span></a><a class="tl" href="#how"><span data-t="t8">See How It Works</span></a></div>
+
       </div>
-      <div class="hero-img">
-        <img src="img/web/home-today-1680.webp" srcset="img/web/home-today-960.webp 960w, img/web/home-today-1680.webp 1680w" sizes="(max-width: 960px) 100vw, 56vw" width="3456" height="2638" alt="A model of Khadra's home from the scan, with five places marked where a fall is likely">
-        <a class="pin" href="#explore" data-i="0" style="left:28.117%;top:36.293%" aria-label="Spot 1">1</a><a class="pin" href="#explore" data-i="1" style="left:23.257%;top:48.754%" aria-label="Spot 2">2</a><a class="pin" href="#explore" data-i="2" style="left:48.986%;top:70.939%" aria-label="Spot 3">3</a><a class="pin" href="#explore" data-i="3" style="left:38.51%;top:47.64%" aria-label="Spot 4">4</a><a class="pin" href="#explore" data-i="4" style="left:45.727%;top:57.334%" aria-label="Spot 5">5</a>
-      </div>
+      <div class="hero-img"><div class="room-comparison" data-room="courtyard" data-start="0"></div></div>
     </div>
   </div>
 
-  <div class="langs">
+  <section id="explore" class="explore-sec">
     <div class="in">
-      <div class="lsw big" role="group" aria-label="Language"><button data-l="en" aria-pressed="true"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg><span>English</span></button><button data-l="es" aria-pressed="false" lang="es"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg><span>Español</span></button><button data-l="so" aria-pressed="false" lang="so"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg><span>Soomaali</span></button></div>
-      <p class="muted" style="margin:0;font-size:16px"><span data-t="t11">Call or text us in your language: </span><b style="color:var(--ink)">651-555-0142</b></p>
+      <div class="sec-head"><p class="num"><span data-t="t138">Explore Helen's home</span></p><h2 class="h-l"><span data-t="t139">Every risk, where it is.</span></h2></div>
+      <p class="explore-intro"><span data-t="t9">One hour at Helenâ€™s home. Five improvements, each with a plan and a price.</span></p>
+      <div class="explore">
+        <div class="room-picker">
+          <p class="hint" data-t="t140">Choose a photo to compare the room before and after.</p>
+          <div class="room-options">
+            <button type="button" data-preview="bath" aria-controls="room-bath" aria-pressed="true"><img src="img/rooms/shared/bath-empty-before.webp" alt="" loading="lazy"><span data-t="t141">Bathroom</span></button>
+            <button type="button" data-preview="stairs" aria-controls="room-stairs" aria-pressed="false"><img src="img/rooms/shared/stairs-empty-before.webp" alt="" loading="lazy"><span data-t="t142">Stairs</span></button>
+            <button type="button" data-preview="living" aria-controls="room-living" aria-pressed="false"><img src="img/rooms/shared/living-empty-before.webp" alt="" loading="lazy"><span data-t="t28">Living room</span></button>
+            <button type="button" data-preview="hall" aria-controls="room-hall" aria-pressed="false"><img src="img/rooms/shared/hall-empty-before.webp" alt="" loading="lazy"><span data-t="t143">Hallway at night</span></button>
+            <button type="button" data-preview="walkway" aria-controls="room-walkway" aria-pressed="false"><img src="img/rooms/shared/walkway-before.webp" alt="" loading="lazy"><span data-t="t144">Walkway</span></button>
+          </div>
+        </div>
+        <div class="ex-panel">
+          <ol class="ex-list">
+          <li class="ex-item on" data-i="0" id="room-bath">
+            <div class="room-detail"><div class="room-comparison" data-room="bath" data-start="0"></div><div class="room-description"><h3 class="ex-head"><span class="n">1</span><b><span data-t="t141">Bathroom</span></b><span class="pr"><span data-t="p1">$5,800 to $7,500</span></span></h3><p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t148">Tub rim 17 in, no grab bars</span></p>
+              <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t149">Walk-in shower, grab bars at 34 in</span></p></div></div>
+          </li>
+          <li class="ex-item" data-i="1" id="room-stairs" hidden>
+            <div class="room-detail"><div class="room-comparison" data-room="stairs" data-start="50"></div><div class="room-description"><h3 class="ex-head"><span class="n">2</span><b><span data-t="t142">Stairs</span></b><span class="pr"><span data-t="p2">$350 to $650</span></span></h3><p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t150">Rail on one side only</span></p>
+              <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t151">Rails on both sides</span></p></div></div>
+          </li>
+          <li class="ex-item" data-i="2" id="room-living" hidden>
+            <div class="room-detail"><div class="room-comparison" data-room="living" data-start="50"></div><div class="room-description"><h3 class="ex-head"><span class="n">3</span><b><span data-t="t28">Living room</span></b><span class="pr"><span data-t="p4">$80 to $150</span></span></h3><p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t152">Thick rug with a raised edge</span></p>
+              <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t153">Flat, low-pile rug</span></p></div></div>
+          </li>
+          <li class="ex-item" data-i="3" id="room-hall" hidden>
+            <div class="room-detail"><div class="room-comparison" data-room="hall" data-start="50"></div><div class="room-description"><h3 class="ex-head"><span class="n">4</span><b><span data-t="t143">Hallway at night</span></b><span class="pr"><span data-t="p3">$80 to $200</span></span></h3><p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t154">Dark path from bed to bathroom</span></p>
+              <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t155">Motion path lights, checked for her cane</span></p></div></div>
+          </li>
+          <li class="ex-item" data-i="4" id="room-walkway" hidden>
+            <div class="room-detail"><div class="room-comparison" data-room="walkway" data-start="50"></div><div class="room-description"><h3 class="ex-head"><span class="n">5</span><b><span data-t="t144">Walkway</span></b><span class="pr"><span data-t="t147">No cost</span></span></h3><p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t156">Low ottoman in the walkway</span></p>
+              <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t157">Walkway cleared</span></p></div></div>
+          </li>
+          </ol>
+          <p class="tot"><span data-t="t69">Example prices. Every quote comes from our network, line by line.</span></p>
+        </div>
+      </div>
     </div>
-  </div>
-
-  <!-- Statement -->
+  </section>
+  <section id="room-scan" class="scan-feature">
+    <div class="in scan-layout">
+      <div class="sec-head"><p class="num"><span data-t="t159">Try the room scan</span></p><h2 class="h-l"><span data-t="t160">Show us the edge you step over.</span></h2></div>
+      <div class="scan-stages">
+        <button type="button" data-stage="0" aria-controls="scan-view-0 scan-guide-0" aria-pressed="true"><small aria-hidden="true">01</small><span data-t="t161">Frame the tub</span></button>
+        <button type="button" data-stage="1" aria-controls="scan-view-1 scan-guide-1" aria-pressed="false"><small aria-hidden="true">02</small><span data-t="t163">Check the view</span></button>
+        <button type="button" data-stage="2" aria-controls="scan-view-2 scan-guide-2" aria-pressed="false"><small aria-hidden="true">03</small><span data-t="t165">See the change</span></button>
+      </div>
+      <div class="scan-guide">
+        <div id="scan-guide-0"><p><span data-t="t162">Hold your phone upright from a comfortable spot. Frame the tub rim and the floor beside it, then tap Capture.</span></p></div>
+        <div id="scan-guide-1" hidden><p><span data-t="t164">Drag the slider to check where the outline meets the rim. If the edge is out of frame, retake the scan.</span></p><button class="scan-text-action" type="button" data-retake><span data-t="t182">Retake scan</span></button></div>
+        <div id="scan-guide-2" hidden>
+          <h3 id="scan-result-heading" tabindex="-1"><span data-t="t179">A shower you can walk into.</span></h3>
+          <p><span data-t="t166">With the tub rim gone, the resident can walk in and sit down to shower. An assessor would check whether the floor and drain in your bathroom can accommodate this change.</span></p>
+          <div class="scan-result-actions">
+            <a class="btn btn-p" id="scan-note-link" href="visit-notes/bathroom-en.pdf" target="_blank" rel="noopener"><span data-t="t180">Open Visit Note</span></a>
+            <button class="scan-text-action" type="button" data-replay><span data-t="t174">Replay</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="scan-theatre">
+        <div class="scan-phone">
+          <div class="scan-screen">
+            <div class="scan-app-bar"><strong><span data-t="t175">Bathroom</span></strong><span class="scan-count" aria-hidden="true">1 / 3</span></div>
+            <div class="scan-views">
+              <figure id="scan-view-0">
+                <div class="scan-display" aria-hidden="true"><div class="scan-camera">
+                  <img src="img/rooms/shared/scan-before.webp" alt="">
+                  <img class="scan-tracing" src="img/rooms/shared/tub-outline.svg" alt="">
+                </div></div>
+                <div class="scan-dock"><button type="button" class="scan-shutter" data-show-stage="1"><i aria-hidden="true"></i><span data-t="t172">Capture</span></button></div>
+              </figure>
+              <figure id="scan-view-1" hidden>
+                <div class="scan-display"><div class="room-comparison" data-room="scan" data-start="100"></div></div>
+                <div class="scan-dock"><button type="button" class="scan-continue" data-show-stage="2"><span data-t="t173">Preview the change</span> <b aria-hidden="true">&#8594;</b></button></div>
+              </figure>
+              <figure id="scan-view-2" hidden>
+                <div class="scan-display scan-result-photo">
+                  <img id="result-tub" src="img/rooms/shared/scan-before.webp" alt="" hidden>
+                  <img id="result-shower" src="img/rooms/en/bath-after.webp" alt="">
+                </div>
+                <div class="scan-dock scan-options">
+                  <button type="button" aria-controls="result-tub" aria-pressed="false"><span data-t="t176">Original tub</span></button>
+                  <button type="button" aria-controls="result-shower" aria-pressed="true"><span data-t="t177">Proposed shower</span></button>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <p class="scan-example"><span data-t="t178">Example scan</span></p>
+      </div>
+    </div>
+  </section>
+  <section id="how" style="padding-top:0">
+    <div class="in">
+      <div class="sec-head"><p class="num"><span data-t="t31">How it works</span></p><h2 class="h-l"><span data-t="t32">Four steps, one person in charge.</span></h2></div>
+      <ol class="steps">
+        <li><span class="n">01</span><div><h3 class="h-m"><span data-t="t33">Listen</span></h3><p><span data-t="t34">Call, text or use the app, in English, Somali or Spanish. We ask the person who lives there what is hard, and what they want to share with family.</span></p></div>
+          <div class="vis"><div class="eva-row"><span class="eva-ic" aria-label="Eva, at rest"><i></i><i></i><i></i></span><p class="bubble eva" style="font-size:17px"><span data-t="t35">I'll let Claire know the appointment time, and nothing else.</span></p></div></div></li>
+        <li><span class="n">02</span><div><h3 class="h-m"><span data-t="t36">Scan the room</span></h3><p><span data-t="t37">Use your phone, or have an assessor scan during a visit. If a proposed change needs an exact measurement, your assessor checks it on site.</span></p></div>
+          <div class="vis"><a class="tl" href="#room-scan"><span data-t="t167">See the room scan</span></a></div></li>
+        <li><span class="n">03</span><div><h3 class="h-m"><span data-t="t40">Plan</span></h3><p><span data-t="t41">You see the home today and after the fixes, with a price for each one. The plan stays a draft until the assessor signs off.</span></p></div>
+          <div class="vis"><div class="actions" style="gap:10px"><span class="tag t-risk"><i></i><span data-t="t42">5 to fix</span></span><span class="tag t-draft"><span data-t="t43">Draft until checked</span></span><span class="tag t-ok"><i></i><span data-t="t44">Checked</span></span></div></div></li>
+        <li><span class="n">04</span><div><h3 class="h-m"><span data-t="t45">Fix and follow up</span></h3><p><span data-t="t46">Contractors from our network quote the same job, line by line. Your coordinator manages the work and calls back until the person living there says it is better.</span></p></div>
+          <div class="vis"><details class="case"><summary><span data-t="t171">View the project schedule</span></summary><table><tr><th><span data-t="t47">Open item</span></th><th><span data-t="t48">Who</span></th><th><span data-t="t49">Next</span></th></tr><tr><td><span data-t="t50">Garage rail and step</span></td><td>Riverbend</td><td><span data-t="t53">Tue 2 Dec</span></td></tr><tr><td><span data-t="t51">Grab bars</span></td><td>Riverbend</td><td><span data-t="t54">Wed 3 Dec</span></td></tr><tr><td><span data-t="t52">Call Helen</span></td><td>Jo</td><td><span data-t="t55">Fri 5 Dec</span></td></tr></table></details></div></li>
+      </ol>
+    </div>
+  </section>
   <section class="statement">
     <div class="in">
       <p class="label"><span data-t="t12">Where every visit starts</span></p>
@@ -455,201 +505,39 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
       </div>
     </div>
   </section>
-
-  <!-- Story -->
   <section id="story">
     <div class="in">
       <div class="sec-head"><p class="num"><span data-t="t15">A real example, with fictional names</span></p><h2 class="h-l"><span data-t="t16">The wrong door.</span></h2></div>
-      <div class="story">
-        <article class="beat">
+      <div class="case-story"><div class="family-story"><article class="beat">
           <p class="step"><span data-t="t17">01 The request</span></p>
-          <div class="who"><img src="avatars/avatar-amina.svg" alt=""><div><b>Amina</b><span><span data-t="t18">Daughter, in Seattle</span></span></div></div>
+          <div class="who"><img data-family="daughter" src="avatars/avatar-claire.webp" alt=""><div><b><span data-t="t168">Claire</span></b><span><span data-t="t18">Daughter, in Seattle</span></span></div></div>
           <p class="bubble fam"><span data-t="t19">Mom needs a rail at the front door. Can someone come and look?</span></p>
-          <div class="eva-row"><span class="eva-ic on" aria-label="Eva, speaking"><i></i><i></i><i></i></span><p class="bubble eva"><span data-t="t20">Of course. Before I book anything, may I call your mother and ask what is hardest for her?</span></p></div>
-        </article>
-        <article class="beat">
-          <p class="step"><span data-t="t21">02 Asking Khadra</span></p>
-          <div class="who"><img src="avatars/avatar-khadra.svg" alt=""><div><b>Khadra, 81</b><span><span data-t="t22">Apple Valley · speaks Somali</span></span></div></div>
-          <p class="quote"><span data-t="t23">"I don't use the front door. I come in through the garage with my groceries."</span></p>
-          <p class="muted" style="margin:0;font-size:16px"><span data-t="t24">Asked in Somali, by phone. She agreed to share only the appointment time with Amina.</span></p>
-        </article>
-        <article class="beat">
-          <p class="step"><span data-t="t25">03 The right job</span></p>
-          <div class="beat-crop" role="img" aria-label="The garage step with the new rail"></div>
-          <p class="strike"><span data-t="t29">Rail at the front door</span></p>
-          <p class="h-s"><span data-t="t30">Garage entry: a rail from the car to the kitchen door.</span></p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section id="how" style="padding-top:0">
-    <div class="in">
-      <div class="sec-head"><p class="num"><span data-t="t31">How it works</span></p><h2 class="h-l"><span data-t="t32">Four steps, one person in charge.</span></h2></div>
-      <ol class="steps">
-        <li><span class="n">01</span><div><h3 class="h-m"><span data-t="t33">Listen</span></h3><p><span data-t="t34">Call, text or use the app, in English, Somali or Spanish. We ask the person who lives there what is hard, and what they want to share with family.</span></p></div>
-          <div class="vis"><div class="eva-row"><span class="eva-ic" aria-label="Eva, at rest"><i></i><i></i><i></i></span><p class="bubble eva" style="font-size:17px"><span data-t="t35">I'll let Amina know the appointment time, and nothing else.</span></p></div></div></li>
-        <li><span class="n">02</span><div><h3 class="h-m"><span data-t="t36">Measure</span></h3><p><span data-t="t37">An assessor scans each room in about a minute, then checks every measurement a fix depends on with a tape. Nothing is quoted on a guess.</span></p></div>
-          <div class="vis"><a class="tl" href="#scan"><span data-t="t184">See a Scan</span></a></div></li>
-        <li><span class="n">03</span><div><h3 class="h-m"><span data-t="t40">Plan</span></h3><p><span data-t="t41">You see the home today and after the fixes, with a price for each one. The plan stays a draft until the assessor signs off.</span></p></div>
-          <div class="vis"><div class="actions" style="gap:10px"><span class="tag t-risk"><i></i><span data-t="t42">5 to fix</span></span><span class="tag t-draft"><span data-t="t43">Draft until checked</span></span><span class="tag t-ok"><i></i><span data-t="t44">Checked</span></span></div></div></li>
-        <li><span class="n">04</span><div><h3 class="h-m"><span data-t="t45">Fix and follow up</span></h3><p><span data-t="t46">Contractors from our network quote the same job, line by line. Your coordinator manages the work and calls back until the person living there says it is better.</span></p></div>
-          <div class="vis"><div class="case"><table><tr><th><span data-t="t47">Open item</span></th><th><span data-t="t48">Who</span></th><th><span data-t="t49">Next</span></th></tr><tr><td><span data-t="t50">Garage rail and step</span></td><td>Riverbend</td><td><span data-t="t53">Tue 2 Dec</span></td></tr><tr><td><span data-t="t51">Grab bars</span></td><td>Riverbend</td><td><span data-t="t54">Wed 3 Dec</span></td></tr><tr><td><span data-t="t52">Call Khadra</span></td><td>Jo</td><td><span data-t="t55">Fri 5 Dec</span></td></tr></table></div></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- The scan: what the assessor's phone sees, and what comes out -->
-  <section id="scan" class="scan-sec">
-    <div class="in">
-      <div class="sec-head"><p class="num"><span data-t="t158">The scan</span></p><h2 class="h-l"><span data-t="t159">About a minute a room. Then a plan you can quote from.</span></h2></div>
-      <div class="scan-grid" id="scanmod">
-        <div class="phone-wrap">
-          <div class="sphone">
-            <svg class="cam" id="camsvg" viewBox="560 0 1410 2977" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The bathroom through the phone camera, with walls and objects being found">
-              <defs>
-                <pattern id="mesh" width="64" height="64" patternUnits="userSpaceOnUse"><circle cx="32" cy="32" r="5" fill="#ffffff" opacity=".7"/></pattern>
-                <linearGradient id="sweepg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".85" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-                <clipPath id="seen"><rect id="seenrect" x="0" y="0" width="2560" height="0"/></clipPath>
-              </defs>
-              <image href="img/web/bath-scan-1120.webp" width="2560" height="2977"/>
-              <rect width="2560" height="2977" fill="#141317" opacity=".18"/>
-              <rect width="2560" height="2977" fill="url(#mesh)" clip-path="url(#seen)" class="meshl"/>
-              <g class="walls" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="round">
-                <path pathLength="1" d="M622 722 H1814 V1882 M622 722 V1865 M622 722 L0 120 M1814 722 L2560 60 M1814 1882 L2290 2340"/>
-                <path pathLength="1" d="M2035.7 2102.59 V838.81 L2287.29 727.28 V2338.2"/>
-              </g>
-              <g class="objs" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round">
-                <g class="obj" data-o="0"><path d="M0 2542.64 L813.61 2508.19 L968.05 1870.95 L449.87 1881.88 L0 2293.09 M977.93 1874.58 V2164.11 M813.61 2508.19 V2780"/><g transform="translate(610 2010)"><rect class="olab" x="0" y="-70" width="330" height="96" rx="48"/><text x="165" y="-6"><tspan><tspan data-t="t160">Bathtub</tspan></tspan></text></g></g>
-                <g class="obj" data-o="1"><rect x="640" y="1505" width="245" height="360" rx="20"/><g transform="translate(600 1440)"><rect class="olab" x="0" y="-70" width="300" height="96" rx="48"/><text x="150" y="-6"><tspan><tspan data-t="t161">Toilet</tspan></tspan></text></g></g>
-                <g class="obj" data-o="2"><rect x="915" y="1470" width="650" height="400" rx="20"/><g transform="translate(1180 1430)"><rect class="olab" x="0" y="-70" width="270" height="96" rx="48"/><text x="135" y="-6"><tspan><tspan data-t="t162">Sink</tspan></tspan></text></g></g>
-                <g class="obj" data-o="3"><path d="M2035.7 2102.59 V838.81 L2287.29 727.28 V2338.2"/><g transform="translate(1900 700)"><rect class="olab" x="0" y="-70" width="270" height="96" rx="48"/><text x="135" y="-6"><tspan><tspan data-t="t163">Door</tspan></tspan></text></g></g>
-              </g>
-              <rect class="sweep" id="sweep" x="0" y="-500" width="2560" height="500" fill="url(#sweepg)"/>
-            </svg>
-            <div class="sp-top"><span class="sp-pill"><b data-t="t141">Bathroom</b> &middot; <span><span data-t="t164">Room 3 of 6</span></span></span><span class="sp-time" id="sptime">0:00</span></div>
-            <div class="sp-bottom"><div class="sp-bar"><i id="spbar"></i></div><div class="sp-rooms"><i class="d"></i><i class="d"></i><i class="a"></i><i></i><i></i><i></i></div><p class="sp-tip" id="sptip"><span class="on"><span data-t="t165">Walk slowly around the room</span></span><span><span data-t="t166">Hold on the door for a second</span></span><span><span data-t="t167">Room done. Next: the hallway</span></span></p></div>
+          <div id="eva-voice">
+            <div class="eva-row"><span class="eva-ic" id="eva-voice-mark" aria-hidden="true"><i></i><i></i><i></i><img src="img/eva-voice.svg" width="40" height="40" alt="" hidden></span><p class="bubble eva"><span data-t="t20">Of course. Before I book anything, may I call your mother and ask what is hardest for her?</span></p></div>
+            <button type="button" class="eva-preview-control" aria-pressed="false" aria-controls="eva-voice-mark"><span class="eva-switch" aria-hidden="true"></span><span data-t="t183">Preview Eva’s voice animation</span></button>
           </div>
-        </div>
-        <div class="result">
-          <svg class="fplan" viewBox="20 0 580 600" role="img" aria-label="The measured floor plan of the bathroom">
-            <g class="fw"><path d="M60 40 H460 V560 H60 Z"/></g>
-            <rect class="gap" x="455" y="372" width="10" height="140"/>
-            <path class="dswing" d="M460 512 L330 512 A130 140 0 0 1 460 372"/>
-            <g class="fx"><rect x="64" y="300" width="150" height="256" rx="18"/><rect x="82" y="318" width="114" height="220" rx="40"/><rect x="72" y="50" width="100" height="110" rx="34"/><rect x="204" y="44" width="200" height="86" rx="6"/></g>
-            <g class="flabels"><text x="139" y="440"><tspan data-t="t160">Bathtub</tspan></text><text x="122" y="111" class="sm"><tspan data-t="t161">Toilet</tspan></text><text x="304" y="160"><tspan data-t="t162">Sink</tspan></text></g>
-            <g class="dim" data-d="0"><path d="M486 372 V512 M478 372 H494 M478 512 H494"/><text x="502" y="452" class="dt warnt" text-anchor="start">29.5 in</text></g>
-            <g class="dim" data-d="1"><path d="M64 300 H214"/><text x="139" y="286" class="dt" text-anchor="middle"><tspan data-t="t168">Rim 17 in</tspan></text></g>
-            <g class="dim" data-d="2"><circle cx="335" cy="330" r="120" class="turn"/><text x="335" y="338" class="dt warnt" text-anchor="middle">52 in</text></g>
-            <g class="dim" data-d="3"><path d="M72 172 H172"/><text x="76" y="200" class="dt" text-anchor="start"><tspan data-t="t169">Seat 15 in</tspan></text></g>
-          </svg>
-          <ol class="mlist">
-            <li data-m="0"><span class="ml-n"><span data-t="t170">Door clear width</span></span><b>29.5 in</b><span class="mflag"><span data-t="t171">Under 32 in</span></span><span class="st"><span class="s1"><span data-t="t172">Scanned</span></span><span class="s2"><span data-t="t173">Tape-checked</span></span></span></li>
-            <li data-m="1"><span class="ml-n"><span data-t="t174">Tub rim height</span></span><b>17 in</b><span class="mflag soft"></span><span class="st"><span class="s1"><span data-t="t172">Scanned</span></span><span class="s2"><span data-t="t173">Tape-checked</span></span></span></li>
-            <li data-m="2"><span class="ml-n"><span data-t="t175">Turning space</span></span><b>52 in</b><span class="mflag"><span data-t="t176">Needs 60 in</span></span><span class="st"><span class="s1"><span data-t="t172">Scanned</span></span><span class="s2"><span data-t="t173">Tape-checked</span></span></span></li>
-            <li data-m="3"><span class="ml-n"><span data-t="t177">Toilet seat height</span></span><b>15 in</b><span class="mflag soft"></span><span class="st"><span class="s1"><span data-t="t172">Scanned</span></span><span class="s2"><span data-t="t173">Tape-checked</span></span></span></li>
-          </ol>
-        </div>
-      </div>
-      <ol class="sstep" id="sstep">
-        <li data-s="0"><span>01</span><b><span data-t="t178">Scan</span></b><p><span data-t="t179">About a minute a room. Walls, doors and fixtures are found as the assessor walks.</span></p></li>
-        <li data-s="1"><span>02</span><b><span data-t="t180">Check</span></b><p><span data-t="t181">The numbers a fix depends on are checked with a tape.</span></p></li>
-        <li data-s="2"><span>03</span><b data-t="t40">Plan</b><p><span data-t="t182">A measured drawing a contractor can quote from, line by line.</span></p></li>
-      </ol>
-      <p class="replay"><button class="tl" id="scanreplay" type="button"><span data-t="t183">Replay the Scan</span></button></p>
-    </div>
-  </section>
-
-  <!-- The right door: one picture, dragged from today to after -->
-  <section id="garage" class="garage">
-    <div class="in"><div class="sec-head"><p class="num"><span data-t="t132">From the car to the kitchen, every day.</span></p><h2 class="h-l"><span data-t="t131">The right door.</span></h2></div></div>
-    <div class="wipe" id="wipe" style="--p:58%">
-      <img class="w-today" src="img/garage-today.jpg" alt="Khadra's garage today: two steps up to the kitchen door and nothing to hold">
-      <img class="w-after" src="img/garage-after.jpg" alt="The same garage after the fix: a rail beside the steps from the car to the kitchen door">
-      <span class="w-lab l"><span data-t="t61">Today</span></span><span class="w-lab r"><span data-t="t137">After</span></span>
-      <div class="w-note"><i></i><p class="n-today"><span data-t="t134">Two steps up, 7 in each, nothing to hold</span></p><p class="n-after"><span data-t="t135">A rail on the wall side, 34 in high, from the car to the door</span></p></div>
-      <div class="w-line"><span class="w-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div>
-      <input class="w-range" type="range" min="0" max="100" value="58" aria-label="Drag to compare">
-    </div>
-    <div class="in w-foot"><p><span data-t="t133">Drag to compare</span></p><p><span data-t="t136">The door Khadra uses, measured and fixed first. </span><b><span data-t="t50">Garage rail and step</span> <span data-t="p0">$450 to $900</span></b></p></div>
-  </section>
-
-  <!-- Explore the home: pins on the model, each opening today beside after -->
-  <section id="explore" class="explore-sec">
-    <div class="in">
-      <div class="sec-head"><p class="num"><span data-t="t138">Explore Khadra's home</span></p><h2 class="h-l"><span data-t="t139">Every risk, where it is.</span></h2></div>
-      <div class="explore">
-        <div class="ex-map">
-          <img src="img/web/home-today-1680.webp" srcset="img/web/home-today-960.webp 960w, img/web/home-today-1680.webp 1680w" sizes="(max-width: 960px) 100vw, 60vw" width="3456" height="2638" alt="Khadra's home from the scan, with numbered spots to explore">
-          <button class="pin" data-i="0" style="left:28.117%;top:36.293%" aria-label="Spot 1">1</button><button class="pin" data-i="1" style="left:23.257%;top:48.754%" aria-label="Spot 2">2</button><button class="pin" data-i="2" style="left:48.986%;top:70.939%" aria-label="Spot 3">3</button><button class="pin" data-i="3" style="left:38.51%;top:47.64%" aria-label="Spot 4">4</button><button class="pin" data-i="4" style="left:45.727%;top:57.334%" aria-label="Spot 5">5</button>
-        </div>
-        <div class="ex-panel">
-          <p class="hint"><span data-t="t140">Tap a number to see the room today and after the fix.</span></p>
-          <ol class="ex-list">
-          <li class="ex-item on" data-i="0">
-            <button class="ex-head" aria-expanded="true"><span class="n">1</span><b><span data-t="t141">Bathroom</span></b><span class="pr"><span data-t="p1">$5,800 to $7,500</span></span></button>
-            <div class="ex-body"><div>
-              <div class="mwipe" style="--p:50%"><div class="mw-l" style="background-image:url(img/web/bath-today-960.webp);background-size:cover;background-position:50% 72%"></div><div class="mw-l mw-a" style="background-image:url(img/web/bath-after-960.webp);background-size:cover;background-position:50% 72%"></div><span class="mw-lab l"><span data-t="t61">Today</span></span><span class="mw-lab r"><span data-t="t137">After</span></span><div class="mw-line"><span class="mw-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div><input class="mw-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare"></div>
-              <p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t148">Tub rim 17 in, no grab bars</span></p>
-              <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t149">Walk-in shower, grab bars at 34 in</span></p>
-            </div></div>
-          </li>
-          <li class="ex-item" data-i="1">
-            <button class="ex-head" aria-expanded="false"><span class="n">2</span><b><span data-t="t142">Stairs</span></b><span class="pr"><span data-t="p2">$350 to $650</span></span></button>
-            <div class="ex-body"><div>
-              <div class="mwipe" style="--p:50%"><div class="mw-l" style="background-image:url(img/web/stairs-today-960.webp);background-size:cover;background-position:50% 72%"></div><div class="mw-l mw-a" style="background-image:url(img/web/stairs-after-960.webp);background-size:cover;background-position:50% 72%"></div><span class="mw-lab l"><span data-t="t61">Today</span></span><span class="mw-lab r"><span data-t="t137">After</span></span><div class="mw-line"><span class="mw-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div><input class="mw-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare"></div>
-              <p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t150">Rail on one side only</span></p>
-              <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t151">Rails on both sides</span></p>
-            </div></div>
-          </li>
-          <li class="ex-item" data-i="2">
-            <button class="ex-head" aria-expanded="false"><span class="n">3</span><b><span data-t="t28">Living room</span></b><span class="pr"><span data-t="p4">$80 to $150</span></span></button>
-            <div class="ex-body"><div>
-              <div class="mwipe" style="--p:50%"><div class="mw-l" style="background-image:url(img/web/living-today-960.webp);background-size:cover;background-position:50% 50%"></div><div class="mw-l mw-a" style="background-image:url(img/web/living-after-960.webp);background-size:cover;background-position:50% 50%"></div><span class="mw-lab l"><span data-t="t61">Today</span></span><span class="mw-lab r"><span data-t="t137">After</span></span><div class="mw-line"><span class="mw-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div><input class="mw-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare"></div>
-              <p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t152">Thick rug with a raised edge</span></p>
-              <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t153">Flat, low-pile rug</span></p>
-            </div></div>
-          </li>
-          <li class="ex-item" data-i="3">
-            <button class="ex-head" aria-expanded="false"><span class="n">4</span><b><span data-t="t143">Hallway at night</span></b><span class="pr"><span data-t="p3">$80 to $200</span></span></button>
-            <div class="ex-body"><div>
-              <div class="mwipe" style="--p:50%"><div class="mw-l" style="background-image:url(img/web/hall-today-960.webp);background-size:cover;background-position:50% 80%"></div><div class="mw-l mw-a" style="background-image:url(img/web/hall-after-960.webp);background-size:cover;background-position:50% 80%"></div><span class="mw-lab l"><span data-t="t61">Today</span></span><span class="mw-lab r"><span data-t="t137">After</span></span><div class="mw-line"><span class="mw-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div><input class="mw-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare"></div>
-              <p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t154">Dark path from bed to bathroom</span></p>
-              <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t155">Motion path lights, checked for her cane</span></p>
-            </div></div>
-          </li>
-          <li class="ex-item" data-i="4">
-            <button class="ex-head" aria-expanded="false"><span class="n">5</span><b><span data-t="t144">Walkway</span></b><span class="pr"><span data-t="t147">No cost</span></span></button>
-            <div class="ex-body"><div>
-              <div class="mwipe" style="--p:50%"><div class="mw-l" style="background-image:url(img/web/living-today-960.webp);background-size:200% auto;background-position:0% 85%"></div><div class="mw-l mw-a" style="background-image:url(img/web/living-after-960.webp);background-size:200% auto;background-position:0% 85%"></div><span class="mw-lab l"><span data-t="t61">Today</span></span><span class="mw-lab r"><span data-t="t137">After</span></span><div class="mw-line"><span class="mw-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-4 5 4 5M15 7l4 5-4 5"/></svg></span></div><input class="mw-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare"></div>
-              <p class="rf"><span class="tag t-risk"><i></i><span data-t="t145">Risk</span></span><span data-t="t156">Low ottoman in the walkway</span></p>
-              <p class="rf"><span class="tag t-ok"><i></i><span data-t="t146">Fix</span></span><span data-t="t157">Walkway cleared</span></p>
-            </div></div>
-          </li>
-          </ol>
-          <p class="tot"><span data-t="t69">Example prices. Every quote comes from our network, line by line.</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+        </article><article class="beat">
+          <p class="step"><span data-t="t21">02 Asking Helen</span></p>
+          <div class="who"><img data-family="parent" src="avatars/avatar-helen.webp" alt=""><div><b><span data-t="t170">Helen, 81</span></b><span><span data-t="t22">Apple Valley Â· speaks English</span></span></div></div>
+          <p class="quote"><span data-t="t23">"I don't use the front door. I come in through the garage with my groceries."</span></p>
+          <p class="muted" style="margin:0;font-size:16px"><span data-t="t24">Helen spoke with us in English. She asked us to share only the appointment time with Claire.</span></p>
+        </article></div><div class="garage-story" id="garage"><div class="room-comparison" data-room="garage" data-start="100"></div><p class="h-s"><span data-t="t30">Garage entry: a rail from the car to the kitchen door.</span></p><div class="in w-foot"><p><span data-t="t133">Drag to compare</span></p><p><span data-t="t136">The door Helen uses, measured and fixed first. </span><b><span data-t="t50">Garage rail and step</span> <span data-t="p0">$450 to $900</span></b></p></div></div></div></div></section>
   <!-- Follow-through -->
   <section>
     <div class="in">
-      <div class="sec-head"><p class="num"><span data-t="t75">After the work</span></p><h2 class="h-l"><span data-t="t76">Done has two answers.</span></h2></div>
+      <div class="sec-head"><p class="num"><span data-t="t75">After the work</span></p><h2 class="h-l"><span data-t="t76">Does the new rail work for you?</span></h2></div>
       <div class="follow">
         <div class="coord">
-          <div class="who"><img src="avatars/avatar-jo.svg" alt=""><div><b>Jo</b><span><span data-t="t77">Your Everhome coordinator</span></span></div></div>
+          <div class="who"><img src="avatars/avatar-jo.webp" alt=""><div><b>Jo</b><span><span data-t="t77">Your Everhome coordinator</span></span></div></div>
           <p><span data-t="t78">One person owns the job from the first call to the last check. Every open item has a name, a next step and a date.</span></p>
           <div><div class="line"><span><span data-t="t79">Assessor visit</span></span><span><span data-t="t56">Tue 25 Nov</span></span></div><div class="line"><span><span data-t="t80">Work starts</span></span><span><span data-t="t53">Tue 2 Dec</span></span></div><div class="line"><span><span data-t="t81">Re-check visit</span></span><span><span data-t="t57">Fri 12 Dec</span></span></div></div>
         </div>
         <div class="answers">
-          <p class="label"><span data-t="t82">The job is closed only when both say yes</span></p>
-          <div class="ans"><img src="avatars/avatar-luis.svg" alt=""><div><b>Riverbend Access Co.</b><span><span data-t="t83">"Rail installed at the garage steps."</span></span></div><span class="tag t-ok"><i></i><span data-t="t84">Installed</span></span></div>
-          <div class="ans"><img src="avatars/avatar-khadra.svg" alt=""><div><b>Khadra</b><span><span data-t="t85">"The rail stops before the last step."</span></span></div><span class="tag t-risk"><i></i><span data-t="t86">Not yet</span></span></div>
-          <div class="ans"><img src="avatars/avatar-jo.svg" alt=""><div><b>Jo</b><span><span data-t="t87">Calls back the same day. Riverbend extends the rail on Thursday.</span></span></div><span class="tag t-sand"><span data-t="t58">Thu 4 Dec</span></span></div>
-          <div class="ans"><img src="avatars/avatar-khadra.svg" alt=""><div><b>Khadra</b><span><span data-t="t88">"I carry my groceries in by myself again."</span></span></div><span class="tag t-ok"><i></i><span data-t="t89">Closed</span></span></div>
+          <p class="label"><span data-t="t82">The contractor confirms the installation. The resident decides when the job is finished.</span></p>
+          <div class="ans"><img src="avatars/avatar-luis.webp" alt=""><div><b>Riverbend Access Co.</b><span><span data-t="t83">"Rail installed at the garage steps."</span></span></div><span class="tag t-ok"><i></i><span data-t="t84">Installed</span></span></div>
+          <div class="ans"><img data-family="parent" src="avatars/avatar-helen.webp" alt=""><div><b><span data-t="t169">Helen</span></b><span><span data-t="t85">"The rail stops before the last step."</span></span></div><span class="tag t-risk"><i></i><span data-t="t86">Not yet</span></span></div>
+          <div class="ans"><img src="avatars/avatar-jo.webp" alt=""><div><b>Jo</b><span><span data-t="t87">Calls back the same day. Riverbend extends the rail on Thursday.</span></span></div><span class="tag t-sand"><span data-t="t58">Thu 4 Dec</span></span></div>
+          <div class="ans"><img data-family="parent" src="avatars/avatar-helen.webp" alt=""><div><b><span data-t="t169">Helen</span></b><span><span data-t="t88">"I can bring the groceries in on my own again."</span></span></div><span class="tag t-ok"><i></i><span data-t="t89">Closed</span></span></div>
         </div>
       </div>
     </div>
@@ -660,15 +548,23 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     <div class="in">
       <div class="sec-head"><p class="num"><span data-t="t2">Pricing</span></p><h2 class="h-l"><span data-t="t90">One-time prices. No subscriptions.</span></h2></div>
       <div class="prices">
-        <article class="pc"><h3><span data-t="t91">Virtual 3D</span></h3><p class="amt">$199<small><span data-t="t92">one-time</span></small></p><p><span data-t="t93">You scan with your phone, guided step by step. Switch to an assessor visit any time and pay the difference.</span></p><a class="tl pc-go" href="#waitlist" data-wl="family" data-plan="virtual-3d"><span><span data-t="t187">Join With This Plan</span></span></a></article>
-        <article class="pc"><h3><span data-t="t94">In-Person Visit</span></h3><p class="amt">$299<small><span data-t="t92">one-time</span></small></p><p><span data-t="t95">An assessor walks the home room by room and leaves a written plan.</span></p><span class="tag t-sand"><span data-t="t96">$250 for our first 5 families</span></span><a class="tl pc-go" href="#waitlist" data-wl="family" data-plan="in-person"><span><span data-t="t187">Join With This Plan</span></span></a></article>
-        <article class="pc hl"><h3><span data-t="t97">Standard 3D</span></h3><p class="amt">$349<small><span data-t="t92">one-time</span></small></p><p><span data-t="t98">Visit and scan, the home today and after, measurements checked by your assessor, and quotes from our network.</span></p><span class="tag t-ok"><span data-t="t99">Most families choose this</span></span><a class="tl pc-go" href="#waitlist" data-wl="family" data-plan="standard-3d"><span><span data-t="t187">Join With This Plan</span></span></a></article>
-        <article class="pc"><h3><span data-t="t100">Home Plan</span></h3><p class="amt">$599<small><span data-t="t92">one-time</span></small></p><p><span data-t="t101">A 90-minute visit covering every room, and a plan for the next five years as needs change.</span></p><a class="tl pc-go" href="#waitlist" data-wl="family" data-plan="home-plan"><span><span data-t="t187">Join With This Plan</span></span></a></article>
+        <article class="pc"><h3><span data-t="t91">Virtual 3D</span></h3><p class="amt">$199<small><span data-t="t92">one-time</span></small></p><p><span data-t="t93">You scan with your phone, guided step by step. Switch to an assessor visit any time and pay the difference.</span></p><a class="tl pc-go" href="#waitlist" data-wl="family" data-plan="virtual-3d"><span><span data-t="t186">Join With This Plan</span></span></a></article>
+        <article class="pc"><h3><span data-t="t94">In-Person Visit</span></h3><p class="amt">$299<small><span data-t="t92">one-time</span></small></p><p><span data-t="t95">An assessor walks the home room by room and leaves a written plan.</span></p><span class="tag t-sand"><span data-t="t96">$250 for our first 5 families</span></span><a class="tl pc-go" href="#waitlist" data-wl="family" data-plan="in-person"><span><span data-t="t186">Join With This Plan</span></span></a></article>
+        <article class="pc hl"><h3><span data-t="t97">Standard 3D</span></h3><p class="amt">$349<small><span data-t="t92">one-time</span></small></p><p><span data-t="t98">Visit and scan, the home today and after, measurements checked by your assessor, and quotes from our network.</span></p><span class="tag t-ok"><span data-t="t99">Most families choose this</span></span><a class="tl pc-go" href="#waitlist" data-wl="family" data-plan="standard-3d"><span><span data-t="t186">Join With This Plan</span></span></a></article>
+        <article class="pc"><h3><span data-t="t100">Home Plan</span></h3><p class="amt">$599<small><span data-t="t92">one-time</span></small></p><p><span data-t="t101">A 90-minute visit covering every room, and a plan for the next five years as needs change.</span></p><a class="tl pc-go" href="#waitlist" data-wl="family" data-plan="home-plan"><span><span data-t="t186">Join With This Plan</span></span></a></article>
       </div>
       <ul class="extras"><li><b>+$99</b><span data-t="t102"> one-time for a second person in the same home</span></li><li><b>$75</b><span data-t="t103"> one-time re-check after the work</span></li><li><span data-t="t104">Contractors in our network never add a fee to your quote</span></li></ul>
-      <div class="actions" style="margin-top:40px"><a class="btn btn-p" href="#waitlist" data-wl="family"><span><span data-t="t185">Join the Waitlist</span></span></a><span class="muted" style="font-size:16px"><span><span data-t="t186">Visits start in Minnesota in spring. Join now and we will call you first.</span></span></span></div>
+      <div class="actions" style="margin-top:40px"><a class="btn btn-p" href="#waitlist" data-wl="family"><span><span data-t="t184">Join the Waitlist</span></span></a><span class="muted" style="font-size:16px"><span><span data-t="t185">Visits start in Minnesota in spring. Join now and we will call you first.</span></span></span></div>
     </div>
   </section>
+
+  <div class="langs">
+    <div class="in">
+      <div class="lsw big" role="group" aria-label="Language"><button data-l="en" aria-pressed="true"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg><span>English</span></button><button data-l="es" aria-pressed="false" lang="es"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg><span>EspaÃ±ol</span></button><button data-l="so" aria-pressed="false" lang="so"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg><span>Soomaali</span></button></div>
+      <p class="muted" style="margin:0;font-size:16px"><span data-t="t11">Call or text us in your language: </span><b style="color:var(--ink)">651-555-0142</b></p>
+    </div>
+  </div>
+
 
   <!-- Promises -->
   <section>
@@ -703,11 +599,11 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
   </section>
 </main>
 
-<footer>
+<footer id="footer">
   <div class="in">
     <div class="foot-top">
       <div style="display:grid;gap:14px"><a class="brand" href="#top"><img src="img/everhome-mark-ink.svg" alt="">Everhome</a><p class="muted" style="margin:0;font-size:16px"><span data-t="t128">For families across Minnesota.</span></p>
-        <ul class="flags sm" aria-label="Languages"><li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="United States flag"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg></li><li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Somali flag"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg></li><li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Spanish flag"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg></li></ul></div>
+        <div class="footer-marks"><ul class="flags sm" aria-label="Languages"><li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="United States flag"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.31" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg></li><li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Somali flag"><rect width="30" height="20" fill="#4189dd"/><polygon fill="#fff" points="15,5 16.21,8.73 20.14,8.73 16.96,11.04 18.17,14.77 15,12.46 11.83,14.77 13.04,11.04 9.86,8.73 13.79,8.73"/></svg></li><li><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Spanish flag"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg></li></ul><img src="img/minnesota.svg" width="30" height="30" alt="Minnesota"></div></div>
       <nav aria-label="Footer"><a href="#how"><span data-t="t0">How It Works</span></a><a href="#story"><span data-t="t1">A Real Example</span></a><a href="#pricing"><span data-t="t2">Pricing</span></a><a href="#pros"><span data-t="t3">For Contractors</span></a></nav>
     </div>
     <p class="signoff"><span data-t="t129">More years at home.</span></p>
@@ -718,162 +614,162 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
 <dialog id="wl" aria-labelledby="wl-title">
   <div class="wl-in">
     <div class="wl-head">
-      <div><p class="label"><span><span data-t="t188">Waitlist</span></span></p><h2 id="wl-title" class="h-m" tabindex="-1" autofocus><span><span data-t="t189">Be first when we open in your area.</span></span></h2></div>
+      <div><p class="label"><span><span data-t="t187">Waitlist</span></span></p><h2 id="wl-title" class="h-m" tabindex="-1" autofocus><span><span data-t="t188">Be first when we open in your area.</span></span></h2></div>
       <button class="wl-x" type="button" aria-label="Close" data-close><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4 16 16 M16 4 4 16" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button>
     </div>
     <div class="wl-tabs" role="tablist">
-      <button role="tab" data-tab="family"><span><span data-t="t190">Families</span></span></button><button role="tab" data-tab="contractor"><span><span data-t="t191">Contractors</span></span></button><button role="tab" data-tab="partner"><span><span data-t="t192">Partners</span></span></button>
+      <button role="tab" data-tab="family"><span><span data-t="t189">Families</span></span></button><button role="tab" data-tab="contractor"><span><span data-t="t190">Contractors</span></span></button><button role="tab" data-tab="partner"><span><span data-t="t191">Partners</span></span></button>
     </div>
-    <p class="wl-was" hidden><span><span data-t="t193">You are already on the list. Change anything and save again.</span></span></p>
+    <p class="wl-was" hidden><span><span data-t="t192">You are already on the list. Change anything and save again.</span></span></p>
     <div class="wl-body">
         <form class="wl-form" data-kind="family" novalidate>
-          <fieldset><legend><span><span data-t="t194">About you</span></span></legend>
+          <fieldset><legend><span><span data-t="t193">About you</span></span></legend>
             <div class="f2">
-              <label class="fld"><span class="fl"><span><span data-t="t195">Your full name</span></span></span><input name="name" required autocomplete="name"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t196">Phone</span></span></span><input name="phone" type="tel" required autocomplete="tel"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t194">Your full name</span></span></span><input name="name" required autocomplete="name"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t195">Phone</span></span></span><input name="phone" type="tel" required autocomplete="tel"></label>
             </div>
-            <label class="fld"><span class="fl"><span><span data-t="t197">Email</span></span> <em><span><span data-t="t198">optional</span></span></em></span><input name="email" type="email" autocomplete="email"></label>
-            <div class="fld"><span class="fl"><span><span data-t="t199">Who is the visit for?</span></span></span>
-              <div class="chips"><label><input type="radio" name="for" value="Myself" required><span><span><span data-t="t200">Myself</span></span></span></label><label><input type="radio" name="for" value="A parent or relative"><span><span><span data-t="t201">A parent or relative</span></span></span></label><label><input type="radio" name="for" value="Someone I care for"><span><span><span data-t="t202">Someone I care for</span></span></span></label></div></div>
-            <label class="fld"><span class="fl"><span><span data-t="t203">Their first name</span></span> <em><span><span data-t="t198">optional</span></span></em></span><input name="residentName"></label>
+            <label class="fld"><span class="fl"><span><span data-t="t196">Email</span></span> <em><span><span data-t="t197">optional</span></span></em></span><input name="email" type="email" autocomplete="email"></label>
+            <div class="fld"><span class="fl"><span><span data-t="t198">Who is the visit for?</span></span></span>
+              <div class="chips"><label><input type="radio" name="for" value="Myself" required><span><span><span data-t="t199">Myself</span></span></span></label><label><input type="radio" name="for" value="A parent or relative"><span><span><span data-t="t200">A parent or relative</span></span></span></label><label><input type="radio" name="for" value="Someone I care for"><span><span><span data-t="t201">Someone I care for</span></span></span></label></div></div>
+            <label class="fld"><span class="fl"><span><span data-t="t202">Their first name</span></span> <em><span><span data-t="t197">optional</span></span></em></span><input name="residentName"></label>
           </fieldset>
-          <fieldset><legend><span><span data-t="t204">Where is the home?</span></span></legend>
-            <label class="fld"><span class="fl"><span><span data-t="t205">Street address</span></span> <em><span><span data-t="t198">optional</span></span></em></span><input name="street" autocomplete="street-address"></label>
+          <fieldset><legend><span><span data-t="t203">Where is the home?</span></span></legend>
+            <label class="fld"><span class="fl"><span><span data-t="t204">Street address</span></span> <em><span><span data-t="t197">optional</span></span></em></span><input name="street" autocomplete="street-address"></label>
             <div class="f3">
-              <label class="fld"><span class="fl"><span><span data-t="t206">City</span></span></span><input name="city" required autocomplete="address-level2"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t207">State</span></span></span><input name="state" value="MN" required maxlength="2" autocomplete="address-level1"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t208">ZIP code</span></span></span><input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t205">City</span></span></span><input name="city" required autocomplete="address-level2"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t206">State</span></span></span><input name="state" value="MN" required maxlength="2" autocomplete="address-level1"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t207">ZIP code</span></span></span><input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
             </div>
-            <p class="hint" data-zip-note hidden><span><span data-t="t209">We are starting in Minnesota. We will keep your place and tell you when we reach your area.</span></span></p>
-            <div class="fld"><span class="fl"><span><span data-t="t210">Home type</span></span></span>
-              <div class="chips"><label><input type="radio" name="homeType" value="House"><span><span><span data-t="t211">House</span></span></span></label><label><input type="radio" name="homeType" value="Townhome"><span><span><span data-t="t212">Townhome</span></span></span></label><label><input type="radio" name="homeType" value="Apartment or condo"><span><span><span data-t="t213">Apartment or condo</span></span></span></label><label><input type="radio" name="homeType" value="Mobile home"><span><span><span data-t="t214">Mobile home</span></span></span></label></div></div>
-            <div class="fld"><span class="fl"><span><span data-t="t215">Own or rent?</span></span></span>
-              <div class="chips"><label><input type="radio" name="tenure" value="Own"><span><span><span data-t="t216">Own</span></span></span></label><label><input type="radio" name="tenure" value="Rent"><span><span><span data-t="t217">Rent</span></span></span></label></div></div>
+            <p class="hint" data-zip-note hidden><span><span data-t="t208">We are starting in Minnesota. We will keep your place and tell you when we reach your area.</span></span></p>
+            <div class="fld"><span class="fl"><span><span data-t="t209">Home type</span></span></span>
+              <div class="chips"><label><input type="radio" name="homeType" value="House"><span><span><span data-t="t210">House</span></span></span></label><label><input type="radio" name="homeType" value="Townhome"><span><span><span data-t="t211">Townhome</span></span></span></label><label><input type="radio" name="homeType" value="Apartment or condo"><span><span><span data-t="t212">Apartment or condo</span></span></span></label><label><input type="radio" name="homeType" value="Mobile home"><span><span><span data-t="t213">Mobile home</span></span></span></label></div></div>
+            <div class="fld"><span class="fl"><span><span data-t="t214">Own or rent?</span></span></span>
+              <div class="chips"><label><input type="radio" name="tenure" value="Own"><span><span><span data-t="t215">Own</span></span></span></label><label><input type="radio" name="tenure" value="Rent"><span><span><span data-t="t216">Rent</span></span></span></label></div></div>
           </fieldset>
-          <fieldset><legend><span><span data-t="t218">Preferred plan</span></span></legend>
+          <fieldset><legend><span><span data-t="t217">Preferred plan</span></span></legend>
             <div class="plans">
               <label><input type="radio" name="plan" value="virtual-3d" required><span><b><span data-t="t91">Virtual 3D</span></b><i>$199</i></span></label>
               <label><input type="radio" name="plan" value="in-person"><span><b><span data-t="t94">In-Person Visit</span></b><i>$299</i></span></label>
               <label><input type="radio" name="plan" value="standard-3d"><span><b><span data-t="t97">Standard 3D</span></b><i>$349</i></span></label>
               <label><input type="radio" name="plan" value="home-plan"><span><b><span data-t="t100">Home Plan</span></b><i>$599</i></span></label>
-              <label><input type="radio" name="plan" value="not-sure"><span><b><span><span data-t="t219">Not sure yet</span></span></b><i><span><span data-t="t220">We will help you choose</span></span></i></span></label>
+              <label><input type="radio" name="plan" value="not-sure"><span><b><span><span data-t="t218">Not sure yet</span></span></b><i><span><span data-t="t219">We will help you choose</span></span></i></span></label>
             </div>
           </fieldset>
-          <fieldset><legend><span><span data-t="t221">How should we reach you?</span></span></legend>
-            <div class="fld"><span class="fl"><span><span data-t="t222">Language</span></span></span>
+          <fieldset><legend><span><span data-t="t220">How should we reach you?</span></span></legend>
+            <div class="fld"><span class="fl"><span><span data-t="t221">Language</span></span></span>
               <div class="chips"><label><input type="radio" name="language" value="English"><span>English</span></label><label><input type="radio" name="language" value="Spanish"><span>Español</span></label><label><input type="radio" name="language" value="Somali"><span>Soomaali</span></label></div></div>
-            <div class="fld"><span class="fl"><span><span data-t="t223">Best way</span></span></span>
-              <div class="chips"><label><input type="radio" name="contactBy" value="Call" checked><span><span><span data-t="t224">Call</span></span></span></label><label><input type="radio" name="contactBy" value="Text"><span><span><span data-t="t225">Text</span></span></span></label><label><input type="radio" name="contactBy" value="Email"><span><span><span data-t="t197">Email</span></span></span></label></div></div>
-            <label class="fld"><span class="fl"><span><span data-t="t226">What is hardest at home right now?</span></span> <em><span><span data-t="t198">optional</span></span></em></span><textarea name="notes" rows="3"></textarea></label>
-            <div class="fld"><span class="fl"><span><span data-t="t227">How did you hear about us?</span></span> <em><span><span data-t="t198">optional</span></span></em></span>
-              <div class="chips"><label><input type="radio" name="heard" value="Friend or family"><span><span><span data-t="t228">Friend or family</span></span></span></label><label><input type="radio" name="heard" value="Community or faith group"><span><span><span data-t="t229">Community or faith group</span></span></span></label><label><input type="radio" name="heard" value="Care provider"><span><span><span data-t="t230">Care provider</span></span></span></label><label><input type="radio" name="heard" value="Online"><span><span><span data-t="t231">Online</span></span></span></label></div></div>
+            <div class="fld"><span class="fl"><span><span data-t="t222">Best way</span></span></span>
+              <div class="chips"><label><input type="radio" name="contactBy" value="Call" checked><span><span><span data-t="t223">Call</span></span></span></label><label><input type="radio" name="contactBy" value="Text"><span><span><span data-t="t224">Text</span></span></span></label><label><input type="radio" name="contactBy" value="Email"><span><span><span data-t="t196">Email</span></span></span></label></div></div>
+            <label class="fld"><span class="fl"><span><span data-t="t225">What is hardest at home right now?</span></span> <em><span><span data-t="t197">optional</span></span></em></span><textarea name="notes" rows="3"></textarea></label>
+            <div class="fld"><span class="fl"><span><span data-t="t226">How did you hear about us?</span></span> <em><span><span data-t="t197">optional</span></span></em></span>
+              <div class="chips"><label><input type="radio" name="heard" value="Friend or family"><span><span><span data-t="t227">Friend or family</span></span></span></label><label><input type="radio" name="heard" value="Community or faith group"><span><span><span data-t="t228">Community or faith group</span></span></span></label><label><input type="radio" name="heard" value="Care provider"><span><span><span data-t="t229">Care provider</span></span></span></label><label><input type="radio" name="heard" value="Online"><span><span><span data-t="t230">Online</span></span></span></label></div></div>
           </fieldset>
-          <label class="agree"><input type="checkbox" name="consent" value="yes" required><span><span><span data-t="t232">Everhome may contact me about the waitlist. If I joined for someone else, they know and agree.</span></span></span></label>
-          <div class="wl-foot"><button class="btn btn-p" type="submit"><span><span data-t="t185">Join the Waitlist</span></span></button><p class="muted"><span><span data-t="t233">No payment now. We call you before anything is booked.</span></span></p></div>
+          <label class="agree"><input type="checkbox" name="consent" value="yes" required><span><span><span data-t="t231">Everhome may contact me about the waitlist. If I joined for someone else, they know and agree.</span></span></span></label>
+          <div class="wl-foot"><button class="btn btn-p" type="submit"><span><span data-t="t184">Join the Waitlist</span></span></button><p class="muted"><span><span data-t="t232">No payment now. We call you before anything is booked.</span></span></p></div>
           <p class="wl-err" role="alert" hidden></p>
         </form>
         <form class="wl-form" data-kind="contractor" novalidate>
-          <fieldset><legend><span><span data-t="t234">Your business</span></span></legend>
+          <fieldset><legend><span><span data-t="t233">Your business</span></span></legend>
             <div class="f2">
-              <label class="fld"><span class="fl"><span><span data-t="t195">Your full name</span></span></span><input name="name" required autocomplete="name"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t235">Business name</span></span></span><input name="business" required autocomplete="organization"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t194">Your full name</span></span></span><input name="name" required autocomplete="name"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t234">Business name</span></span></span><input name="business" required autocomplete="organization"></label>
             </div>
             <div class="f2">
-              <label class="fld"><span class="fl"><span><span data-t="t196">Phone</span></span></span><input name="phone" type="tel" required autocomplete="tel"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t197">Email</span></span></span><input name="email" type="email" required autocomplete="email"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t195">Phone</span></span></span><input name="phone" type="tel" required autocomplete="tel"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t196">Email</span></span></span><input name="email" type="email" required autocomplete="email"></label>
             </div>
-            <label class="fld"><span class="fl"><span><span data-t="t236">Website</span></span> <em><span><span data-t="t198">optional</span></span></em></span><input name="website" type="url" placeholder="https://"></label>
+            <label class="fld"><span class="fl"><span><span data-t="t235">Website</span></span> <em><span><span data-t="t197">optional</span></span></em></span><input name="website" type="url" placeholder="https://"></label>
             <div class="f3">
-              <label class="fld"><span class="fl"><span><span data-t="t206">City</span></span></span><input name="city" required autocomplete="address-level2"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t207">State</span></span></span><input name="state" value="MN" required maxlength="2"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t208">ZIP code</span></span></span><input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t205">City</span></span></span><input name="city" required autocomplete="address-level2"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t206">State</span></span></span><input name="state" value="MN" required maxlength="2"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t207">ZIP code</span></span></span><input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
             </div>
-            <label class="fld"><span class="fl"><span><span data-t="t237">Where you work</span></span></span><input name="serviceArea" required placeholder="Dakota County, south Minneapolis, or 25 miles from my ZIP"></label>
+            <label class="fld"><span class="fl"><span><span data-t="t236">Where you work</span></span></span><input name="serviceArea" required placeholder="Dakota County, south Minneapolis, or 25 miles from my ZIP"></label>
           </fieldset>
-          <fieldset><legend><span><span data-t="t238">Trades and experience</span></span></legend>
-            <div class="fld"><span class="fl"><span><span data-t="t239">What you do</span></span> <em><span><span data-t="t240">choose all that apply</span></span></em></span>
-              <div class="chips"><label><input type="checkbox" name="trades" value="General contracting"><span><span><span data-t="t241">General contracting</span></span></span></label><label><input type="checkbox" name="trades" value="Remodeling"><span><span><span data-t="t242">Remodeling</span></span></span></label><label><input type="checkbox" name="trades" value="Carpentry and rails"><span><span><span data-t="t243">Carpentry and rails</span></span></span></label><label><input type="checkbox" name="trades" value="Grab bars and accessibility"><span><span><span data-t="t244">Grab bars and accessibility</span></span></span></label><label><input type="checkbox" name="trades" value="Ramps and steps"><span><span><span data-t="t245">Ramps and steps</span></span></span></label><label><input type="checkbox" name="trades" value="Bathroom conversions"><span><span><span data-t="t246">Bathroom conversions</span></span></span></label><label><input type="checkbox" name="trades" value="Electrical and lighting"><span><span><span data-t="t247">Electrical and lighting</span></span></span></label><label><input type="checkbox" name="trades" value="Plumbing"><span><span><span data-t="t248">Plumbing</span></span></span></label><label><input type="checkbox" name="trades" value="Flooring"><span><span><span data-t="t249">Flooring</span></span></span></label><label><input type="checkbox" name="trades" value="Handyman"><span><span><span data-t="t250">Handyman</span></span></span></label></div></div>
+          <fieldset><legend><span><span data-t="t237">Trades and experience</span></span></legend>
+            <div class="fld"><span class="fl"><span><span data-t="t238">What you do</span></span> <em><span><span data-t="t239">choose all that apply</span></span></em></span>
+              <div class="chips"><label><input type="checkbox" name="trades" value="General contracting"><span><span><span data-t="t240">General contracting</span></span></span></label><label><input type="checkbox" name="trades" value="Remodeling"><span><span><span data-t="t241">Remodeling</span></span></span></label><label><input type="checkbox" name="trades" value="Carpentry and rails"><span><span><span data-t="t242">Carpentry and rails</span></span></span></label><label><input type="checkbox" name="trades" value="Grab bars and accessibility"><span><span><span data-t="t243">Grab bars and accessibility</span></span></span></label><label><input type="checkbox" name="trades" value="Ramps and steps"><span><span><span data-t="t244">Ramps and steps</span></span></span></label><label><input type="checkbox" name="trades" value="Bathroom conversions"><span><span><span data-t="t245">Bathroom conversions</span></span></span></label><label><input type="checkbox" name="trades" value="Electrical and lighting"><span><span><span data-t="t246">Electrical and lighting</span></span></span></label><label><input type="checkbox" name="trades" value="Plumbing"><span><span><span data-t="t247">Plumbing</span></span></span></label><label><input type="checkbox" name="trades" value="Flooring"><span><span><span data-t="t248">Flooring</span></span></span></label><label><input type="checkbox" name="trades" value="Handyman"><span><span><span data-t="t249">Handyman</span></span></span></label></div></div>
             <div class="f2">
-              <label class="fld"><span class="fl"><span><span data-t="t251">Years in the trade</span></span></span><input name="years" type="number" min="0" max="70" required inputmode="numeric"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t252">People on your crew</span></span></span><input name="crew" type="number" min="1" max="500" inputmode="numeric"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t250">Years in the trade</span></span></span><input name="years" type="number" min="0" max="70" required inputmode="numeric"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t251">People on your crew</span></span></span><input name="crew" type="number" min="1" max="500" inputmode="numeric"></label>
             </div>
-            <div class="fld"><span class="fl"><span><span data-t="t253">Languages your crew speaks</span></span></span>
-              <div class="chips"><label><input type="checkbox" name="languages" value="English"><span>English</span></label><label><input type="checkbox" name="languages" value="Spanish"><span>Español</span></label><label><input type="checkbox" name="languages" value="Somali"><span>Soomaali</span></label><label><input type="checkbox" name="languages" value="Other"><span><span><span data-t="t254">Other</span></span></span></label></div></div>
+            <div class="fld"><span class="fl"><span><span data-t="t252">Languages your crew speaks</span></span></span>
+              <div class="chips"><label><input type="checkbox" name="languages" value="English"><span>English</span></label><label><input type="checkbox" name="languages" value="Spanish"><span>Español</span></label><label><input type="checkbox" name="languages" value="Somali"><span>Soomaali</span></label><label><input type="checkbox" name="languages" value="Other"><span><span><span data-t="t253">Other</span></span></span></label></div></div>
           </fieldset>
-          <fieldset><legend><span><span data-t="t255">Licenses and insurance</span></span></legend>
-            <div class="fld"><span class="fl"><span><span data-t="t256">Minnesota licenses you hold</span></span> <em><span><span data-t="t240">choose all that apply</span></span></em></span>
-              <div class="chips"><label><input type="checkbox" name="licenses" value="Residential building contractor"><span><span><span data-t="t257">Residential building contractor</span></span></span></label><label><input type="checkbox" name="licenses" value="Residential remodeler"><span><span><span data-t="t258">Residential remodeler</span></span></span></label><label><input type="checkbox" name="licenses" value="Electrical"><span><span><span data-t="t259">Electrical</span></span></span></label><label><input type="checkbox" name="licenses" value="Plumbing"><span><span><span data-t="t248">Plumbing</span></span></span></label><label><input type="checkbox" name="licenses" value="None needed for my work"><span><span><span data-t="t260">None needed for my work</span></span></span></label></div></div>
-            <label class="fld"><span class="fl"><span><span data-t="t261">License numbers</span></span></span><input name="licenseNumbers" placeholder="BC000000"></label>
-            <p class="hint"><span><span data-t="t262">We check every license with the Minnesota Department of Labor and Industry before your first job.</span></span></p>
+          <fieldset><legend><span><span data-t="t254">Licenses and insurance</span></span></legend>
+            <div class="fld"><span class="fl"><span><span data-t="t255">Minnesota licenses you hold</span></span> <em><span><span data-t="t239">choose all that apply</span></span></em></span>
+              <div class="chips"><label><input type="checkbox" name="licenses" value="Residential building contractor"><span><span><span data-t="t256">Residential building contractor</span></span></span></label><label><input type="checkbox" name="licenses" value="Residential remodeler"><span><span><span data-t="t257">Residential remodeler</span></span></span></label><label><input type="checkbox" name="licenses" value="Electrical"><span><span><span data-t="t258">Electrical</span></span></span></label><label><input type="checkbox" name="licenses" value="Plumbing"><span><span><span data-t="t247">Plumbing</span></span></span></label><label><input type="checkbox" name="licenses" value="None needed for my work"><span><span><span data-t="t259">None needed for my work</span></span></span></label></div></div>
+            <label class="fld"><span class="fl"><span><span data-t="t260">License numbers</span></span></span><input name="licenseNumbers" placeholder="BC000000"></label>
+            <p class="hint"><span><span data-t="t261">We check every license with the Minnesota Department of Labor and Industry before your first job.</span></span></p>
             <div class="f2">
-              <div class="fld"><span class="fl"><span><span data-t="t263">General liability insurance</span></span></span>
-                <div class="chips"><label><input type="radio" name="liability" value="Yes" required><span><span><span data-t="t264">Yes</span></span></span></label><label><input type="radio" name="liability" value="No"><span><span><span data-t="t265">No</span></span></span></label></div></div>
-              <div class="fld"><span class="fl"><span><span data-t="t266">Workers' compensation</span></span></span>
-                <div class="chips"><label><input type="radio" name="workersComp" value="Yes"><span><span><span data-t="t264">Yes</span></span></span></label><label><input type="radio" name="workersComp" value="Exempt, no employees"><span><span><span data-t="t267">Exempt, no employees</span></span></span></label><label><input type="radio" name="workersComp" value="No"><span><span><span data-t="t265">No</span></span></span></label></div></div>
+              <div class="fld"><span class="fl"><span><span data-t="t262">General liability insurance</span></span></span>
+                <div class="chips"><label><input type="radio" name="liability" value="Yes" required><span><span><span data-t="t263">Yes</span></span></span></label><label><input type="radio" name="liability" value="No"><span><span><span data-t="t264">No</span></span></span></label></div></div>
+              <div class="fld"><span class="fl"><span><span data-t="t265">Workers' compensation</span></span></span>
+                <div class="chips"><label><input type="radio" name="workersComp" value="Yes"><span><span><span data-t="t263">Yes</span></span></span></label><label><input type="radio" name="workersComp" value="Exempt, no employees"><span><span><span data-t="t266">Exempt, no employees</span></span></span></label><label><input type="radio" name="workersComp" value="No"><span><span><span data-t="t264">No</span></span></span></label></div></div>
             </div>
             <div class="f2">
-              <div class="fld"><span class="fl"><span><span data-t="t268">Lead-safe certified (EPA RRP)</span></span></span>
-                <div class="chips"><label><input type="radio" name="leadSafe" value="Yes"><span><span><span data-t="t264">Yes</span></span></span></label><label><input type="radio" name="leadSafe" value="In progress"><span><span><span data-t="t269">In progress</span></span></span></label><label><input type="radio" name="leadSafe" value="No"><span><span><span data-t="t265">No</span></span></span></label></div></div>
-              <div class="fld"><span class="fl"><span><span data-t="t270">Aging-in-place training (CAPS)</span></span></span>
-                <div class="chips"><label><input type="radio" name="caps" value="Yes"><span><span><span data-t="t264">Yes</span></span></span></label><label><input type="radio" name="caps" value="No"><span><span><span data-t="t265">No</span></span></span></label></div></div>
+              <div class="fld"><span class="fl"><span><span data-t="t267">Lead-safe certified (EPA RRP)</span></span></span>
+                <div class="chips"><label><input type="radio" name="leadSafe" value="Yes"><span><span><span data-t="t263">Yes</span></span></span></label><label><input type="radio" name="leadSafe" value="In progress"><span><span><span data-t="t268">In progress</span></span></span></label><label><input type="radio" name="leadSafe" value="No"><span><span><span data-t="t264">No</span></span></span></label></div></div>
+              <div class="fld"><span class="fl"><span><span data-t="t269">Aging-in-place training (CAPS)</span></span></span>
+                <div class="chips"><label><input type="radio" name="caps" value="Yes"><span><span><span data-t="t263">Yes</span></span></span></label><label><input type="radio" name="caps" value="No"><span><span><span data-t="t264">No</span></span></span></label></div></div>
             </div>
-            <div class="fld"><span class="fl"><span><span data-t="t271">Background checks for everyone who enters a home</span></span></span>
-              <div class="chips"><label><input type="radio" name="backgroundChecks" value="Already done"><span><span><span data-t="t272">Already done</span></span></span></label><label><input type="radio" name="backgroundChecks" value="Willing to do them"><span><span><span data-t="t273">Willing to do them</span></span></span></label><label><input type="radio" name="backgroundChecks" value="No"><span><span><span data-t="t265">No</span></span></span></label></div></div>
+            <div class="fld"><span class="fl"><span><span data-t="t270">Background checks for everyone who enters a home</span></span></span>
+              <div class="chips"><label><input type="radio" name="backgroundChecks" value="Already done"><span><span><span data-t="t271">Already done</span></span></span></label><label><input type="radio" name="backgroundChecks" value="Willing to do them"><span><span><span data-t="t272">Willing to do them</span></span></span></label><label><input type="radio" name="backgroundChecks" value="No"><span><span><span data-t="t264">No</span></span></span></label></div></div>
           </fieldset>
-          <fieldset><legend><span><span data-t="t274">Working with Everhome</span></span></legend>
-            <div class="fld"><span class="fl"><span><span data-t="t275">Preferred network fee</span></span></span>
+          <fieldset><legend><span><span data-t="t273">Working with Everhome</span></span></legend>
+            <div class="fld"><span class="fl"><span><span data-t="t274">Preferred network fee</span></span></span>
               <div class="plans">
-                <label><input type="radio" name="feePlan" value="percent" required><span><b><span><span data-t="t276">10 to 12% of work you win</span></span></b><i><span><span data-t="t277">Nothing when you don't win</span></span></i></span></label>
-                <label><input type="radio" name="feePlan" value="flat"><span><b><span><span data-t="t278">Flat fee per job</span></span></b><i><span><span data-t="t279">The same on every job you win</span></span></i></span></label>
-                <label><input type="radio" name="feePlan" value="not-sure"><span><b><span><span data-t="t219">Not sure yet</span></span></b><i><span><span data-t="t280">Let's talk it through</span></span></i></span></label>
+                <label><input type="radio" name="feePlan" value="percent" required><span><b><span><span data-t="t275">10 to 12% of work you win</span></span></b><i><span><span data-t="t276">Nothing when you don't win</span></span></i></span></label>
+                <label><input type="radio" name="feePlan" value="flat"><span><b><span><span data-t="t277">Flat fee per job</span></span></b><i><span><span data-t="t278">The same on every job you win</span></span></i></span></label>
+                <label><input type="radio" name="feePlan" value="not-sure"><span><b><span><span data-t="t218">Not sure yet</span></span></b><i><span><span data-t="t279">Let's talk it through</span></span></i></span></label>
               </div></div>
-            <div class="fld"><span class="fl"><span><span data-t="t281">How soon can you usually start a small job?</span></span></span>
-              <div class="chips"><label><input type="radio" name="leadTime" value="Within a week"><span><span><span data-t="t282">Within a week</span></span></span></label><label><input type="radio" name="leadTime" value="Two to three weeks"><span><span><span data-t="t283">Two to three weeks</span></span></span></label><label><input type="radio" name="leadTime" value="A month or more"><span><span><span data-t="t284">A month or more</span></span></span></label></div></div>
-            <div class="fld"><span class="fl"><span><span data-t="t285">Warranty on your work</span></span></span>
-              <div class="chips"><label><input type="radio" name="warranty" value="1 year"><span><span><span data-t="t286">1 year</span></span></span></label><label><input type="radio" name="warranty" value="2 years or more"><span><span><span data-t="t287">2 years or more</span></span></span></label><label><input type="radio" name="warranty" value="Depends on the job"><span><span><span data-t="t288">Depends on the job</span></span></span></label></div></div>
-            <label class="fld"><span class="fl"><span><span data-t="t289">Anything else we should know?</span></span> <em><span><span data-t="t198">optional</span></span></em></span><textarea name="notes" rows="3"></textarea></label>
+            <div class="fld"><span class="fl"><span><span data-t="t280">How soon can you usually start a small job?</span></span></span>
+              <div class="chips"><label><input type="radio" name="leadTime" value="Within a week"><span><span><span data-t="t281">Within a week</span></span></span></label><label><input type="radio" name="leadTime" value="Two to three weeks"><span><span><span data-t="t282">Two to three weeks</span></span></span></label><label><input type="radio" name="leadTime" value="A month or more"><span><span><span data-t="t283">A month or more</span></span></span></label></div></div>
+            <div class="fld"><span class="fl"><span><span data-t="t284">Warranty on your work</span></span></span>
+              <div class="chips"><label><input type="radio" name="warranty" value="1 year"><span><span><span data-t="t285">1 year</span></span></span></label><label><input type="radio" name="warranty" value="2 years or more"><span><span><span data-t="t286">2 years or more</span></span></span></label><label><input type="radio" name="warranty" value="Depends on the job"><span><span><span data-t="t287">Depends on the job</span></span></span></label></div></div>
+            <label class="fld"><span class="fl"><span><span data-t="t288">Anything else we should know?</span></span> <em><span><span data-t="t197">optional</span></span></em></span><textarea name="notes" rows="3"></textarea></label>
           </fieldset>
-          <label class="agree"><input type="checkbox" name="consent" value="yes" required><span><span><span data-t="t290">Everhome may contact me and verify my licenses, insurance and references.</span></span></span></label>
-          <div class="wl-foot"><button class="btn btn-p" type="submit"><span><span data-t="t185">Join the Waitlist</span></span></button><p class="muted"><span><span data-t="t291">We ask for documents and two references after a first call.</span></span></p></div>
+          <label class="agree"><input type="checkbox" name="consent" value="yes" required><span><span><span data-t="t289">Everhome may contact me and verify my licenses, insurance and references.</span></span></span></label>
+          <div class="wl-foot"><button class="btn btn-p" type="submit"><span><span data-t="t184">Join the Waitlist</span></span></button><p class="muted"><span><span data-t="t290">We ask for documents and two references after a first call.</span></span></p></div>
           <p class="wl-err" role="alert" hidden></p>
         </form>
         <form class="wl-form" data-kind="partner" novalidate>
-          <fieldset><legend><span><span data-t="t292">Your organization</span></span></legend>
+          <fieldset><legend><span><span data-t="t291">Your organization</span></span></legend>
             <div class="f2">
-              <label class="fld"><span class="fl"><span><span data-t="t195">Your full name</span></span></span><input name="name" required autocomplete="name"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t293">Your role</span></span></span><input name="role" autocomplete="organization-title"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t194">Your full name</span></span></span><input name="name" required autocomplete="name"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t292">Your role</span></span></span><input name="role" autocomplete="organization-title"></label>
             </div>
-            <label class="fld"><span class="fl"><span><span data-t="t294">Organization name</span></span></span><input name="business" required autocomplete="organization"></label>
-            <div class="fld"><span class="fl"><span><span data-t="t295">Type</span></span></span>
-              <div class="chips"><label><input type="radio" name="orgType" value="Home care agency" required><span><span><span data-t="t296">Home care agency</span></span></span></label><label><input type="radio" name="orgType" value="Senior living"><span><span><span data-t="t297">Senior living</span></span></span></label><label><input type="radio" name="orgType" value="County or nonprofit"><span><span><span data-t="t298">County or nonprofit</span></span></span></label><label><input type="radio" name="orgType" value="Health plan or clinic"><span><span><span data-t="t299">Health plan or clinic</span></span></span></label><label><input type="radio" name="orgType" value="Other"><span><span><span data-t="t254">Other</span></span></span></label></div></div>
+            <label class="fld"><span class="fl"><span><span data-t="t293">Organization name</span></span></span><input name="business" required autocomplete="organization"></label>
+            <div class="fld"><span class="fl"><span><span data-t="t294">Type</span></span></span>
+              <div class="chips"><label><input type="radio" name="orgType" value="Home care agency" required><span><span><span data-t="t295">Home care agency</span></span></span></label><label><input type="radio" name="orgType" value="Senior living"><span><span><span data-t="t296">Senior living</span></span></span></label><label><input type="radio" name="orgType" value="County or nonprofit"><span><span><span data-t="t297">County or nonprofit</span></span></span></label><label><input type="radio" name="orgType" value="Health plan or clinic"><span><span><span data-t="t298">Health plan or clinic</span></span></span></label><label><input type="radio" name="orgType" value="Other"><span><span><span data-t="t253">Other</span></span></span></label></div></div>
             <div class="f2">
-              <label class="fld"><span class="fl"><span><span data-t="t196">Phone</span></span></span><input name="phone" type="tel" required autocomplete="tel"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t197">Email</span></span></span><input name="email" type="email" required autocomplete="email"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t195">Phone</span></span></span><input name="phone" type="tel" required autocomplete="tel"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t196">Email</span></span></span><input name="email" type="email" required autocomplete="email"></label>
             </div>
             <div class="f3">
-              <label class="fld"><span class="fl"><span><span data-t="t206">City</span></span></span><input name="city" required autocomplete="address-level2"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t207">State</span></span></span><input name="state" value="MN" required maxlength="2"></label>
-              <label class="fld"><span class="fl"><span><span data-t="t208">ZIP code</span></span></span><input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t205">City</span></span></span><input name="city" required autocomplete="address-level2"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t206">State</span></span></span><input name="state" value="MN" required maxlength="2"></label>
+              <label class="fld"><span class="fl"><span><span data-t="t207">ZIP code</span></span></span><input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
             </div>
-            <label class="fld"><span class="fl"><span><span data-t="t300">Homes you could refer each month</span></span></span><input name="volume" type="number" min="0" inputmode="numeric"></label>
+            <label class="fld"><span class="fl"><span><span data-t="t299">Homes you could refer each month</span></span></span><input name="volume" type="number" min="0" inputmode="numeric"></label>
           </fieldset>
-          <fieldset><legend><span><span data-t="t218">Preferred plan</span></span></legend>
+          <fieldset><legend><span><span data-t="t217">Preferred plan</span></span></legend>
             <div class="plans">
-              <label><input type="radio" name="plan" value="partner-listing" required><span><b><span data-t="t126">Monthly partner listing</span></b><i><span><span data-t="t301">A set monthly price for all your clients</span></span></i></span></label>
-              <label><input type="radio" name="plan" value="per-home"><span><b><span><span data-t="t302">Pay per home</span></span></b><i><span><span data-t="t303">Family plan prices, billed to you</span></span></i></span></label>
-              <label><input type="radio" name="plan" value="not-sure"><span><b><span><span data-t="t219">Not sure yet</span></span></b><i><span><span data-t="t280">Let's talk it through</span></span></i></span></label>
+              <label><input type="radio" name="plan" value="partner-listing" required><span><b><span data-t="t126">Monthly partner listing</span></b><i><span><span data-t="t300">A set monthly price for all your clients</span></span></i></span></label>
+              <label><input type="radio" name="plan" value="per-home"><span><b><span><span data-t="t301">Pay per home</span></span></b><i><span><span data-t="t302">Family plan prices, billed to you</span></span></i></span></label>
+              <label><input type="radio" name="plan" value="not-sure"><span><b><span><span data-t="t218">Not sure yet</span></span></b><i><span><span data-t="t279">Let's talk it through</span></span></i></span></label>
             </div>
-            <label class="fld"><span class="fl"><span><span data-t="t289">Anything else we should know?</span></span> <em><span><span data-t="t198">optional</span></span></em></span><textarea name="notes" rows="3"></textarea></label>
+            <label class="fld"><span class="fl"><span><span data-t="t288">Anything else we should know?</span></span> <em><span><span data-t="t197">optional</span></span></em></span><textarea name="notes" rows="3"></textarea></label>
           </fieldset>
-          <label class="agree"><input type="checkbox" name="consent" value="yes" required><span><span><span data-t="t304">Everhome may contact me about the partner waitlist.</span></span></span></label>
-          <div class="wl-foot"><button class="btn btn-p" type="submit"><span><span data-t="t185">Join the Waitlist</span></span></button></div>
+          <label class="agree"><input type="checkbox" name="consent" value="yes" required><span><span><span data-t="t303">Everhome may contact me about the partner waitlist.</span></span></span></label>
+          <div class="wl-foot"><button class="btn btn-p" type="submit"><span><span data-t="t184">Join the Waitlist</span></span></button></div>
           <p class="wl-err" role="alert" hidden></p>
         </form>
       <div class="wl-done" hidden>
-        <p class="label"><span><span data-t="t305">You're on the list</span></span></p>
-        <h3 class="h-m"><span><span data-t="t306">Thank you. We will call you before anything is booked.</span></span></h3>
-        <p class="muted"><span><span data-t="t307">Your details are kept private and used only for the waitlist. Ask us to delete them at any time.</span></span></p>
-        <div class="actions"><button class="btn btn-s" type="button" data-close><span><span data-t="t308">Close</span></span></button><button class="tl" type="button" data-edit><span><span data-t="t309">Change My Details</span></span></button></div>
+        <p class="label"><span><span data-t="t304">You're on the list</span></span></p>
+        <h3 class="h-m"><span><span data-t="t305">Thank you. We will call you before anything is booked.</span></span></h3>
+        <p class="muted"><span><span data-t="t306">Your details are kept private and used only for the waitlist. Ask us to delete them at any time.</span></span></p>
+        <div class="actions"><button class="btn btn-s" type="button" data-close><span><span data-t="t307">Close</span></span></button><button class="tl" type="button" data-edit><span><span data-t="t308">Change My Details</span></span></button></div>
       </div>
     </div>
   </div>
@@ -882,13 +778,15 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
 <!-- Owner view: only Editors and the owner see this; entries are private to them -->
 <section id="wl-admin" hidden>
   <div class="in">
-    <div class="wl-ad-head"><div><p class="label">Owner view</p><h2 class="h-l"><span data-t="t188">Waitlist</span></h2><p class="muted" id="wl-ad-note">Only you and editors of this page can see these entries.</p></div><div class="actions" id="wl-ad-dl"></div></div>
+    <div class="wl-ad-head"><div><p class="label">Owner view</p><h2 class="h-l"><span data-t="t187">Waitlist</span></h2><p class="muted" id="wl-ad-note">Only you and editors of this page can see these entries.</p></div><div class="actions" id="wl-ad-dl"></div></div>
     <div class="wl-ad-tabs" role="tablist"><button data-ad="family" aria-pressed="true">Families <b>0</b></button><button data-ad="contractor" aria-pressed="false">Contractors <b>0</b></button><button data-ad="partner" aria-pressed="false">Partners <b>0</b></button></div>
     <div class="wl-ad-wrap"><table class="wl-ad"><thead></thead><tbody></tbody></table><p class="muted wl-ad-empty">No entries yet.</p></div>
   </div>
 </section>
 
 <script src="i18n.js"></script>
+<script src="room-strings.js"></script>
+<script src="rooms.js"></script>
 <script>
 (() => {
   const rot = document.getElementById('rot');
@@ -901,6 +799,18 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
     if (!['en', 'es', 'so'].includes(l)) l = 'en';
     els.forEach((el) => { el.innerHTML = l === 'en' ? el.dataset.en : (I[l][el.dataset.t] ?? el.dataset.en); });
     document.documentElement.lang = l;
+    window.setEverhomeRoomLanguage(l);
+    document.getElementById('scan-note-link').href = 'visit-notes/bathroom-' + l + '.pdf';
+    const bath = window.EverhomeRoomText[l].rooms.bath;
+    document.getElementById('result-tub').alt = bath[1];
+    const shower = document.getElementById('result-shower');
+    shower.src = 'img/rooms/' + l + '/bath-after.webp';
+    shower.alt = window.EverhomeRoomText[l].showerInUse;
+    const [daughter, parent] = {en: ['claire', 'helen'], es: ['elena', 'rafael'], so: ['amina', 'khadra']}[l];
+    document.querySelectorAll('[data-family]').forEach(img => {
+      const name = img.dataset.family === 'daughter' ? daughter : parent;
+      img.src = 'avatars/avatar-' + name + '.webp';
+    });
     words = I.rot[l] || words; i = 0; rot.textContent = words[0];
     document.querySelectorAll('.lsw button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
     try { localStorage.setItem('everhome-lang', l); } catch (e) { /* no storage: fine */ }
@@ -915,63 +825,79 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
   setLang(['es', 'so', 'en'].includes(fromHash) ? fromHash : (saved || 'en'));
   addEventListener('hashchange', () => { const h = location.hash.replace('#', ''); if (['es', 'so', 'en'].includes(h)) setLang(h); });
 
-  // The right door: drag (or arrow keys) to wipe from today to after; one sweep when it first comes into view
-  const wipe = document.getElementById('wipe'), range = wipe.querySelector('.w-range');
-  const setP = (v) => { wipe.style.setProperty('--p', v + '%'); wipe.classList.toggle('is-after', v < 73); range.value = v; };
-  range.addEventListener('input', () => setP(+range.value));
-  setP(58);
-  let swept = false;
-  new IntersectionObserver((en) => {
-    if (swept || !en.some((e) => e.isIntersecting) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    swept = true; const keys = [[0, 58], [900, 88], [2100, 28], [3200, 55]]; const t0 = performance.now();
-    const ease = (k) => (k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
-    const step = (t) => { const dt = t - t0; let i = keys.findIndex((k) => k[0] > dt); if (i === -1) { setP(keys.at(-1)[1]); return; }
-      const [ta, va] = keys[i - 1], [tb, vb] = keys[i]; setP(Math.round((va + (vb - va) * ease((dt - ta) / (tb - ta))) * 10) / 10); requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  }, { threshold: .5 }).observe(wipe);
-
-
-  // Explore cards: each room's today and after, dragged
-  document.querySelectorAll('.mwipe').forEach((w) => { const r = w.querySelector('.mw-range'); r.addEventListener('input', () => w.style.setProperty('--p', r.value + '%')); });
-  const nudge = (w) => { if (!w || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const r = w.querySelector('.mw-range'); const t0 = performance.now();
-    const k = (t) => { const f = Math.min(1, (t - t0) / 1400); const v = 50 + Math.sin(f * Math.PI * 2) * 30 * (1 - f); w.style.setProperty('--p', v + '%'); r.value = v; if (f < 1) requestAnimationFrame(k); }; requestAnimationFrame(k); };
-  // Explore the home: a pin or a row opens that spot, today beside after
-  const items = [...document.querySelectorAll('.ex-item')], pins = [...document.querySelectorAll('.ex-map .pin')];
-  const pick = (i) => { items.forEach((it, k) => { it.classList.toggle('on', k === i); it.querySelector('.ex-head').setAttribute('aria-expanded', String(k === i)); }); pins.forEach((p, k) => p.classList.toggle('on', k === i)); setTimeout(() => nudge(items[i].querySelector('.mwipe')), 350); };
-  items.forEach((it, i) => it.querySelector('.ex-head').addEventListener('click', () => pick(i)));
-  pins.forEach((p, i) => p.addEventListener('click', () => pick(i)));
-  document.querySelectorAll('.hero-img .pin').forEach((p) => p.addEventListener('click', () => pick(+p.dataset.i)));
-  pick(0);
-
-  // The scan module: a timed run (sweep, walls, objects, measurements, tape checks), replayable
-  (() => {
-    const mod = document.getElementById('scanmod'); if (!mod) return;
-    const walls = mod.querySelectorAll('.cam .walls path'), objs = mod.querySelectorAll('.cam .obj'), seen = document.getElementById('seenrect'), sweep = document.getElementById('sweep');
-    const dims = mod.querySelectorAll('.fplan .dim'), rows = mod.querySelectorAll('.mlist li'), steps = document.querySelectorAll('#sstep li');
-    const time = document.getElementById('sptime'), bar = document.getElementById('spbar'), tip = document.getElementById('sptip');
-    const tips = [...tip.children], cam = document.getElementById('camsvg');
-    const T = 10000; let raf = 0, t0 = 0;
-    const clamp = (v) => Math.max(0, Math.min(1, v));
-    function frame(now) {
-      const t = now - t0, k = clamp(t / 4200);
-      seen.setAttribute('height', String(2977 * k)); sweep.setAttribute('y', String(-500 + 3477 * k)); sweep.style.opacity = k >= 1 ? '0' : '1';
-      walls.forEach((w, i) => w.style.strokeDashoffset = String(1 - clamp((t - 900 - i * 700) / 1600)));
-      objs.forEach((o, i) => o.classList.toggle('shown', t > 1800 + i * 650));
-      objs.forEach((o) => { if (!o.classList.contains('shown') || o.dataset.fit === document.documentElement.lang) return; const tx = o.querySelector('text'), r = o.querySelector('.olab'), w = tx.getBBox().width + 90; r.setAttribute('width', String(w)); tx.setAttribute('x', String(w / 2)); o.dataset.fit = document.documentElement.lang; });
-      const pk = clamp((t - 2600) / 1300), pe = pk * pk * (3 - 2 * pk); cam.setAttribute('viewBox', `${String(Math.round(560 + 590 * pe))} 0 1410 2977`);
-      dims.forEach((d, i) => d.classList.toggle('shown', t > 2500 + i * 650));
-      rows.forEach((r, i) => { r.classList.toggle('shown', t > 2500 + i * 650); r.classList.toggle('ok', t > 6200 + i * 600); });
-      const secs = Math.min(58, Math.round(58 * clamp(t / 5200))); time.textContent = `0:${String(secs).padStart(2, '0')}`; bar.style.width = `${100 * clamp(t / 5200)}%`;
-      const ti = t < 2600 ? 0 : (t < 5200 ? 1 : 2); tips.forEach((x, i) => x.classList.toggle('on', i === ti));
-      steps.forEach((s, i) => s.classList.toggle('on', i === (t < 5600 ? 0 : t < 8600 ? 1 : 2)));
-      if (t < T) raf = requestAnimationFrame(frame);
+  const roomButtons = [...document.querySelectorAll('[data-preview]')];
+  function showRoom(button) {
+    for (const option of roomButtons) {
+      const selected = option === button;
+      option.setAttribute('aria-pressed', String(selected));
+      const panel = document.getElementById(option.getAttribute('aria-controls'));
+      panel.hidden = !selected;
+      panel.classList.toggle('on', selected);
     }
-    function run() { cancelAnimationFrame(raf); t0 = performance.now(); raf = requestAnimationFrame(frame); }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { t0 = performance.now() - T; frame(performance.now()); }
-    else { let done = false; new IntersectionObserver((en) => { if (!done && en.some((e) => e.isIntersecting)) { done = true; run(); } }, { threshold: .35 }).observe(mod); }
-    document.getElementById('scanreplay').addEventListener('click', run);
-    new MutationObserver(() => { if (performance.now() - t0 >= T) { t0 = performance.now() - T; frame(performance.now()); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  })();
+  }
+  for (const option of roomButtons) option.addEventListener('click', () => showRoom(option));
+  const stageButtons = [...document.querySelectorAll('[data-stage]')];
+  const resultButtons = [...document.querySelectorAll('.scan-options button')];
+  function showBathroomResult(selected) {
+    for (const button of resultButtons) {
+      const active = button === selected;
+      button.setAttribute('aria-pressed', String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+    }
+  }
+  for (const button of resultButtons) button.addEventListener('click', () => showBathroomResult(button));
+  let captureAnimation;
+  function showScanStage(selected) {
+    captureAnimation?.cancel();
+    const stage = Number(selected.dataset.stage);
+    document.querySelector('.scan-count').textContent = (stage + 1) + ' / ' + stageButtons.length;
+    if (stage === 1) document.querySelector('#scan-view-1 .after-button').click();
+    if (stage === 2) showBathroomResult(resultButtons[1]);
+    for (const button of stageButtons) {
+      const active = button === selected;
+      button.setAttribute('aria-pressed', String(active));
+      for (const id of button.getAttribute('aria-controls').split(' ')) {
+        document.getElementById(id).hidden = !active;
+      }
+    }
+  }
+  for (const button of stageButtons) button.addEventListener('click', () => showScanStage(button));
+  for (const back of document.querySelectorAll('[data-retake],[data-replay]')) {
+    back.addEventListener('click', () => {
+      showScanStage(stageButtons[0]);
+      document.querySelector('.scan-shutter').focus();
+    });
+  }
+  for (const action of document.querySelectorAll('[data-show-stage]')) {
+    action.addEventListener('click', () => {
+      const next = stageButtons[Number(action.dataset.showStage)];
+      function advance() {
+        showScanStage(next);
+        const focusTarget = next.dataset.stage === '2' ? document.getElementById('scan-result-heading') : document.querySelector('#scan-view-1 input');
+        focusTarget.focus({preventScroll: true});
+      }
+      if (action.dataset.showStage === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (captureAnimation?.playState === 'running') return;
+        const trace = document.querySelector('.scan-tracing');
+        captureAnimation = trace.animate([
+          {clipPath: 'inset(0 100% 0 0)'},
+          {clipPath: 'inset(0 0 0 0)'}
+        ], {duration: 750, easing: 'ease-out'});
+        captureAnimation.onfinish = advance;
+      } else {
+        advance();
+      }
+    });
+  }
+  const voicePreview = document.querySelector('.eva-preview-control');
+  const voiceMark = document.getElementById('eva-voice-mark');
+  function setVoicePreview(active) {
+    voicePreview.setAttribute('aria-pressed', String(active));
+    voiceMark.classList.toggle('in-voice-mode', active);
+    voiceMark.querySelector('img').hidden = !active;
+  }
+  voicePreview.addEventListener('click', () => setVoicePreview(voicePreview.getAttribute('aria-pressed') === 'false'));
+  window.addEventListener('pagehide', () => setVoicePreview(false));
 
   // Waitlist: families, contractors and partners. Entries are private (only editors and the owner read them).
   (() => {
@@ -1071,3 +997,5 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
   addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
 })();
 </script>
+
+</body></html>
