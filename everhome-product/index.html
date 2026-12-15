@@ -221,9 +221,9 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
 .routecard .c.st { color: var(--ink-3); } .routecard .c.st .strike { transform: scaleX(1); }
 .routecard .c.go { background: var(--lime); border-color: var(--lime); }
 .routecard p { margin: 14px 0 0; font-size: 19px; color: var(--ink-2); }
-.consentcard { left: 160px; top: 230px; width: 520px; }
+.consentcard { left: 478px; top: 210px; width: 580px; }
 .consentcard .row { padding: 18px; } .consentcard .row b { font-size: 18px; } .consentcard .row small { font-size: 14.5px; }
-.optgrid { position: absolute; left: 760px; top: 190px; width: 1240px; display: grid; grid-template-columns: repeat(2, 300px); gap: 16px; }
+.optgrid { position: absolute; left: 448px; top: 176px; width: 640px; display: grid; grid-template-columns: repeat(2, 312px); gap: 16px; }
 .optgrid .opt { margin: 0; padding: 18px; min-height: 160px; align-content: start; }
 .optgrid .opt b { font-size: 19px; } .optgrid .opt em { font-size: 22px; } .optgrid .opt small { font-size: 14px; }
 .phone2 { position: absolute; left: 584px; top: 40px; width: 368px; height: 784px; border-radius: 56px; background: var(--ink); padding: 11px; box-shadow: 0 30px 60px rgba(0,0,0,.3); }
@@ -235,18 +235,11 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
 .checkcard .ck .tape { height: 40px; font-size: 18px; }
 .checkcard .h { font-size: 30px; } .checkcard .sub { font-size: 16px; }
 .checkcard .pill { height: 32px; font-size: 13px; padding: 0 14px; transition: background .4s, color .4s; }
-.plancard { left: 168px; top: 132px; width: 1200px; height: 600px; display: grid; grid-template-columns: 760px 1fr; gap: 22px; padding: 22px; }
-.plancard .ba { height: 556px; }
-.plancard .fx { padding: 16px; } .plancard .fx b { font-size: 17px; } .plancard .fx em { font-size: 15px; }
-.plancard .h { font-size: 30px; }
-.plancard .notebtn { height: 48px; font-size: 16px; }
-.notepage { position: absolute; left: 458px; top: 900px; width: 620px; border-radius: 10px; box-shadow: 0 24px 60px rgba(20,19,23,.2); overflow: hidden; }
-.notepage img { width: 100%; display: block; }
 .qrow { position: absolute; left: 118px; top: 210px; display: grid; grid-template-columns: repeat(3, 420px); gap: 20px; }
 .qrow .q { margin: 0; padding: 20px; background: var(--white); min-height: 300px; display: flex; flex-direction: column; }
 .qrow .q b { font-size: 20px; } .qrow .q em { font-size: 24px; } .qrow .q .li { font-size: 15.5px; } .qrow .q .bd span { font-size: 13px; }
 .qrow .q .btn { margin-top: auto; }
-.wocard { left: 1620px; top: 150px; width: 640px; }
+.wocard { left: 448px; top: 150px; width: 640px; }
 .wocard .sign .sg { font-size: 64px; min-height: 80px; }
 .wocard .terms { font-size: 16px; }
 .wocard .coord b { font-size: 17px; } .wocard .coord small { font-size: 14px; }
@@ -257,11 +250,107 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
 .schedcard .sc-row.new { max-height: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; transition: max-height .6s, padding .6s; }
 .schedcard .sc-row.new.on { max-height: 90px; padding: 16px 18px; }
 .schedcard .checkin { padding: 18px; } .schedcard .tl p { font-size: 18px; } .schedcard .tl .eva, .schedcard .tl .av { width: 36px; height: 36px; }
-.langcard { left: 418px; top: 190px; width: 700px; }
-.langcard .lseg span { height: 52px; font-size: 19px; }
-.langcard .lcard p { font-size: 28px; min-height: 160px; }
-.langcard .lcard .eva { width: 84px; height: 84px; }
-.langcard .lcard small { font-size: 15px; }
+
+/* Intro headline, before and after cards, fixes, the visit note */
+.intro { position: absolute; left: 168px; right: 168px; top: 250px; text-align: center; }
+.intro img { width: 40px; height: 50px; }
+.intro h1 { margin: 26px 0 0; font: 600 92px/1.02 var(--display); letter-spacing: -.04em; }
+.intro .rot { display: inline-block; color: #4f3a5c; transition: opacity .3s, transform .35s cubic-bezier(.2,.7,.2,1); }
+.intro .rot.out { opacity: 0; transform: translateY(18px); }
+.bacard { left: 268px; top: 112px; width: 1000px; height: 640px; padding: 14px; }
+.bacard .ba { height: 612px; border-radius: 20px; }
+.bacard .ba .lb .pill { height: 34px; font-size: 13px; padding: 0 14px; }
+.bacard .chipfix { position: absolute; left: 34px; bottom: 34px; background: var(--white); border-radius: 18px; padding: 14px 18px; box-shadow: 0 6px 20px rgba(20,19,23,.14); }
+.bacard .chipfix b { display: block; font: 600 22px var(--display); } .bacard .chipfix span { display: block; margin-top: 3px; font-size: 18px; color: var(--ink-2); }
+.fixcard { left: 448px; top: 196px; width: 640px; }
+.fixcard .fx { padding: 18px; } .fixcard .fx b { font-size: 19px; } .fixcard .fx em { font-size: 17px; } .fixcard .fx .k { width: 28px; height: 28px; font-size: 14px; }
+.fixcard .h { font-size: 30px; } .fixcard .sub { font-size: 16px; }
+.notepage1 { position: absolute; left: 468px; top: 60px; width: 600px; border-radius: 10px; box-shadow: 0 24px 60px rgba(20,19,23,.2); overflow: hidden; }
+.notepage1 img { width: 100%; display: block; }
+
+/* 1 in 4 */
+.stat { position: absolute; left: 0; right: 0; top: 168px; text-align: center; }
+.stat .big { font: 600 168px/1 var(--display); letter-spacing: -.05em; }
+.stat .dots4 { display: flex; gap: 34px; justify-content: center; margin: 46px 0 0; }
+.stat .dots4 i { width: 92px; height: 92px; border-radius: 50%; background: var(--lav-soft); transform: scale(0); transition: transform .5s cubic-bezier(.3,1.5,.5,1), background .5s; }
+.stat .dots4 i.on { transform: scale(1); }
+.stat .dots4 i.hit { background: var(--flame); }
+.stat p { margin: 40px 0 0; font: 500 30px var(--text); color: var(--ink-2); }
+.stat small { display: block; margin-top: 14px; font: 600 15px var(--text); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+
+/* Call: rings while Helen answers */
+.call-top .big .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--lavender); opacity: 0; }
+.call-top .big.speak .ring { animation: ring 1.8s cubic-bezier(.2,.6,.3,1) infinite; }
+.call-top .big.speak .ring:nth-child(2) { animation-delay: .6s; } .call-top .big.speak .ring:nth-child(3) { animation-delay: 1.2s; }
+@keyframes ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+.call-top .big img { position: relative; z-index: 1; }
+.call-top .big .eva { z-index: 2; }
+
+/* Floor plan */
+.mapcard { left: 258px; top: 112px; width: 1020px; height: 640px; padding: 30px; }
+.mapcard h3 { margin: 0; font: 600 28px var(--display); letter-spacing: -.02em; }
+.mapcard .sub { margin: 4px 0 0; font-size: 17px; }
+.mapcard svg { position: absolute; left: 40px; top: 108px; width: 940px; height: 500px; overflow: visible; }
+.plan-l { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.5,0,.2,1); }
+.plan-l.thin { stroke-width: 2.5; stroke: var(--ink-3); }
+.drawn .plan-l { stroke-dashoffset: 0; }
+.plan-l { opacity: 0; } .drawn .plan-l { opacity: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.5,0,.2,1), opacity .15s; }
+.route-real:not(.on), .rail:not(.on), .xmark:not(.on) { opacity: 0; }
+.mlabel { font: 600 19px var(--text); fill: var(--ink-3); opacity: 0; transition: opacity .6s .9s; } .drawn .mlabel { opacity: 1; }
+.route-front { fill: none; stroke: var(--ink-3); stroke-width: 5; stroke-dasharray: 2 12; stroke-linecap: round; opacity: 0; transition: opacity .5s; }
+.route-front.on { opacity: 1; }
+.xmark { stroke: var(--flame); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .35s; }
+.xmark.on { stroke-dashoffset: 0; } .xmark.b { transition-delay: .2s; }
+.route-real { fill: none; stroke: #4f3a5c; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s cubic-bezier(.5,0,.2,1); }
+.route-real.on { stroke-dashoffset: 0; }
+.rail { stroke: #4f3a5c; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s; }
+.rail.on { stroke-dashoffset: 0; }
+.mpin { transform: scale(0); transform-box: fill-box; transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+.mpin.on { transform: scale(1); }
+.mtag { opacity: 0; transition: opacity .4s .2s; } .mtag.on { opacity: 1; }
+.reveal { position: absolute; inset: 0; border-radius: 28px; background: url(../everhome-v2/img/rooms/en/garage-after.webp) 50% 26%/cover; --px: 50%; --py: 50%; clip-path: circle(0 at var(--px) var(--py)); transition: clip-path 1.3s cubic-bezier(.6,0,.2,1); }
+.reveal.on { clip-path: circle(140% at var(--px) var(--py)); }
+.reveal .cap { position: absolute; left: 30px; bottom: 30px; background: var(--white); border-radius: 18px; padding: 14px 18px; opacity: 0; transition: opacity .5s 1s; }
+.reveal.on .cap { opacity: 1; }
+.reveal .cap b { display: block; font: 600 22px var(--display); } .reveal .cap span { font-size: 17px; color: var(--ink-2); }
+
+/* Plan options with icons */
+.opt .ic { grid-column: 1 / -1; width: 40px; height: 40px; border-radius: 12px; background: var(--paper); display: grid; place-items: center; margin-bottom: 10px; transition: background .3s; }
+.opt .ic svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.optgrid .opt { transition: transform .45s cubic-bezier(.3,1.4,.5,1), box-shadow .45s, border-color .3s, background .3s, color .3s; }
+.optgrid .opt.sel { transform: translateY(-8px) scale(1.03); box-shadow: 0 22px 44px rgba(20,19,23,.18); background: var(--ink); color: var(--white); border-color: var(--ink); }
+.optgrid .opt.sel small { color: #c9c6d1; } .optgrid .opt.sel .ic { background: var(--lime); }
+
+/* Measurement card */
+.meascard { left: 368px; top: 150px; width: 800px; padding: 34px 36px; }
+.meascard .mh { display: flex; justify-content: space-between; align-items: center; }
+.meascard .mh h3 { margin: 0; font: 600 30px var(--display); letter-spacing: -.02em; }
+.meascard .mh .pill { height: 34px; padding: 0 16px; font-size: 13px; transition: background .4s, color .4s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+.meascard .mh .pill.ok { transform: scale(1.08); }
+.meascard .what { margin: 26px 0 0; font: 600 20px var(--text); color: var(--ink-3); letter-spacing: .02em; transition: opacity .3s; }
+.meascard .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 12px; }
+.meascard .num { padding: 22px 24px; border-radius: 22px; background: var(--paper); transition: background .4s; }
+.meascard .num small { display: block; font: 700 13px var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.meascard .num b { display: block; margin-top: 8px; font: 600 64px/1 var(--display); letter-spacing: -.03em; min-height: 64px; }
+.meascard .num.match { background: var(--lime); }
+.tapebox { position: relative; height: 70px; margin-top: 26px; }
+.tape2 { position: absolute; left: 0; top: 8px; height: 54px; width: 0; border-radius: 6px; background: #e9f7a8; border: 2px solid var(--ink); overflow: hidden; transition: width 1.4s cubic-bezier(.5,0,.2,1); }
+.tape2 svg { position: absolute; left: 0; top: 0; height: 100%; width: 728px; }
+.tapecase { position: absolute; left: -34px; top: 0; width: 70px; height: 70px; border-radius: 18px; background: var(--ink); }
+.tapecase::after { content: ""; position: absolute; inset: 22px; border-radius: 50%; border: 3px solid var(--lime); }
+.matchline { display: flex; align-items: center; gap: 10px; margin-top: 22px; font: 600 19px var(--text); opacity: 0; transition: opacity .4s; }
+.matchline.on { opacity: 1; }
+
+/* Fix rows with photos */
+.fixcard .fx { grid-template-columns: 76px 1fr auto; gap: 16px; }
+.fixcard .fx .th { width: 76px; height: 60px; border-radius: 12px; background: center/cover; }
+
+/* Signature */
+.sigsvg { width: 100%; height: 86px; display: block; }
+.sigsvg text { font: italic 400 64px var(--quote); fill: var(--ink); }
+#sigclip rect { transition: width 1.5s cubic-bezier(.4,0,.3,1); }
+.wocard .lockline { display: flex; gap: 12px; align-items: center; margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--paper); font-size: 16px; color: var(--ink-2); }
+.wocard .lockline svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--ink); stroke-width: 1.8; }
 
 /* Thumbnail and outro */
 #thumb .mk { position: absolute; left: 96px; top: 84px; display: flex; align-items: center; gap: 14px; font: 700 34px var(--display); letter-spacing: -.02em; }
@@ -295,6 +384,19 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
   <div class="bub" id="thumb-bub"><span class="eva"><span class="dots"><i></i><i></i><i></i></span></span><div><b>Eva</b><span>Before we plan anything, may I ask Helen which door she uses every day?</span></div></div>
 </div></section>
 
+<!-- 1 in 4 -->
+<section class="set f-paper" id="stat"><div class="rig">
+  <div class="stat"><div class="big">1 in 4</div><div class="dots4"><i></i><i></i><i></i><i></i></div><p>Americans over 65 report a fall every year</p><small>Source: CDC</small></div>
+</div></section>
+
+<!-- Intro -->
+<section class="set f-paper" id="intro"><div class="rig">
+  <div class="intro"><img src="../everhome-v2/img/everhome-mark-ink.svg" alt=""><h1>Find the risks at home<br>before they find <span class="rot" id="rot">Mom.</span></h1></div>
+</div></section>
+<section class="set f-lav" id="ba1"><div class="rig">
+  <div class="panel white bacard"><div class="ba" id="baA"><div class="im bf"></div><div class="im af"></div><div class="hdl"></div><div class="lb"><span class="pill">Today</span></div></div></div>
+</div></section>
+
 <!-- Kinetic type -->
 <section class="set f-white" id="kt"><div class="rig"><div class="line" id="ktl"></div></div></section>
 
@@ -315,9 +417,8 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
   <div class="panel ink callcard">
     <div class="call-top">
       <small>Eva is calling for Claire</small>
-      <div class="big"><img src="../everhome-v2/avatars/avatar-helen.webp" alt=""><span class="eva" id="eva-call"><span class="dots"><i></i><i></i><i></i></span></span></div>
+      <div class="big" id="bigav"><span class="ring"></span><span class="ring"></span><span class="ring"></span><img src="../everhome-v2/avatars/avatar-helen.webp" alt=""><span class="eva" id="eva-call"><span class="dots"><i></i><i></i><i></i></span></span></div>
       <h3>Helen</h3><div class="tm" id="ctime">Calling</div>
-      <div class="langs"><span class="me">English</span><span>Soomaali</span><span>Español</span></div>
     </div>
     <div class="tx">
       <div class="tl fade" id="t-eva"><span class="eva" id="eva-t"><span class="dots"><i></i><i></i><i></i></span></span><p id="p-eva"></p></div>
@@ -327,12 +428,31 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
   </div>
 </div></section>
 
-<!-- Route -->
+<!-- Route: the floor plan -->
 <section class="set f-paper" id="route"><div class="rig">
-  <div class="panel white routecard">
-    <div class="photo" id="rphoto"><div class="after"></div></div>
-    <div class="r"><span class="c" id="c-front">Front door<span class="strike"></span></span><span class="c" id="c-gar">Garage</span></div>
-    <p>The plan follows the door Helen uses every day.</p>
+  <div class="panel white mapcard" id="mapcard">
+    <h3>Helen's route home</h3><p class="sub">Every day, from the car to the kitchen</p>
+    <svg viewBox="0 0 940 500" id="mapsvg">
+      <rect class="plan-l" pathLength="1" x="300" y="40" width="600" height="360" rx="6"/>
+      <rect class="plan-l" pathLength="1" x="40" y="40" width="260" height="360" rx="6"/>
+      <path class="plan-l thin" pathLength="1" d="M580 40 V400 M580 220 H900"/>
+      <rect class="plan-l thin" pathLength="1" x="95" y="150" width="130" height="200" rx="34"/>
+      <path class="plan-l thin" pathLength="1" d="M110 205 Q160 188 210 205 M110 300 Q160 312 210 300"/>
+      <path class="plan-l thin" pathLength="1" d="M750 400 V418 H810 V400 M740 432 H820 M732 446 H828"/>
+      <path class="plan-l thin" pathLength="1" d="M266 262 H300 M258 276 H300 M250 290 H300"/>
+      <text class="mlabel" x="170" y="96" text-anchor="middle">Garage</text>
+      <text class="mlabel" x="440" y="136" text-anchor="middle">Kitchen</text>
+      <text class="mlabel" x="740" y="136" text-anchor="middle">Bathroom</text>
+      <text class="mlabel" x="660" y="270" text-anchor="middle">Living room</text>
+      <text class="mlabel" x="780" y="488" text-anchor="middle">Front door</text>
+      <path class="route-front" id="rfront" d="M780 470 V340 Q780 316 756 316 H520 Q490 316 490 290"/>
+      <path class="xmark" id="xa" pathLength="1" d="M756 340 L804 388"/><path class="xmark b" id="xb" pathLength="1" d="M804 340 L756 388"/>
+      <path class="route-real" id="rreal" pathLength="1" d="M160 360 C160 320 200 290 240 283 L300 283 C350 283 380 283 420 283"/>
+      <path class="rail" id="rail" pathLength="1" d="M246 250 L300 250"/>
+      <g class="mpin" id="mpin"><circle cx="300" cy="222" r="16" fill="#d5f36b" stroke="#141317" stroke-width="3"/><path d="M300 238 L300 283" stroke="#141317" stroke-width="3"/></g>
+      <g class="mtag" id="mtag"><rect x="328" y="200" width="300" height="42" rx="21" fill="#141317"/><text x="478" y="227" text-anchor="middle" style="font: 600 17px 'Atkinson Hyperlegible Next', sans-serif; fill: #fff">The door Helen uses every day</text></g>
+    </svg>
+    <div class="reveal" id="reveal"><div class="cap"><b>A rail from the car to the kitchen door</b><span>Garage rail and step · $450 to $900</span></div></div>
   </div>
 </div></section>
 
@@ -344,11 +464,14 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
     <div class="row"><div><b>Health and mobility details</b><small>Only what Helen chooses to share</small></div><span class="tg" id="tg2"></span></div>
     <div class="stamp fade" id="stamp"><span class="eva"><span class="dots"><i></i><i></i><i></i></span></span><div><b style="font:600 15.5px var(--display)">Helen agreed by phone</b><br><span style="color:var(--ink-2);font-size:14px">Recorded and sent to Helen and Claire</span></div></div>
   </div>
+</div></section>
+
+<section class="set f-sand" id="choose"><div class="rig">
   <div class="optgrid">
-    <div class="opt" data-o="v"><b>Virtual 3D</b><em>$199</em><small>You scan with your phone, guided step by step.</small></div>
-    <div class="opt" data-o="i"><b>In-Person Visit</b><em>$299</em><small>An assessor walks the home room by room.</small></div>
-    <div class="opt" data-o="s"><b>Standard 3D</b><em>$349</em><small>Visit and scan, today and after, checked by your assessor.</small><span class="pill ok most">Most families choose this</span></div>
-    <div class="opt" data-o="h"><b>Home Plan</b><em>$599</em><small>Every room, and a plan for the next five years.</small></div>
+    <div class="opt" data-o="v"><span class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></span><b>Virtual 3D</b><em>$199</em><small>You scan with your phone, guided step by step.</small></div>
+    <div class="opt" data-o="i"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 21V4a5 5 0 0 1 10 0v17"/><path d="M4 21h16"/><circle cx="14" cy="12" r=".8" fill="#141317"/></svg></span><b>In-Person Visit</b><em>$299</em><small>An assessor walks the home room by room.</small></div>
+    <div class="opt" data-o="s"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg></span><b>Standard 3D</b><em>$349</em><small>Visit and scan, today and after, checked by your assessor.</small><span class="pill ok most">Most families choose this</span></div>
+    <div class="opt" data-o="h"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v5M16 2v5"/></svg></span><b>Home Plan</b><em>$599</em><small>Every room, and a plan for the next five years.</small></div>
   </div>
 </div></section>
 
@@ -380,34 +503,32 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
   </section></div></div>
 </div></section>
 
-<!-- Assessor check -->
+<!-- Assessor check: measured twice -->
 <section class="set f-paper" id="check"><div class="rig">
-  <div class="panel white checkcard">
-    <div style="display:flex;justify-content:space-between;align-items:center"><h3 class="h">Assessor check</h3><span class="pill draft" id="ck-pill">Draft</span></div>
-    <p class="sub">Every number a fix depends on, checked with a tape.</p>
-    <div class="ck">
-      <div class="hd"><span>Measure</span><span>Scan</span><span>Tape</span></div>
-      <div class="ln"><b>Doorway</b><span>29.5 in</span><span class="tape" id="tp1"></span></div>
-      <div class="ln"><b>Tub rim</b><span>17 in</span><span class="tape" id="tp2"></span></div>
-      <div class="ln"><b>Garage step</b><span>7.5 in</span><span class="tape" id="tp3"></span></div>
-    </div>
+  <div class="panel white meascard">
+    <div class="mh"><h3>Measured twice</h3><span class="pill draft" id="ck-pill">Draft</span></div>
+    <div class="what" id="m-what">Doorway</div>
+    <div class="nums"><div class="num" id="n-scan"><small>Phone scan</small><b id="v-scan">29.5 in</b></div><div class="num" id="n-tape"><small>Assessor's tape</small><b id="v-tape"></b></div></div>
+    <div class="tapebox"><div class="tape2" id="tape2"><svg viewBox="0 0 728 54" id="ticks"></svg></div><div class="tapecase"></div></div>
+    <div class="matchline" id="matchl"><span class="tick"></span><span id="match-t">Match. The fix can be planned to this number.</span></div>
   </div>
 </div></section>
 
-<!-- Plan: today and after -->
+<!-- Plan: today and after, the fixes, the visit note -->
 <section class="set f-lav" id="plan"><div class="rig">
-  <div class="panel white plancard">
-    <div class="ba" id="ba"><div class="im bf" id="ba-b"></div><div class="im af" id="ba-a"></div><div class="hdl"></div><div class="lb"><span class="pill" id="ba-lb">Today</span></div></div>
-    <div style="display:flex;flex-direction:column">
-      <h3 class="h" style="margin-bottom:2px">Helen's home</h3><p class="sub">3 fixes, each with a price</p>
-      <div class="fx sel" data-f="garage"><span class="k">1</span><b>Garage rail and step</b><em>$450 to $900</em></div>
-      <div class="fx" data-f="bath"><span class="k">2</span><b>Walk-in shower and grab bars</b><em>$5,800 to $7,500</em></div>
-      <div class="fx" data-f="hall"><span class="k">3</span><b>Path lights to the bathroom</b><em>$80 to $200</em></div>
-      <div class="notebtn" id="notebtn" style="margin-top:auto">Open Visit Note</div>
-    </div>
+  <div class="panel white bacard"><div class="ba" id="baP"><div class="im bf"></div><div class="im af"></div><div class="hdl"></div><div class="lb"><span class="pill">Today</span></div></div>
+    <div class="chipfix fade" id="fix1"><b>Garage rail and step</b><span>$450 to $900</span></div></div>
+</div></section>
+<section class="set f-paper" id="fixes"><div class="rig">
+  <div class="panel white fixcard">
+    <h3 class="h">Helen's plan</h3><p class="sub">Three fixes, each with a price</p>
+    <div class="fx fade" id="fx1"><span class="th" style="background-image:url(../everhome-v2/img/rooms/en/garage-after.webp)"></span><b>Garage rail and step</b><em>$450 to $900</em></div>
+    <div class="fx fade" id="fx2"><span class="th" style="background-image:url(../everhome-v2/img/rooms/en/bath-after.webp)"></span><b>Walk-in shower and grab bars</b><em>$5,800 to $7,500</em></div>
+    <div class="fx fade" id="fx3"><span class="th" style="background-image:url(../everhome-v2/img/rooms/en/hall-after.webp)"></span><b>Path lights to the bathroom</b><em>$80 to $200</em></div>
   </div>
-  <div class="notepage" id="np1"><img src="../everhome-films/img/note-en-1.png" alt=""></div>
-  <div class="notepage" id="np2" style="left: 1140px"><img src="../everhome-films/img/note-en-2.png" alt=""></div>
+</div></section>
+<section class="set f-lav" id="note"><div class="rig">
+  <div class="notepage1"><img src="../everhome-films/img/note-en-1.png" alt=""></div>
 </div></section>
 
 <!-- Quotes and the work order -->
@@ -423,10 +544,14 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
       <div class="li"><div><span>Garage rail and step</span><span>$810</span></div><div><span>Walk-in shower and grab bars</span><span>$6,720</span></div><div><span>Path lights</span><span>$160</span></div></div>
       <div class="btn" style="background:var(--paper);color:var(--ink)">Choose</div></div>
   </div>
+</div></section>
+
+<section class="set f-paper" id="woset"><div class="rig">
   <div class="panel white wocard" id="wo">
     <div style="display:flex;justify-content:space-between;align-items:center"><h3 class="h" style="font-size:28px">Work order</h3><span class="pill draft">Riverbend Access Co.</span></div>
-    <p class="terms">Between Claire, for Helen, and Riverbend Access Co. You pay Riverbend directly. Everhome never holds construction money.</p>
-    <div class="sign"><small>Sign here</small><div class="sg" id="sg"></div></div>
+    <p class="terms">Between Claire, for Helen, and Riverbend Access Co.</p>
+    <div class="sign"><small>Sign here</small><svg class="sigsvg" viewBox="0 0 560 86"><defs><clipPath id="sigclip"><rect id="sigr" x="0" y="0" width="0" height="86"/></clipPath></defs><text x="6" y="64" clip-path="url(#sigclip)">Claire Bennett</text></svg></div>
+    <div class="lockline"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>You pay Riverbend directly. Everhome never holds construction money.</div>
     <div class="btn" id="signbtn" style="margin-top:14px;height:52px;font-size:17px">Sign Work Order</div>
     <div class="coord fade" id="coord"><img class="av" src="../everhome-v2/avatars/avatar-jo.webp" alt=""><div><b>Jo, your coordinator</b><small>Manages the job until Helen says it is better</small></div></div>
   </div>
@@ -449,20 +574,9 @@ body { width: 1536px; height: 864px; overflow: hidden; position: relative; font-
   </div>
 </div></section>
 
-<!-- Languages -->
-<section class="set f-night" id="lang"><div class="rig">
-  <div class="panel white langcard">
-    <div class="lseg"><span data-l="en" class="me">English</span><span data-l="so">Soomaali</span><span data-l="es">Español</span></div>
-    <div class="lcard"><span class="eva" id="eva-l"><span class="dots"><i></i><i></i><i></i></span></span><p id="p-l">Helen, is it easier to bring the groceries in now?</p><small id="l-note">Eva, calling Helen</small></div>
-  </div>
-</div></section>
-
 <!-- Outro -->
 <section class="set f-lav" id="outro"><div class="rig">
-  <div class="tile mark" id="tm" style="left: 693px; top: 357px; z-index: 2"><img src="../everhome-v2/img/everhome-mark-white.svg" alt=""></div>
-  <div class="tile" id="t1" style="left: 693px; top: 357px; z-index: 0"><span>English</span></div>
-  <div class="tile" id="t2" style="left: 693px; top: 357px; z-index: 0"><span>Soomaali</span></div>
-  <div class="tile" id="t3" style="left: 693px; top: 357px; z-index: 0"><span>Español</span></div>
+  <div class="tile mark" id="tm" style="left: 693px; top: 357px"><img src="../everhome-v2/img/everhome-mark-white.svg" alt=""></div>
 </div></section>
 <section class="set f-paper" id="end"><div class="rig">
   <div class="word" id="word"><div class="wm"><img src="../everhome-v2/img/everhome-mark-ink.svg" alt="">Everhome</div><p>More years at home.</p><div class="url">everhome.pages.dev</div></div>
@@ -553,25 +667,27 @@ const F = window.F = {
       if (t < 5600) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   },
-  baSet(k) { $('#ba-b').style.backgroundImage = `url(../everhome-v2/img/rooms/en/${k}-before.webp)`; $('#ba-a').style.backgroundImage = `url(../everhome-v2/img/rooms/en/${k}-after.webp)`; F.baX(100); },
-  baX(p) { $('#ba').style.setProperty('--x', `${p}%`); const l = $('#ba-lb'), after = p < 50; l.textContent = after ? 'After the fixes' : 'Today'; l.classList.toggle('ok', after); },
-  drag(from, to, ms = 1600) {
-    const c = $('#cursor');
-    F.to('#ba', 500, from / 100, .5);
+  baSet(id, k) { const r = $(`#${id}`); r.querySelector('.bf').style.backgroundImage = `url(../everhome-v2/img/rooms/en/${k}-before.webp)`; r.querySelector('.af').style.backgroundImage = `url(../everhome-v2/img/rooms/en/${k}-after.webp)`; F.baX(id, 100); },
+  baX(id, p) { const r = $(`#${id}`); r.style.setProperty('--x', `${p}%`); const l = r.querySelector('.lb .pill'), after = p < 50; l.textContent = after ? 'After the fixes' : 'Today'; l.classList.toggle('ok', after); },
+  drag(id, from, to, ms = 1600) {
+    const c = $('#cursor'), sel = `#${id}`;
+    F.to(sel, 500, from / 100, .5);
     setTimeout(() => { c.classList.add('down'); const t1 = performance.now();
-      const f = (now) => { const k = Math.min(1, (now - t1) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, p = from + (to - from) * e, r = $('#ba').getBoundingClientRect();
-        F.baX(p); F.place(r.left + r.width * p / 100, r.top + r.height * .5); if (k < 1) requestAnimationFrame(f); else c.classList.remove('down'); };
+      const f = (now) => { const k = Math.min(1, (now - t1) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, p = from + (to - from) * e, r = $(sel).getBoundingClientRect();
+        F.baX(id, p); F.place(r.left + r.width * p / 100, r.top + r.height * .5); if (k < 1) requestAnimationFrame(f); else c.classList.remove('down'); };
       requestAnimationFrame(f); }, 560);
   },
+  rot(words, every = 1100) { let i = 0; const el = $('#rot'); const tick = () => { i = (i + 1) % words.length; el.classList.add('out'); setTimeout(() => { el.textContent = words[i]; el.classList.remove('out'); }, 300); F._rot = setTimeout(tick, every); }; F._rot = setTimeout(tick, every); },
+  stopRot() { clearTimeout(F._rot); },
   pick(sel, cls = 'sel') { const el = $(sel); el.parentElement.querySelectorAll(`.${cls}`).forEach((x) => x.classList.remove(cls)); el.classList.add(cls); },
-  lang(l, text, note) { document.querySelectorAll('.lseg span').forEach((s) => s.classList.toggle('me', s.dataset.l === l)); $('#p-l').textContent = text; $('#l-note').textContent = note; },
-  tiles() {
-    $('#tm').classList.add('on');
-    [['#t1', 563], ['#t2', 823], ['#t3', 1083]].forEach(([t, x], i) => setTimeout(() => { const el = $(t); el.classList.add('on'); el.style.left = `${x}px`; }, 650 + i * 260));
-    setTimeout(() => { $('#tm').style.left = '303px'; }, 600);
-  },
-  tilesIn() { ['#t1', '#t2', '#t3'].forEach((t) => { $(t).style.left = '693px'; $(t).style.opacity = '0'; }); $('#tm').style.left = '693px'; },
+  ticks() { let h = ''; for (let i = 0; i <= 96; i++) { const x = 8 + i * 7.5, l = i % 8 === 0 ? 26 : i % 4 === 0 ? 18 : 11; h += `<line x1="${x}" y1="0" x2="${x}" y2="${l}" stroke="#141317" stroke-width="${i % 8 === 0 ? 2 : 1.2}"/>`; if (i % 8 === 0 && i) h += `<text x="${x}" y="46" text-anchor="middle" style="font: 700 13px 'Atkinson Hyperlegible Next', sans-serif">${i / 8 * 3}</text>`; } $('#ticks').innerHTML = h; },
+  tape(pct) { $('#tape2').style.width = `${pct}%`; },
+  measure(what, scan) { $('#m-what').textContent = what; $('#v-scan').textContent = scan; $('#v-tape').textContent = ''; F.on('#n-tape', 'match', false); F.on('#matchl', 'on', false); F.tape(0); },
+  sign(ms = 1500) { $('#sigr').style.transition = `width ${ms}ms cubic-bezier(.4,0,.3,1)`; $('#sigr').setAttribute('width', '560'); },
+  revealAt(sel) { const m = $('#mapcard').getBoundingClientRect(), r = $(sel).getBoundingClientRect(), c = CAM[F.cur]; const s = c ? c.s : 1;
+    $('#reveal').style.setProperty('--px', `${(r.left + r.width / 2 - m.left) / s}px`); $('#reveal').style.setProperty('--py', `${(r.top + r.height / 2 - m.top) / s}px`); F.on('#reveal'); },
+  tiles() { $('#tm').classList.add('on'); },
 };
-F.baSet('garage');
+F.baSet('baA', 'courtyard'); F.baSet('baP', 'garage'); F.ticks();
 </script>
 </body></html>
