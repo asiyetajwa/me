@@ -248,7 +248,7 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
 .w-note .n-after { opacity: 0; }
 .wipe.is-after .w-note i { background: var(--lime); } .wipe.is-after .n-today { opacity: 0; } .wipe.is-after .n-after { opacity: 1; }
 .w-foot { display: flex; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-top: 18px; font-size: 16px; color: var(--ink-2); }
-.w-foot p { margin: 0; } .w-foot b { color: var(--ink); font-weight: 700; margin-left: 10px; white-space: nowrap; }
+.w-foot p { margin: 0; } .w-foot p { min-width: 0; } .w-foot b { color: var(--ink); font-weight: 700; margin-left: 10px; } .w-foot b > span { white-space: nowrap; }
 @media (max-width: 640px) { .w-note { left: 62%; } .w-note p { left: auto; right: 18px; top: 18px; max-width: 200px; font-size: 13px; } .w-lab.l { left: var(--gut); } .w-lab.r { right: var(--gut-r); } }
 
 /* Explore the home: the model as a map, a panel that opens today beside after */
@@ -285,6 +285,55 @@ footer { padding: 80px 0 40px; border-top: 1px solid var(--line); }
 .rf .tag { flex: none; height: 26px; font-size: 12px; }
 .ex-item.on .ex-body > div { padding-bottom: 18px; }
 @media (max-width: 960px) { .explore { grid-template-columns: 1fr; } }
+
+
+/* The scan module: a phone finding the room, and the measured result */
+.scan-sec { background: var(--ink); color: var(--white); }
+.scan-sec .sec-head .num { color: #a9a6b2; }
+.scan-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 56px; align-items: center; }
+.phone-wrap { display: flex; justify-content: center; }
+.sphone { position: relative; width: 320px; aspect-ratio: 9 / 19; border-radius: 46px; overflow: hidden; background: #000; box-shadow: 0 0 0 10px #2a2830, 0 0 0 11px #3a3842; }
+.sphone .cam { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cam .walls path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.cam .obj { opacity: 0; transform-box: fill-box; transition: opacity .5s; }
+.cam .obj.shown { opacity: 1; }
+.cam .olab { fill: #ffffff; stroke: none; }
+.cam text { fill: var(--ink); stroke: none; font: 700 50px var(--text); text-anchor: middle; }
+.sp-top { position: absolute; top: 18px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; }
+.sp-pill, .sp-time { padding: 6px 12px; border-radius: 999px; background: rgba(20,19,23,.62); font: 400 13px var(--text); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.sp-time { font-variant-numeric: tabular-nums; font-weight: 700; }
+.sp-bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 22px; background: linear-gradient(transparent, rgba(10,9,14,.82)); display: grid; gap: 10px; justify-items: center; }
+.sp-bar { width: 100%; height: 4px; border-radius: 4px; background: rgba(255,255,255,.25); overflow: hidden; } .sp-bar i { display: block; height: 100%; width: 0; background: #fff; border-radius: 4px; }
+.sp-rooms { display: flex; gap: 6px; } .sp-rooms i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.3); } .sp-rooms i.d { background: var(--lime); } .sp-rooms i.a { background: #fff; }
+.sp-tip { margin: 0; font: 600 14px var(--text); color: #fff; } .sp-tip > span { display: none; } .sp-tip > span.on { display: inline; }
+.result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: center; }
+.fplan { width: 100%; background: var(--paper); border-radius: 24px; padding: 10px; }
+.fplan .fw path { fill: var(--white); stroke: var(--ink); stroke-width: 8; stroke-linejoin: round; }
+.fplan .gap { fill: var(--white); }
+.fplan .dswing { fill: none; stroke: var(--night); stroke-width: 2; }
+.fplan .fx rect { fill: none; stroke: var(--ink-3); stroke-width: 2; }
+.fplan .flabels text { font: 700 19px var(--text); fill: var(--ink-3); text-anchor: middle; } .fplan .flabels text.sm { font-size: 15px; }
+.fplan .dim { opacity: 0; transition: opacity .5s; } .fplan .dim.shown { opacity: 1; }
+.fplan .dim path { fill: none; stroke: var(--ink); stroke-width: 2; }
+.fplan .turn { fill: none; stroke: var(--risk-ink); stroke-width: 2; stroke-dasharray: 7 7; }
+.fplan .dt { font: 700 22px var(--text); fill: var(--ink); } .fplan .warnt { fill: var(--risk-ink); }
+.mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(255,255,255,.25); }
+.mlist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.14); opacity: .25; transition: opacity .4s; }
+.mlist li.shown { opacity: 1; }
+.ml-n { font-size: 16px; color: #d6d4dc; } .mlist b { font: 600 22px var(--display); letter-spacing: -.01em; text-align: right; }
+.mlist .mflag { font: 700 14px var(--text); color: #ff9a7a; } .mlist .mflag.soft { visibility: hidden; }
+.mlist .st { grid-column: 2; justify-self: end; font: 700 12px var(--text); letter-spacing: .06em; text-transform: uppercase; }
+.mlist .s1 { color: #b9b0f0; } .mlist .s2 { display: none; color: var(--lime); }
+.mlist li.ok .s1 { display: none; } .mlist li.ok .s2 { display: inline; }
+.mlist li.ok .s2::before { content: ""; display: inline-block; width: 7px; height: 12px; border: solid var(--lime); border-width: 0 2px 2px 0; transform: rotate(45deg); margin-right: 8px; vertical-align: 1px; }
+.sstep { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid rgba(255,255,255,.25); }
+.sstep li { padding-top: 18px; opacity: .45; transition: opacity .4s; border-top: 2px solid transparent; margin-top: -1px; }
+.sstep li.on { opacity: 1; border-top-color: var(--lavender); }
+.sstep li > span { font: 600 15px var(--text); color: #a9a6b2; margin-right: 10px; } .sstep b { font: 600 24px var(--display); letter-spacing: -.01em; }
+.sstep p { margin: 8px 0 0; color: #d6d4dc; font-size: 17px; }
+.replay { margin: 28px 0 0; } .replay .tl { color: var(--white); text-decoration-color: #8f8c98; background: none; border: 0; padding: 0; cursor: pointer; }
+@media (max-width: 1100px) { .scan-grid { grid-template-columns: 1fr; } .result { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .result { grid-template-columns: 1fr; } .sstep { grid-template-columns: 1fr; gap: 0; } .sphone { width: 280px; } }
 
 /* Language switch */
 .nav-r { display: flex; align-items: center; gap: 14px; }
@@ -380,12 +429,73 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
         <li><span class="n">01</span><div><h3 class="h-m"><span data-t="t33">Listen</span></h3><p><span data-t="t34">Call, text or use the app, in English, Somali or Spanish. We ask the person who lives there what is hard, and what they want to share with family.</span></p></div>
           <div class="vis"><div class="eva-row"><span class="eva-ic" aria-label="Eva, at rest"><i></i><i></i><i></i></span><p class="bubble eva" style="font-size:17px"><span data-t="t35">I'll let Amina know the appointment time, and nothing else.</span></p></div></div></li>
         <li><span class="n">02</span><div><h3 class="h-m"><span data-t="t36">Measure</span></h3><p><span data-t="t37">An assessor scans each room in about a minute, then checks every measurement a fix depends on with a tape. Nothing is quoted on a guess.</span></p></div>
-          <div class="vis"><div class="scan"><img src="img/web/bath-scan-1120.webp" width="2560" height="2977" alt="The bathroom during the scan, with the measured edges drawn in"><img src="img/bath-scan.svg" alt="" aria-hidden="true"><span class="chip warn" style="left:56%;top:13%"><span data-t="t38">Door 29.5 in</span></span><span class="chip risk" style="left:8%;top:66%"><span data-t="t39">Tub rim 17 in</span></span></div></div></li>
+          <div class="vis"><a class="tl" href="#scan"><span data-t="t184">See a Scan</span></a></div></li>
         <li><span class="n">03</span><div><h3 class="h-m"><span data-t="t40">Plan</span></h3><p><span data-t="t41">You see the home today and after the fixes, with a price for each one. The plan stays a draft until the assessor signs off.</span></p></div>
           <div class="vis"><div class="actions" style="gap:10px"><span class="tag t-risk"><i></i><span data-t="t42">5 to fix</span></span><span class="tag t-draft"><span data-t="t43">Draft until checked</span></span><span class="tag t-ok"><i></i><span data-t="t44">Checked</span></span></div></div></li>
         <li><span class="n">04</span><div><h3 class="h-m"><span data-t="t45">Fix and follow up</span></h3><p><span data-t="t46">Contractors from our network quote the same job, line by line. Your coordinator manages the work and calls back until the person living there says it is better.</span></p></div>
           <div class="vis"><div class="case"><table><tr><th><span data-t="t47">Open item</span></th><th><span data-t="t48">Who</span></th><th><span data-t="t49">Next</span></th></tr><tr><td><span data-t="t50">Garage rail and step</span></td><td>Riverbend</td><td><span data-t="t53">Tue 2 Dec</span></td></tr><tr><td><span data-t="t51">Grab bars</span></td><td>Riverbend</td><td><span data-t="t54">Wed 3 Dec</span></td></tr><tr><td><span data-t="t52">Call Khadra</span></td><td>Jo</td><td><span data-t="t55">Fri 5 Dec</span></td></tr></table></div></div></li>
       </ol>
+    </div>
+  </section>
+
+  <!-- The scan: what the assessor's phone sees, and what comes out -->
+  <section id="scan" class="scan-sec">
+    <div class="in">
+      <div class="sec-head"><p class="num"><span data-t="t158">The scan</span></p><h2 class="h-l"><span data-t="t159">About a minute a room. Then a plan you can quote from.</span></h2></div>
+      <div class="scan-grid" id="scanmod">
+        <div class="phone-wrap">
+          <div class="sphone">
+            <svg class="cam" id="camsvg" viewBox="560 0 1410 2977" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The bathroom through the phone camera, with walls and objects being found">
+              <defs>
+                <pattern id="mesh" width="64" height="64" patternUnits="userSpaceOnUse"><circle cx="32" cy="32" r="5" fill="#ffffff" opacity=".7"/></pattern>
+                <linearGradient id="sweepg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".85" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+                <clipPath id="seen"><rect id="seenrect" x="0" y="0" width="2560" height="0"/></clipPath>
+              </defs>
+              <image href="img/web/bath-scan-1120.webp" width="2560" height="2977"/>
+              <rect width="2560" height="2977" fill="#141317" opacity=".18"/>
+              <rect width="2560" height="2977" fill="url(#mesh)" clip-path="url(#seen)" class="meshl"/>
+              <g class="walls" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="round">
+                <path pathLength="1" d="M622 722 H1814 V1882 M622 722 V1865 M622 722 L0 120 M1814 722 L2560 60 M1814 1882 L2290 2340"/>
+                <path pathLength="1" d="M2035.7 2102.59 V838.81 L2287.29 727.28 V2338.2"/>
+              </g>
+              <g class="objs" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round">
+                <g class="obj" data-o="0"><path d="M0 2542.64 L813.61 2508.19 L968.05 1870.95 L449.87 1881.88 L0 2293.09 M977.93 1874.58 V2164.11 M813.61 2508.19 V2780"/><g transform="translate(610 2010)"><rect class="olab" x="0" y="-70" width="330" height="96" rx="48"/><text x="165" y="-6"><tspan><tspan data-t="t160">Bathtub</tspan></tspan></text></g></g>
+                <g class="obj" data-o="1"><rect x="640" y="1505" width="245" height="360" rx="20"/><g transform="translate(600 1440)"><rect class="olab" x="0" y="-70" width="300" height="96" rx="48"/><text x="150" y="-6"><tspan><tspan data-t="t161">Toilet</tspan></tspan></text></g></g>
+                <g class="obj" data-o="2"><rect x="915" y="1470" width="650" height="400" rx="20"/><g transform="translate(1180 1430)"><rect class="olab" x="0" y="-70" width="270" height="96" rx="48"/><text x="135" y="-6"><tspan><tspan data-t="t162">Sink</tspan></tspan></text></g></g>
+                <g class="obj" data-o="3"><path d="M2035.7 2102.59 V838.81 L2287.29 727.28 V2338.2"/><g transform="translate(1900 700)"><rect class="olab" x="0" y="-70" width="270" height="96" rx="48"/><text x="135" y="-6"><tspan><tspan data-t="t163">Door</tspan></tspan></text></g></g>
+              </g>
+              <rect class="sweep" id="sweep" x="0" y="-500" width="2560" height="500" fill="url(#sweepg)"/>
+            </svg>
+            <div class="sp-top"><span class="sp-pill"><b data-t="t141">Bathroom</b> &middot; <span><span data-t="t164">Room 3 of 6</span></span></span><span class="sp-time" id="sptime">0:00</span></div>
+            <div class="sp-bottom"><div class="sp-bar"><i id="spbar"></i></div><div class="sp-rooms"><i class="d"></i><i class="d"></i><i class="a"></i><i></i><i></i><i></i></div><p class="sp-tip" id="sptip"><span class="on"><span data-t="t165">Walk slowly around the room</span></span><span><span data-t="t166">Hold on the door for a second</span></span><span><span data-t="t167">Room done. Next: the hallway</span></span></p></div>
+          </div>
+        </div>
+        <div class="result">
+          <svg class="fplan" viewBox="20 0 580 600" role="img" aria-label="The measured floor plan of the bathroom">
+            <g class="fw"><path d="M60 40 H460 V560 H60 Z"/></g>
+            <rect class="gap" x="455" y="372" width="10" height="140"/>
+            <path class="dswing" d="M460 512 L330 512 A130 140 0 0 1 460 372"/>
+            <g class="fx"><rect x="64" y="300" width="150" height="256" rx="18"/><rect x="82" y="318" width="114" height="220" rx="40"/><rect x="72" y="50" width="100" height="110" rx="34"/><rect x="204" y="44" width="200" height="86" rx="6"/></g>
+            <g class="flabels"><text x="139" y="440"><tspan data-t="t160">Bathtub</tspan></text><text x="122" y="111" class="sm"><tspan data-t="t161">Toilet</tspan></text><text x="304" y="160"><tspan data-t="t162">Sink</tspan></text></g>
+            <g class="dim" data-d="0"><path d="M486 372 V512 M478 372 H494 M478 512 H494"/><text x="502" y="452" class="dt warnt" text-anchor="start">29.5 in</text></g>
+            <g class="dim" data-d="1"><path d="M64 300 H214"/><text x="139" y="286" class="dt" text-anchor="middle"><tspan data-t="t168">Rim 17 in</tspan></text></g>
+            <g class="dim" data-d="2"><circle cx="335" cy="330" r="120" class="turn"/><text x="335" y="338" class="dt warnt" text-anchor="middle">52 in</text></g>
+            <g class="dim" data-d="3"><path d="M72 172 H172"/><text x="76" y="200" class="dt" text-anchor="start"><tspan data-t="t169">Seat 15 in</tspan></text></g>
+          </svg>
+          <ol class="mlist">
+            <li data-m="0"><span class="ml-n"><span data-t="t170">Door clear width</span></span><b>29.5 in</b><span class="mflag"><span data-t="t171">Under 32 in</span></span><span class="st"><span class="s1"><span data-t="t172">Scanned</span></span><span class="s2"><span data-t="t173">Tape-checked</span></span></span></li>
+            <li data-m="1"><span class="ml-n"><span data-t="t174">Tub rim height</span></span><b>17 in</b><span class="mflag soft"></span><span class="st"><span class="s1"><span data-t="t172">Scanned</span></span><span class="s2"><span data-t="t173">Tape-checked</span></span></span></li>
+            <li data-m="2"><span class="ml-n"><span data-t="t175">Turning space</span></span><b>52 in</b><span class="mflag"><span data-t="t176">Needs 60 in</span></span><span class="st"><span class="s1"><span data-t="t172">Scanned</span></span><span class="s2"><span data-t="t173">Tape-checked</span></span></span></li>
+            <li data-m="3"><span class="ml-n"><span data-t="t177">Toilet seat height</span></span><b>15 in</b><span class="mflag soft"></span><span class="st"><span class="s1"><span data-t="t172">Scanned</span></span><span class="s2"><span data-t="t173">Tape-checked</span></span></span></li>
+          </ol>
+        </div>
+      </div>
+      <ol class="sstep" id="sstep">
+        <li data-s="0"><span>01</span><b><span data-t="t178">Scan</span></b><p><span data-t="t179">About a minute a room. Walls, doors and fixtures are found as the assessor walks.</span></p></li>
+        <li data-s="1"><span>02</span><b><span data-t="t180">Check</span></b><p><span data-t="t181">The numbers a fix depends on are checked with a tape.</span></p></li>
+        <li data-s="2"><span>03</span><b data-t="t40">Plan</b><p><span data-t="t182">A measured drawing a contractor can quote from, line by line.</span></p></li>
+      </ol>
+      <p class="replay"><button class="tl" id="scanreplay" type="button"><span data-t="t183">Replay the Scan</span></button></p>
     </div>
   </section>
 
@@ -597,6 +707,36 @@ html[lang="es"] .hero h1, html[lang="so"] .hero h1 { font-size: clamp(44px, 6vw,
   pins.forEach((p, i) => p.addEventListener('click', () => pick(i)));
   document.querySelectorAll('.hero-img .pin').forEach((p) => p.addEventListener('click', () => pick(+p.dataset.i)));
   pick(0);
+
+  // The scan module: a timed run (sweep, walls, objects, measurements, tape checks), replayable
+  (() => {
+    const mod = document.getElementById('scanmod'); if (!mod) return;
+    const walls = mod.querySelectorAll('.cam .walls path'), objs = mod.querySelectorAll('.cam .obj'), seen = document.getElementById('seenrect'), sweep = document.getElementById('sweep');
+    const dims = mod.querySelectorAll('.fplan .dim'), rows = mod.querySelectorAll('.mlist li'), steps = document.querySelectorAll('#sstep li');
+    const time = document.getElementById('sptime'), bar = document.getElementById('spbar'), tip = document.getElementById('sptip');
+    const tips = [...tip.children], cam = document.getElementById('camsvg');
+    const T = 10000; let raf = 0, t0 = 0;
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    function frame(now) {
+      const t = now - t0, k = clamp(t / 4200);
+      seen.setAttribute('height', String(2977 * k)); sweep.setAttribute('y', String(-500 + 3477 * k)); sweep.style.opacity = k >= 1 ? '0' : '1';
+      walls.forEach((w, i) => w.style.strokeDashoffset = String(1 - clamp((t - 900 - i * 700) / 1600)));
+      objs.forEach((o, i) => o.classList.toggle('shown', t > 1800 + i * 650));
+      objs.forEach((o) => { if (!o.classList.contains('shown') || o.dataset.fit === document.documentElement.lang) return; const tx = o.querySelector('text'), r = o.querySelector('.olab'), w = tx.getBBox().width + 90; r.setAttribute('width', String(w)); tx.setAttribute('x', String(w / 2)); o.dataset.fit = document.documentElement.lang; });
+      const pk = clamp((t - 2600) / 1300), pe = pk * pk * (3 - 2 * pk); cam.setAttribute('viewBox', `${String(Math.round(560 + 590 * pe))} 0 1410 2977`);
+      dims.forEach((d, i) => d.classList.toggle('shown', t > 2500 + i * 650));
+      rows.forEach((r, i) => { r.classList.toggle('shown', t > 2500 + i * 650); r.classList.toggle('ok', t > 6200 + i * 600); });
+      const secs = Math.min(58, Math.round(58 * clamp(t / 5200))); time.textContent = `0:${String(secs).padStart(2, '0')}`; bar.style.width = `${100 * clamp(t / 5200)}%`;
+      const ti = t < 2600 ? 0 : (t < 5200 ? 1 : 2); tips.forEach((x, i) => x.classList.toggle('on', i === ti));
+      steps.forEach((s, i) => s.classList.toggle('on', i === (t < 5600 ? 0 : t < 8600 ? 1 : 2)));
+      if (t < T) raf = requestAnimationFrame(frame);
+    }
+    function run() { cancelAnimationFrame(raf); t0 = performance.now(); raf = requestAnimationFrame(frame); }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { t0 = performance.now() - T; frame(performance.now()); }
+    else { let done = false; new IntersectionObserver((en) => { if (!done && en.some((e) => e.isIntersecting)) { done = true; run(); } }, { threshold: .35 }).observe(mod); }
+    document.getElementById('scanreplay').addEventListener('click', run);
+    new MutationObserver(() => { if (performance.now() - t0 >= T) { t0 = performance.now() - T; frame(performance.now()); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  })();
   const bar = document.getElementById('top-bar');
   addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
 })();

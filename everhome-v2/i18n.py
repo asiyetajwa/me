@@ -196,6 +196,33 @@ T = [
  ("Motion path lights, checked for her cane", "Luces con sensor, revisadas para su bastón", "Nalal dhaqdhaqaaq ku shida, loo hubiyay ul-tiirsigeeda"),
  ("Low ottoman in the walkway", "Taburete bajo en el paso", "Kursi hoose oo jidka ku jira"),
  ("Walkway cleared", "Paso despejado", "Jidka waa la banneeyay"),
+    ("The scan", "El escaneo", "Sawirka qolka"),
+    ("About a minute a room. Then a plan you can quote from.", "Cerca de un minuto por habitación. Luego, un plan listo para cotizar.", "Qiyaastii hal daqiiqo qolkiiba. Kadib qorshe lagu qiimeyn karo."),
+    ("Bathtub", "Bañera", "Barkadda"),
+    ("Toilet", "Inodoro", "Musqusha"),
+    ("Sink", "Lavabo", "Saxanka"),
+    ("Door", "Puerta", "Albaabka"),
+    ("Room 3 of 6", "Habitación 3 de 6", "Qolka 3 ee 6"),
+    ("Walk slowly around the room", "Camine despacio por la habitación", "Si tartiib ah qolka u wareeg"),
+    ("Hold on the door for a second", "Deténgase un segundo en la puerta", "Albaabka ilbiriqsi ku joog"),
+    ("Room done. Next: the hallway", "Habitación lista. Sigue: el pasillo", "Qolkii waa dhammaaday. Xiga: marinka"),
+    ("Rim 17 in", "Borde 17 in", "Cidhif 17 in"),
+    ("Seat 15 in", "Asiento 15 in", "Kursi 15 in"),
+    ("Door clear width", "Ancho libre de la puerta", "Ballaca albaabka"),
+    ("Under 32 in", "Menos de 32 in", "Ka yar 32 in"),
+    ("Scanned", "Escaneado", "La sawiray"),
+    ("Tape-checked", "Medido con cinta", "Cabbir lagu hubiyay"),
+    ("Tub rim height", "Altura del borde de la bañera", "Dhererka cidhifka barkadda"),
+    ("Turning space", "Espacio para girar", "Meesha lagu wareego"),
+    ("Needs 60 in", "Necesita 60 in", "Waxay u baahan tahay 60 in"),
+    ("Toilet seat height", "Altura del asiento del inodoro", "Dhererka kursiga musqusha"),
+    ("Scan", "Escanear", "Sawir"),
+    ("About a minute a room. Walls, doors and fixtures are found as the assessor walks.", "Cerca de un minuto por habitación. Paredes, puertas y accesorios aparecen mientras el evaluador camina.", "Qiyaastii hal daqiiqo qolkiiba. Derbiyada, albaabada iyo qalabka ayaa la helaa inta qiimeeyuhu socdo."),
+    ("Check", "Verificar", "Hubi"),
+    ("The numbers a fix depends on are checked with a tape.", "Las medidas de las que depende cada arreglo se verifican con cinta.", "Cabbirada hagaajintu ku xiran tahay waxaa lagu hubiyaa cabbir-qaade."),
+    ("A measured drawing a contractor can quote from, line by line.", "Un plano medido que un contratista puede cotizar, línea por línea.", "Sawir la cabbiray oo qandaraasluhu ka qiimeyn karo, sadar sadar."),
+    ("Replay the Scan", "Ver el Escaneo Otra Vez", "Dib u Daawo Sawirka"),
+    ("See a Scan", "Ver un Escaneo", "Eeg Sawir"),
 ]
 
 ROT = {
@@ -204,7 +231,7 @@ ROT = {
  "so": ["Hooyo.", "Aabo.", "Ayeeyo.", "Awoowe.", "Eedo.", "Adeer."],
 }
 PRICES = ["$450 to $900", "$5,800 to $7,500", "$350 to $650", "$80 to $200", "$80 to $150"]  # tagged as p0 to p4 in index.html
-SVG_TEXT = {"Garage", "Kitchen", "Living room", "The door hits the shelf", "Other side: clears by 4 in"}
+SVG_TEXT = {"Garage", "Kitchen", "Living room", "The door hits the shelf", "Other side: clears by 4 in", "Bathtub", "Toilet", "Sink", "Door", "Rim 17 in", "Seat 15 in"}
 
 if __name__ == "__main__":
     s = open("index.html").read()
